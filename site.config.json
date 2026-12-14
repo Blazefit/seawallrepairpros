@@ -3,10 +3,10 @@
   "serviceName": "seawall repair company",
   "servicePlural": "seawall repair companies",
   "niche": "seawall repair",
-  "domain": "https://blazefit.github.io",
-  "basePath": "/seawallrepairpros",
+  "domain": "https://seawallrepairpros.com",
+  "basePath": "",
   "description": "Find local seawall repair companies near you. Browse listings for seawall repair, construction, cap repair, riprap, bulkheads, and marine construction along coastal communities.",
-  "contactEmail": "listings@seawallrepairpros.com-PLACEHOLDER",
+  "contactEmail": "listings@seawallrepairpros.com",
   "formSubmitProvider": "formsubmit",
   "formSubmitUrl": "https://formsubmit.co/",
   "serviceTypes": [

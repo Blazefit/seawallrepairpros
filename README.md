@@ -2,9 +2,9 @@
 
 Directory site for seawall repair and related marine construction companies. Built from the [Blazefit/directory-template](https://github.com/Blazefit/directory-template) (Eleventy + `site.config.json` + `listings.json`).
 
-**Live (GitHub Pages):** https://blazefit.github.io/seawallrepairpros/
+**Live:** https://seawallrepairpros.com
 
-**Future custom domain:** https://seawallrepairpros.com (not live yet; do not add a `CNAME` file until the domain is owned)
+GitHub Pages project URL (legacy path): https://blazefit.github.io/seawallrepairpros/
 
 ## Quick Start
 
@@ -25,13 +25,13 @@ Edit `site.config.json`:
 | `siteName` / `serviceName` / `servicePlural` | Brand and copy |
 | `niche` / `serviceTypes` | Niche label and common services shown on the home/about pages |
 | `domain` + `basePath` | Canonical URL, sitemap, robots, FormSubmit `_next` redirects |
-| `contactEmail` | FormSubmit recipient (placeholder until a real inbox is ready) |
+| `contactEmail` | FormSubmit recipient |
 | `colors` | CSS variables injected in the base layout |
 | `isDemo` | When `true`, shows the demo banner (keep `false` for this site) |
 
-### Switching from GitHub Pages path to custom domain
+### Custom domain
 
-When `seawallrepairpros.com` is ready, change **only** `site.config.json` (then rebuild/redeploy):
+This site uses the custom domain with root paths:
 
 ```json
 {
@@ -40,9 +40,9 @@ When `seawallrepairpros.com` is ready, change **only** `site.config.json` (then 
 }
 ```
 
-Optionally add a `CNAME` file with `seawallrepairpros.com` for GitHub Pages custom-domain DNS. **Do not add CNAME until the domain is owned.**
+A root `CNAME` file (`seawallrepairpros.com`) is copied into `_site/` on build for GitHub Pages.
 
-Current GitHub Pages settings:
+To revert to the GitHub Pages project path temporarily:
 
 ```json
 {
@@ -51,9 +51,11 @@ Current GitHub Pages settings:
 }
 ```
 
+(and remove or stop publishing `CNAME`).
+
 ## Listings
 
-Put real businesses in `listings.json` (JSON array). Ship with `[]` until data arrives. The build only generates state, city, and listing pages when listings exist, so empty data produces no empty location pages.
+Put real businesses in `listings.json` (JSON array). The build only generates state, city, and listing pages when listings exist.
 
 Each listing should include `services` (comma-separated string), `source`, and `last_verified` so listing pages can show services offered, attribution, and verification date. Optional fields: `license` (e.g. FL DBPR license number) and `license_source_url` (link to the license record). Street `address`, `lat`, and `lng` may be empty for service-area businesses; listing pages show city/state only in that case.
 
@@ -102,6 +104,7 @@ git push origin main
 
 ```
 ├── .github/workflows/deploy.yml
+├── CNAME
 ├── site.config.json
 ├── listings.json
 ├── build.js

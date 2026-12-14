@@ -14,6 +14,7 @@ Check:
 - `/about/`, `/get-featured/`, `/thank-you/`, `/404.html` render
 - No state, city, or listing pages under `_site/` except static pages
 - `sitemap.xml` and `robots.txt` use `domain` + `basePath` from `site.config.json`
+- With custom domain config: built output has no `PLACEHOLDER` emails and no `blazefit.github.io/seawallrepairpros` paths; `_site/CNAME` is `seawallrepairpros.com`
 
 ## Sample listings (do not commit)
 

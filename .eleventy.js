@@ -13,6 +13,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy('src/js');
   eleventyConfig.addPassthroughCopy('src/favicon.svg');
   eleventyConfig.addPassthroughCopy('src/search-index.json');
+  eleventyConfig.addPassthroughCopy('CNAME');
 
   eleventyConfig.addGlobalData('config', config);
   eleventyConfig.addGlobalData('basePath', config.basePath || '');
