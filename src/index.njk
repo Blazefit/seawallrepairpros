@@ -1,0 +1,122 @@
+---
+layout: base.njk
+title: Seawall Repair Near Me
+description: Find seawall repair companies near you. Search local contractors for seawall repair, construction, cap repair, riprap, bulkheads, and marine construction.
+permalink: /index.html
+---
+
+<section class="hero">
+  <div class="container">
+    <h1>Seawall Repair Near Me</h1>
+    <p class="hero-subtitle">{{ config.description }}</p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by name, city, state, or ZIP code..." aria-label="Search">
+      <button type="button" id="searchBtn" aria-label="Search">Search</button>
+    </div>
+
+    <div id="searchResults" class="search-results" style="display: none;"></div>
+  </div>
+</section>
+
+<section class="intro-section">
+  <div class="container">
+    <div class="intro-grid">
+      <div>
+        <h2>Find a seawall repair company</h2>
+        <p>Search this directory for seawall repair near you by city or ZIP. Listings focus on {{ config.niche }}, plus related work such as cap repair, riprap, bulkheads, and dock work when a company offers those services. Common searches include Cape Coral, Tampa, and Fort Lauderdale.</p>
+      </div>
+      <div>
+        <h2>About seawall repair cost</h2>
+        <p>Seawall repair cost varies by wall length, material, water access, and whether work is patch repair, cap work, or full replacement. Ask for a written scope and warranty. We do not publish prices here because quotes differ by job and site conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if config.serviceTypes and config.serviceTypes.length %}
+<section class="services-section">
+  <div class="container">
+    <h2>Common service types</h2>
+    <p class="section-lead">Companies in this niche often offer some or all of the following. Each listing shows the services we know about for that business.</p>
+    <ul class="service-type-list">
+      {% for service in config.serviceTypes %}
+      <li>{{ service }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="featured-section">
+  <div class="container">
+    <h2>Featured {{ config.servicePlural }}</h2>
+    {% set featuredListings = listingsData.listings | selectattr('featured') | list %}
+    {% if featuredListings.length > 0 %}
+    <div class="listings-grid">
+      {% for listing in featuredListings %}
+        <article class="listing-card">
+          <div class="listing-header">
+            <h3><a href="{{ ('/listing/' + listing.id + '/') | url }}">{{ listing.name }}</a></h3>
+            <span class="featured-badge">Featured</span>
+          </div>
+          <p class="listing-location">{{ listing.city }}, {{ listing.state }} {{ listing.zip }}</p>
+          {% if listing.services %}
+          <p class="listing-services">{{ listing.services }}</p>
+          {% endif %}
+          {% if listing.phone %}
+          <p class="listing-phone"><strong>Phone:</strong> {{ listing.phone }}</p>
+          {% endif %}
+          <a href="{{ ('/listing/' + listing.id + '/') | url }}" class="btn btn-primary">View Details</a>
+        </article>
+      {% endfor %}
+    </div>
+    {% elif listingsData.listings.length == 0 %}
+    <p class="empty-state">Listings are being added. Use Get Featured to request inclusion, or check back soon for seawall repair companies in your area.</p>
+    {% else %}
+    <p class="empty-state">No featured listings right now. Browse by state below or search for a seawall repair company near you.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="know-section">
+  <div class="container">
+    <h2>What to know before hiring</h2>
+    <ul class="know-list">
+      <li>Ask whether the company is <strong>licensed</strong> for marine or contractor work in your state, and request the license number.</li>
+      <li>Confirm which <strong>permits</strong> are required for your site (local, county, or coastal) and who pulls them.</li>
+      <li>Request a written scope covering materials, access from land or water, and any warranty on labor and materials.</li>
+      <li>Clarify whether the bid is repair, cap work, riprap, or full seawall replacement—scopes differ widely.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="browse-section">
+  <div class="container">
+    <h2>Browse by State</h2>
+    {% if listingsData.listings.length == 0 %}
+    <p class="empty-state">No state pages yet. When listings are published, you will be able to browse seawall repair companies by state and city.</p>
+    {% else %}
+    <div class="state-grid">
+      {% for state, stateListings in listingsData.listingsByState %}
+      <a href="{{ ('/' + state.toLowerCase() + '/') | url }}" class="state-card">
+        <h3>{{ state }}</h3>
+        <p>{{ stateListings.length }} listing{% if stateListings.length != 1 %}s{% endif %}</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>List Your Seawall Repair Business</h2>
+      <p>Get featured in our directory and reach property owners searching for seawall repair near them.</p>
+      <a href="{{ '/get-featured/' | url }}" class="btn btn-secondary">Get Featured Today</a>
+    </div>
+  </div>
+</section>
+
+<script src="{{ '/js/search.js' | url }}"></script>

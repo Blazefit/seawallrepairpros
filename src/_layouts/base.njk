@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | {{ config.siteName }}</title>
+  <meta name="description" content="{{ description or config.description }}">
+  <link rel="canonical" href="{{ page.url | absoluteUrl }}">
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+  <style>
+    :root {
+      --primary: {{ config.colors.primary }};
+      --primary-dark: {{ config.colors.primaryDark }};
+      --secondary: {{ config.colors.secondary }};
+      --text: {{ config.colors.text }};
+      --text-light: {{ config.colors.textLight }};
+      --background: {{ config.colors.background }};
+      --background-alt: {{ config.colors.backgroundAlt }};
+      --border: {{ config.colors.border }};
+    }
+  </style>
+
+  {% if schema %}
+  <script type="application/ld+json">
+    {{ schema | dump | safe }}
+  </script>
+  {% endif %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ config.siteName }}",
+    "url": "{{ config.domain }}{{ config.basePath }}",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "{{ config.domain }}{{ config.basePath }}/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body data-base-path="{{ config.basePath or '' }}">
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="{{ '/' | url }}" class="logo">{{ config.siteName }}</a>
+        {% if config.isDemo %}
+        <span class="demo-badge">Demo Site</span>
+        {% endif %}
+        <ul class="nav-links">
+          <li><a href="{{ '/' | url }}">Home</a></li>
+          <li><a href="{{ '/about/' | url }}">About</a></li>
+          <li><a href="{{ '/get-featured/' | url }}" class="cta-link">Get Featured</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>{{ config.siteName }}</h3>
+          <p>Find trusted {{ config.servicePlural }} across the United States.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="{{ '/' | url }}">Home</a></li>
+            <li><a href="{{ '/about/' | url }}">About</a></li>
+            <li><a href="{{ '/get-featured/' | url }}">Get Featured</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; {% year %} {{ config.siteName }}. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

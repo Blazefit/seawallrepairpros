@@ -1,0 +1,103 @@
+---
+layout: base.njk
+---
+
+{% set stateListings = listingsData.listingsByState[state] or [] %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "{{ config.servicePlural }} in {{ state }}",
+  "numberOfItems": {{ stateListings.length }},
+  "itemListElement": [
+    {% for listing in stateListings %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "item": {
+        "@type": "LocalBusiness",
+        "name": "{{ listing.name }}",
+        "url": "{{ ('/listing/' + listing.id + '/') | absoluteUrl }}"
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ '/' | absoluteUrl }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ state }}",
+      "item": "{{ page.url | absoluteUrl }}"
+    }
+  ]
+}
+</script>
+
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | url }}">Home</a> / <span aria-current="page">{{ state }}</span>
+    </nav>
+    <h1>{{ config.servicePlural }} in {{ state }}</h1>
+    <p>{{ stateListings.length }} {{ config.serviceName }}{% if stateListings.length != 1 %}s{% endif %} in {{ state }}</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    {% if stateListings.length == 0 %}
+    <p class="empty-state">No listings in {{ state }} yet. <a href="{{ '/get-featured/' | url }}">Get featured</a> to add a seawall repair company.</p>
+    {% else %}
+    <h2>Cities in {{ state }}</h2>
+    <div class="city-list">
+      {% for city in cities %}
+      {% set citySlug = city | lower | replace(' ', '-') | replace('.', '') | replace(',', '') %}
+      <a href="{{ ('/' + state.toLowerCase() + '/' + citySlug + '/') | url }}" class="city-link">
+        {{ city }}
+        {% set key = state + '|' + city %}
+        ({{ listingsData.listingsByCity[key].length }})
+      </a>
+      {% endfor %}
+    </div>
+
+    <h2>All Listings in {{ state }}</h2>
+    <div class="listings-list">
+      {% for listing in stateListings | sort(attribute='featured', reverse=true) %}
+      <article class="listing-item">
+        <div class="listing-item-header">
+          <h3><a href="{{ ('/listing/' + listing.id + '/') | url }}">{{ listing.name }}</a></h3>
+          {% if listing.featured %}
+          <span class="featured-badge">Featured</span>
+          {% endif %}
+        </div>
+        <p class="listing-location">{{ listing.city }}, {{ listing.state }} {{ listing.zip }}</p>
+        {% if listing.services %}
+        <p class="listing-services">{{ listing.services }}</p>
+        {% endif %}
+        {% if listing.phone %}
+        <p class="listing-phone"><strong>Phone:</strong> {{ listing.phone }}</p>
+        {% endif %}
+        {% if listing.description %}
+        <p class="listing-excerpt">{{ listing.description | truncate(150) }}</p>
+        {% endif %}
+        <a href="{{ ('/listing/' + listing.id + '/') | url }}" class="btn btn-sm">View Details</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{
+  "name": "seawallrepairpros",
+  "version": "1.0.0",
+  "description": "Seawall repair directory (seawallrepairpros.com)",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "npx @11ty/eleventy --serve",
+    "clean": "rm -rf _site"
+  },
+  "keywords": [
+    "directory",
+    "local-business",
+    "static-site",
+    "seawall-repair"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}
