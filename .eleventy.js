@@ -11,6 +11,7 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy('src/css');
   eleventyConfig.addPassthroughCopy('src/js');
+  eleventyConfig.addPassthroughCopy('src/favicon.svg');
   eleventyConfig.addPassthroughCopy('src/search-index.json');
 
   eleventyConfig.addGlobalData('config', config);
@@ -25,6 +26,12 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter('absoluteUrl', function(url) {
     const basePath = config.basePath || '';
     return config.domain + basePath + url;
+  });
+
+  eleventyConfig.addFilter('capitalize', function(str) {
+    const value = String(str || '');
+    if (!value) return '';
+    return value.charAt(0).toUpperCase() + value.slice(1);
   });
 
   eleventyConfig.addShortcode('year', () => `${new Date().getFullYear()}`);

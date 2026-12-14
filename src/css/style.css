@@ -906,10 +906,6 @@ form {
     grid-template-columns: 1fr;
   }
   
-  .listing-sidebar {
-    order: -1;
-  }
-  
   .two-column {
     grid-template-columns: 1fr;
   }

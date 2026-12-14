@@ -52,7 +52,7 @@ layout: base.njk
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="{{ '/' | url }}">Home</a> / <span aria-current="page">{{ state }}</span>
     </nav>
-    <h1>{{ config.servicePlural }} in {{ state }}</h1>
+    <h1>{{ config.servicePlural | capitalize }} in {{ state }}</h1>
     <p>{{ stateListings.length }} {{ config.serviceName }}{% if stateListings.length != 1 %}s{% endif %} in {{ state }}</p>
   </div>
 </section>

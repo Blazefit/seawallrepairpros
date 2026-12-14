@@ -6,6 +6,7 @@
   <title>{{ title }} | {{ config.siteName }}</title>
   <meta name="description" content="{{ description or config.description }}">
   <link rel="canonical" href="{{ page.url | absoluteUrl }}">
+  <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
   <style>
     :root {
@@ -79,10 +80,12 @@
             <li><a href="{{ '/get-featured/' | url }}">Get Featured</a></li>
           </ul>
         </div>
+        {% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %}
         <div class="footer-section">
           <h3>Contact</h3>
           <p>Email: <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a></p>
         </div>
+        {% endif %}
       </div>
       <div class="footer-bottom">
         <p>&copy; {% year %} {{ config.siteName }}. All rights reserved.</p>

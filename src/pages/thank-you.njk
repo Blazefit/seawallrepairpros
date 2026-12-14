@@ -21,15 +21,17 @@ permalink: /thank-you/index.html
         </svg>
         <h2>We've received your submission</h2>
       </div>
-      
+
       <p class="lead">Thank you for reaching out. We'll review your submission and get back to you within 1-2 business days.</p>
-      
+
       <div class="thank-you-actions">
         <a href="{{ '/' | url }}" class="btn btn-primary">Return to Homepage</a>
         <a href="{{ '/about/' | url }}" class="btn btn-secondary">Learn More About Us</a>
       </div>
-      
+
+      {% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %}
       <p class="text-muted">If you have any urgent questions, please email us at <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a></p>
+      {% endif %}
     </div>
   </div>
 </section>
