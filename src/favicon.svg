@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Seawall Repair Pros">
+  <rect width="32" height="32" rx="6" fill="#1a3a4a"/>
+  <path fill="#2f6f7a" d="M0 22h32v10H0z"/>
+  <path fill="#f2f5f7" d="M4 18h24v3H4z"/>
+  <path fill="none" stroke="#d4dde3" stroke-width="1.5" d="M2 26c3-2 5-2 8 0s5 2 8 0 5-2 8 0 3 2 4 0"/>
+</svg>
