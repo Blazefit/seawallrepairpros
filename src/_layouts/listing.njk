@@ -14,21 +14,27 @@ layout: base.njk
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "{{ listing.name }}",
-  "description": "{{ listing.description }}",
+  "name": {{ listing.name | dump | safe }},
+  {% if listing.description %}
+  "description": {{ listing.description | dump | safe }},
+  {% endif %}
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "{{ listing.address }}",
-    "addressLocality": "{{ listing.city }}",
-    "addressRegion": "{{ listing.state }}",
-    "postalCode": "{{ listing.zip }}",
+    {% if listing.address %}
+    "streetAddress": {{ listing.address | dump | safe }},
+    {% endif %}
+    "addressLocality": {{ listing.city | dump | safe }},
+    "addressRegion": {{ listing.state | dump | safe }},
+    {% if listing.zip %}
+    "postalCode": {{ listing.zip | dump | safe }},
+    {% endif %}
     "addressCountry": "US"
   },
   {% if listing.phone %}
-  "telephone": "{{ listing.phone }}",
+  "telephone": {{ listing.phone | dump | safe }},
   {% endif %}
   {% if listing.website %}
-  "url": "{{ listing.website }}",
+  "url": {{ listing.website | dump | safe }},
   {% endif %}
   {% if listing.lat and listing.lng %}
   "geo": {
@@ -39,7 +45,7 @@ layout: base.njk
   {% endif %}
   "areaServed": {
     "@type": "City",
-    "name": "{{ listing.city }}"
+    "name": {{ listing.city | dump | safe }}
   }
 }
 </script>
@@ -105,8 +111,13 @@ layout: base.njk
         <div class="info-card">
           <h2>Contact Information</h2>
           <dl class="info-list">
+            {% if listing.address %}
             <dt>Address</dt>
-            <dd>{{ listing.address }}<br>{{ listing.city }}, {{ listing.state }} {{ listing.zip }}</dd>
+            <dd>{{ listing.address }}<br>{{ listing.city }}, {{ listing.state }}{% if listing.zip %} {{ listing.zip }}{% endif %}</dd>
+            {% else %}
+            <dt>Location</dt>
+            <dd>{{ listing.city }}, {{ listing.state }}{% if listing.zip %} {{ listing.zip }}{% endif %}</dd>
+            {% endif %}
 
             {% if listing.phone %}
             <dt>Phone</dt>

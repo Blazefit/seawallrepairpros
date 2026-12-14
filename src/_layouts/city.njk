@@ -21,10 +21,14 @@ layout: base.njk
         "name": "{{ listing.name }}",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "{{ listing.address }}",
-          "addressLocality": "{{ listing.city }}",
-          "addressRegion": "{{ listing.state }}",
-          "postalCode": "{{ listing.zip }}",
+          {% if listing.address %}
+          "streetAddress": {{ listing.address | dump | safe }},
+          {% endif %}
+          "addressLocality": {{ listing.city | dump | safe }},
+          "addressRegion": {{ listing.state | dump | safe }},
+          {% if listing.zip %}
+          "postalCode": {{ listing.zip | dump | safe }},
+          {% endif %}
           "addressCountry": "US"
         },
         "url": "{{ ('/listing/' + listing.id + '/') | absoluteUrl }}"
@@ -92,7 +96,7 @@ layout: base.njk
           <span class="featured-badge">Featured</span>
           {% endif %}
         </div>
-        <p class="listing-address">{{ listing.address }}, {{ listing.city }}, {{ listing.state }} {{ listing.zip }}</p>
+        <p class="listing-address">{% if listing.address %}{{ listing.address }}, {% endif %}{{ listing.city }}, {{ listing.state }}{% if listing.zip %} {{ listing.zip }}{% endif %}</p>
         {% if listing.services %}
         <p class="listing-services"><strong>Services:</strong> {{ listing.services }}</p>
         {% endif %}

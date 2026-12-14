@@ -55,7 +55,7 @@ Current GitHub Pages settings:
 
 Put real businesses in `listings.json` (JSON array). Ship with `[]` until data arrives. The build only generates state, city, and listing pages when listings exist, so empty data produces no empty location pages.
 
-Each listing should include `services` (comma-separated), `source`, and `last_verified` so listing pages can show services offered, attribution, and verification date. Optional fields: `license` (e.g. FL DBPR license number) and `license_source_url` (link to the license record).
+Each listing should include `services` (comma-separated string), `source`, and `last_verified` so listing pages can show services offered, attribution, and verification date. Optional fields: `license` (e.g. FL DBPR license number) and `license_source_url` (link to the license record). Street `address`, `lat`, and `lng` may be empty for service-area businesses; listing pages show city/state only in that case.
 
 Example shape:
 

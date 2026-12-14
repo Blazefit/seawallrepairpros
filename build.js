@@ -40,6 +40,10 @@ function sanitizeForFilename(str) {
     .replace(/^-|-$/g, '');
 }
 
+function yamlQuote(str) {
+  return JSON.stringify(String(str ?? ''));
+}
+
 function removeGeneratedPages() {
   const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md']);
 
@@ -60,9 +64,12 @@ listings.forEach(listing => {
   listingsByCity[key].push(listing);
 });
 
-const listingServices = [...new Set(listings.flatMap(l =>
-  (l.services || '').split(',').map(s => s.trim())
-))].filter(s => s.length > 0);
+const listingServices = [...new Set(listings.flatMap(l => {
+  if (Array.isArray(l.services)) {
+    return l.services.map(s => String(s || '').trim());
+  }
+  return String(l.services || '').split(',').map(s => s.trim());
+}))].filter(s => s.length > 0);
 
 const services = listingServices.length > 0
   ? listingServices
@@ -80,8 +87,8 @@ const searchIndex = listings.map(l => ({
   name: l.name,
   city: l.city,
   state: l.state,
-  zip: l.zip,
-  services: l.services || '',
+  zip: l.zip || '',
+  services: Array.isArray(l.services) ? l.services.join(', ') : (l.services || ''),
   featured: !!l.featured
 }));
 
@@ -100,10 +107,10 @@ Object.keys(listingsByState).forEach(state => {
 
   const statePageContent = `---
 layout: state.njk
-state: ${state}
+state: ${yamlQuote(state)}
 cities: ${JSON.stringify(citiesInState)}
-title: ${config.servicePlural} in ${state}
-description: Find trusted ${config.servicePlural} in ${state}. Browse our directory of ${stateListings.length} ${config.serviceName} companies.
+title: ${yamlQuote(`${config.servicePlural} in ${state}`)}
+description: ${yamlQuote(`Find trusted ${config.servicePlural} in ${state}. Browse our directory of ${stateListings.length} ${config.serviceName} companies.`)}
 permalink: /${stateSlug}/index.html
 ---`;
 
@@ -118,10 +125,10 @@ permalink: /${stateSlug}/index.html
 
     const cityPageContent = `---
 layout: city.njk
-state: ${state}
-city: ${city}
-title: Seawall repair ${city} ${state} | ${config.servicePlural}
-description: Looking for seawall repair near me in ${city}, ${state}? Compare local seawall repair companies and services. ${cityListings.length} listing${cityListings.length === 1 ? '' : 's'} available.
+state: ${yamlQuote(state)}
+city: ${yamlQuote(city)}
+title: ${yamlQuote(`Seawall repair ${city} ${state} | ${config.servicePlural}`)}
+description: ${yamlQuote(`Looking for seawall repair near me in ${city}, ${state}? Compare local seawall repair companies and services. ${cityListings.length} listing${cityListings.length === 1 ? '' : 's'} available.`)}
 permalink: /${stateSlug}/${citySlug}/index.html
 ---`;
 
@@ -137,9 +144,9 @@ if (listings.length > 0) {
     const desc = (listing.description || `${listing.name} in ${listing.city}, ${listing.state}`).substring(0, 155);
     const listingPageContent = `---
 layout: listing.njk
-listingId: ${listing.id}
-title: ${listing.name} - ${listing.city}, ${listing.state}
-description: ${desc.replace(/"/g, '\\"')}
+listingId: ${yamlQuote(listing.id)}
+title: ${yamlQuote(`${listing.name} - ${listing.city}, ${listing.state}`)}
+description: ${yamlQuote(desc)}
 permalink: /listing/${listing.id}/index.html
 ---`;
 
