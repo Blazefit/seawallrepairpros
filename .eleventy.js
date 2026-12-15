@@ -83,12 +83,6 @@ module.exports = function(eleventyConfig) {
     return `${n} ${n === 1 ? noun : (pluralNoun || noun + 's')}`;
   });
 
-  // "a, b and c" for use mid-sentence; leaves acronyms such as "HOA" capitalized.
-  eleventyConfig.addFilter('listJoin', function(items) {
-    const words = (items || []).map(s => /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
-    return words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : (words[0] || '');
-  });
-
   // Fills {state}, {st} and {city} placeholders in config copy.
   eleventyConfig.addFilter('fill', function(template, vars) {
     return String(template || '').replace(/\{(\w+)\}/g, (match, key) => (vars && key in vars ? vars[key] : match));

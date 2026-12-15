@@ -104,7 +104,7 @@ bodyClass: state
     </div>
     {{ ownerLink | safe }}
     {% endif %}
-    <div class="section-head"><h2 id="all-cities">{% if meta.cities.length == 1 %}1 listed {{ stateLabel }} city{% else %}All {{ meta.cities.length }} listed {{ stateLabel }} cities{% endif %}</h2><span class="muted" role="status" id="city-count">{{ meta.cities.length | plural('city', 'cities') }}</span></div>
+    <div class="section-head"><h2 id="all-cities">{% if meta.cities.length == 1 %}1 listed {{ stateLabel }} city{% else %}All {{ meta.cities.length }} listed {{ stateLabel }} cities{% endif %}</h2><span class="sr-only" role="status" id="city-count">{{ meta.cities.length | plural('city', 'cities') }}</span></div>
     {% set letters = [] %}
     {% for c in meta.cities %}{% set first = c.name | first | upper %}{% if first not in letters and letters.push(first) %}{% endif %}{% endfor %}
     {% if meta.cities.length >= 20 %}

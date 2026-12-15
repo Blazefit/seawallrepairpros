@@ -140,10 +140,10 @@ bodyClass: listing
       <h2>About {{ listing.name }}</h2>
       {% if listing.description %}
       <p class="about-text">{{ listing.description }}</p>
-      {% else %}
-      <p class="about-text">{{ listing.name }} is listed in {{ listing.city }}, {{ listing.stateName }}.{% if listing.serviceList.length %} Its listed services include {{ listing.serviceList | listJoin }}.{% endif %}</p>
-      {% endif %}
       <p class="small muted">Contact the business directly to confirm availability and whether it serves your property.</p>
+      {% else %}
+      <p class="about-text">{{ listing.name }} is {{ ('a ' + config.copy.tradeLabelSingular + ' listed') if listing.serviceList.length else 'listed' }} in {{ listing.city }}, {{ listing.stateName }}. Contact the business directly to confirm availability and whether it serves your property.</p>
+      {% endif %}
       {% if listing.serviceList.length %}
       <h3 class="subhead">Services listed</h3>
       <ul class="tags" aria-label="Listed services">{% for s in listing.serviceList %}<li>{{ s }}</li>{% endfor %}</ul>
