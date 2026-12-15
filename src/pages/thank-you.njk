@@ -9,16 +9,27 @@ bodyClass: thanks
 <section class="intro pattern">
   <div class="wrap narrow">
     <span class="done-mark">{{ icon('circle-check') | safe }}</span>
-    <h1>We’ve received your request</h1>
+    <h1 data-type="default">We’ve received your request</h1>
+    <h1 data-type="claim" hidden>We’ve received your claim.</h1>
+    <h1 data-type="featured" hidden>Your pricing request has been received.</h1>
+    <h1 data-type="listing" hidden>Your listing request has been received.</h1>
     <p class="lede" data-type="default">Thank you for reaching out. We’ll review your submission and reply by email within 1–2 business days.</p>
-    <p class="lede" data-type="claim" hidden>Thanks for claiming your listing. We’ll review your connection to the business and reply by email within 1–2 business days.</p>
-    <p class="lede" data-type="featured" hidden>Thanks for your interest in featured placement. We’ll reply by email with availability and pricing for your city within 1–2 business days. Nothing has been charged.</p>
+    <p class="lede" data-type="claim" hidden>We’ll review your connection to <strong data-thanks-name>the business</strong> and contact you by email within 1–2 business days.</p>
+    <p class="lede" data-type="featured" hidden>We’ll reply by email with placement options, availability and pricing for your city within 1–2 business days. Nothing has been charged.</p>
+    <p class="lede" data-type="listing" hidden>We’ll check the details and reply by email within 1–2 business days. Standard listings are free.</p>
   </div>
 </section>
 <section class="wrap block narrow">
-  <div class="actions">
+  <div class="panel upsell pitch pattern" data-type="claim" hidden>
+    <p class="kicker">Optional</p>
+    <h2>Interested in more visibility in <span data-thanks-city>your city</span>?</h2>
+    <p>Preview how your business could appear above standard listings when homeowners search your area.</p>
+    <div class="actions"><a href="{{ '/get-featured/' | url }}" class="btn highlight" data-thanks-feature>{{ icon('briefcase') | safe }}Preview my featured listing</a><a href="{{ '/' | url }}" class="textlink" data-thanks-profile hidden>Return to my business profile</a></div>
+    <p class="small">You don’t need to buy anything to complete your claim.</p>
+  </div>
+  <div class="actions" data-type="default featured listing">
     <a href="{{ '/' | url }}" class="btn dark">{{ icon('search') | safe }}Back to the directory</a>
-    <a href="{{ '/get-featured/' | url }}" class="textlink" data-type="claim" hidden>How featured placement works</a>
+    <a href="{{ '/get-featured/' | url }}" class="textlink" data-type="listing" hidden>How featured placement works</a>
   </div>
   {% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %}
   <p class="small muted thanks-note">Questions in the meantime? Email <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
