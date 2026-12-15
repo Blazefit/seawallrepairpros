@@ -17,11 +17,11 @@ templateEngineOverride: njk
 {% set exampleCity = top.name if top else 'Your city' %}
 {% set exampleServices = [] %}
 {% for s in config.services.slice(0, 2).concat(config.services.slice(-1)) %}{% if s.name not in exampleServices and exampleServices.push(s.name) %}{% endif %}{% endfor %}
-{% set example = { id: 'example', name: config.copy.previewName, city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'business', website: 'example', primary: true, mine: true } %}
-{% set featuredExample = { id: 'example', name: config.copy.previewName, city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'business', website: 'example', primary: true, mine: true, featured: true, description: config.copy.previewIntro, photo: '/assets/shore-sm.webp' | url, photo_alt: 'Illustrative waterfront image' } %}
+{% set example = { id: 'example', name: config.copy.previewName, initials: config.copy.previewInitials, city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'business', website: 'example', primary: true, mine: true } %}
+{% set featuredExample = { id: 'example', name: config.copy.previewName, initials: config.copy.previewInitials, city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'business', website: 'example', primary: true, mine: true, featured: true, description: config.copy.previewIntro, photo: '/assets/shore-sm.webp' | url, photo_alt: 'Illustrative waterfront image' } %}
 {% set otherExample = { id: 'other', name: 'Business name', city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'number', website: 'example', primary: true } %}
 {% set cta %}{{ icon('briefcase') | safe }}<span>Request pricing for my city</span>{% endset %}
-{% set exampleNote = 'Example listing using an illustrative image. No contractor has purchased this placement.' %}
+{% set exampleNote = config.copy.previewNote %}
 <section class="sell-page pattern" data-primary-service="{{ config.primaryService }}" data-noun="{{ config.copy.contractorNoun }}" data-note="{{ exampleNote }}">
   <div class="wrap feature-hero">
     <div class="offer">
@@ -40,19 +40,27 @@ templateEngineOverride: njk
       <p class="preview-label" id="preview-title">Illustrative preview</p>
       {{ card(featuredExample, 2, '', true) | safe }}
       <p class="example-note small" data-example-note>{{ exampleNote }}</p>
-      <details class="customize">
-        <summary>Try your own logo and project photo</summary>
-        <div class="customize-fields">
-          <label class="file"><span>Logo</span><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="logo"></label>
-          <label class="file"><span>Project photo</span><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="photo"></label>
+      <div class="customize" hidden>
+        <button type="button" class="customize-preview" aria-controls="preview-editor" aria-expanded="false">Customize this preview</button>
+        <p class="preview-helper">Try your company logo and a project photo.</p>
+        <div class="customize-panel" id="preview-editor" hidden>
+          <h3>Preview your business</h3>
+          <p>Search our directory to load your existing listing or enter your business name below.</p>
+          <label for="preview-business">Business name</label>
+          <input id="preview-business" type="search" placeholder="Find your business" autocomplete="organization" maxlength="140">
+          <ul class="lookup-results" data-lookup-results hidden></ul>
+          <div class="customize-fields">
+            <label class="file"><span>Logo</span><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="logo"></label>
+            <label class="file"><span>Project photo</span><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="photo"></label>
+          </div>
+          <p class="small muted">Your images stay on this device during the preview. They aren’t uploaded or sent with the form.</p>
         </div>
-        <p class="small muted">Your images stay on this device during the preview. They aren’t uploaded or sent with the form.</p>
-      </details>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="wrap block feature-main">
+<div class="wrap block feature-main{% if not topMeta %} no-market{% endif %}">
   <section id="request" class="panel form-box" aria-labelledby="form-title">
     <div class="picked" data-picked hidden>
       <p class="kicker">{{ icon('briefcase') | safe }}Your listing</p>
@@ -74,9 +82,12 @@ templateEngineOverride: njk
         <div class="field full"><label for="phone">Phone <span>(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="32"></div>
       </div>
       <button class="btn highlight submit" type="submit">Email me pricing &amp; availability</button>
-      <p class="small muted reassure">No payment or commitment required. We’ll email your placement options.</p>
       {{ formFoot() | safe }}
     </form>
+    <div class="pricing-next-steps">
+      <h3>What happens next?</h3>
+      <ol>{% for step in config.copy.pricingSteps %}<li><strong>{{ step.title }}</strong><span>{{ step.text }}</span></li>{% endfor %}</ol>
+    </div>
     <p class="small muted form-aside">Only need to correct a listing? <a href="{{ '/claim-listing/' | url }}">Find your listing</a> and claim it for free.</p>
   </section>
 
@@ -115,32 +126,45 @@ templateEngineOverride: njk
   {% if topMeta %}
   <section id="market" aria-labelledby="market-title">
     <p class="kicker">Directory coverage</p>
-    <h2 id="market-title">See where your business would appear</h2>
-    <p class="description" data-market-sentence>{{ top.name }} has {{ topMeta.count | plural('directory listing') }}{% if topMeta.primaryCount %}, including {{ topMeta.primaryCount | plural('business', 'businesses') }} that {{ 'lists' if topMeta.primaryCount == 1 else 'list' }} {{ config.primaryService }}{% endif %}. Explore the current results to see the placement opportunity.</p>
-    <div class="market-grid">
-      <div>
-        <table class="coverage">
-          <caption class="sr-only">Directory coverage for <span data-market-name>{{ top.name }}, {{ top.state }}</span></caption>
-          <tbody>
-            <tr data-row="city"><th scope="row"><span data-market-city>{{ top.name }}</span> {{ config.copy.contractorNoun }} listings</th><td data-value="city">{{ topMeta.count }}</td></tr>
-            <tr data-row="city"><th scope="row"><span data-market-city>{{ top.name }}</span> listings offering {{ config.primaryService }}</th><td data-value="cityPrimary">{{ topMeta.primaryCount }}</td></tr>
-            <tr><th scope="row"><span data-market-state>{{ topStateMeta.name }}</span> {{ config.copy.contractorNoun }} listings</th><td data-value="state">{{ topStateMeta.count }}</td></tr>
-            <tr><th scope="row"><span data-market-state>{{ topStateMeta.name }}</span> cities represented</th><td data-value="stateCities">{{ topStateMeta.cities.length }}</td></tr>
-          </tbody>
-        </table>
-        <p class="small muted">These figures describe directory coverage. They do not represent visitor traffic or customer inquiries.</p>
-        <a class="btn dark" data-market-link href="{{ ('/' + top.state.toLowerCase() + '/' + top.slug + '/') | url }}">View {{ top.name }} results</a>
-      </div>
-      <ul class="placements" aria-label="Where featured listings appear">
-        <li><span class="symbol">{{ icon('pin') | safe }}</span><div><strong>City pages</strong><p>Above standard listings within the relevant service group on eligible city pages.</p></div></li>
-        <li><span class="symbol">{{ icon('map') | safe }}</span><div><strong>State pages</strong><p>In a clearly labeled Featured section on eligible state pages.</p></div></li>
-        <li><span class="symbol">{{ icon('search') | safe }}</span><div><strong>Site search</strong><p>Above standard results when your business matches the selected search.</p></div></li>
-        <li><span class="symbol">{{ icon('briefcase') | safe }}</span><div><strong>Your profile</strong><p>A highlighted profile with your supplied logo, project photograph and business introduction.</p></div></li>
-      </ul>
-    </div>
+    <h2 id="market-title">Explore your local placement</h2>
+    <p class="description">Choose a city to see the current directory listings and where a featured business could appear.</p>
+    <form class="market-picker" data-market-form hidden>
+      <label for="market-search">City or ZIP code</label>
+      <div class="market-search"><input id="market-search" type="search" list="market-cities" placeholder="Enter a city or ZIP" autocomplete="off"><button type="submit" class="btn dark">View market</button></div>
+      <datalist id="market-cities"></datalist>
+      <p class="market-error small" role="status" hidden>We don’t currently have listings for this location. You can still <a href="{{ '/claim-listing/#add' | url }}">request information about adding your business</a>.</p>
+    </form>
+    <p class="market-label"><span data-market-prefix>Example market:</span> <strong data-market-name>{{ top.name }}, {{ top.state }}</strong></p>
+    <p class="market-sentence" data-market-sentence>{{ top.name }} has {{ topMeta.count | plural('directory listing') }}{% if topMeta.primaryCount %}, including {{ topMeta.primaryCount | plural('business', 'businesses') }} that {{ 'lists' if topMeta.primaryCount == 1 else 'list' }} {{ config.primaryService }}{% endif %}. Explore the current results to see the placement opportunity.</p>
+    <table class="coverage">
+      <caption class="sr-only">Directory coverage</caption>
+      <tbody>
+        <tr data-row="city"><th scope="row"><span data-market-city>{{ top.name }}</span> {{ config.copy.contractorNoun }} listings</th><td data-value="city">{{ topMeta.count }}</td></tr>
+        <tr data-row="city"><th scope="row"><span data-market-city>{{ top.name }}</span> listings offering {{ config.primaryService }}</th><td data-value="cityPrimary">{{ topMeta.primaryCount }}</td></tr>
+        <tr><th scope="row"><span data-market-state>{{ topStateMeta.name }}</span> {{ config.copy.contractorNoun }} listings</th><td data-value="state">{{ topStateMeta.count }}</td></tr>
+        <tr><th scope="row"><span data-market-state>{{ topStateMeta.name }}</span> cities represented</th><td data-value="stateCities">{{ topStateMeta.cities.length }}</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">These figures describe directory coverage. They do not represent visitor traffic or customer inquiries.</p>
+    <a class="btn dark" data-market-link href="{{ ('/' + top.state.toLowerCase() + '/' + top.slug + '/') | url }}">View {{ top.name }} results</a>
   </section>
   {% endif %}
 </div>
+
+<section class="block wrap why" id="why" aria-labelledby="why-title">
+  <p class="kicker">Featured placement</p>
+  <h2 id="why-title">Why advertise here?</h2>
+  <ul class="advertising-benefits">
+    {% for b in config.copy.advertiseBenefits %}<li class="advertising-benefit"><span class="symbol">{{ icon(b.icon) | safe }}</span><div><h3>{{ b.title }}</h3><p>{{ b.text }}</p></div></li>{% endfor %}
+  </ul>
+  <h3 class="placements-title">Where featured listings appear</h3>
+  <ul class="placements">
+    <li><strong>City pages</strong><p>Above standard listings within the relevant service group on eligible city pages.</p></li>
+    <li><strong>State pages</strong><p>In a clearly labeled Featured section on eligible state pages.</p></li>
+    <li><strong>Site search</strong><p>Above standard results when your business matches the selected search.</p></li>
+    <li><strong>Your profile</strong><p>A highlighted profile with your supplied logo, project photograph and business introduction.</p></li>
+  </ul>
+</section>
 
 <section class="soft" id="faq">
   <div class="wrap block split">

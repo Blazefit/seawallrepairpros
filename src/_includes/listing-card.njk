@@ -11,7 +11,7 @@
     {% if listing.featured %}<p class="paid">Featured · Paid placement</p>{% endif %}
     <div class="id-block">
       {% if listing.featured and listing.logo %}<img class="mono logo" src="{{ listing.logo }}" alt="" width="56" height="56" loading="lazy">
-      {%- else %}<span class="mono" aria-hidden="true"{% if preview %} data-preview="initials"{% endif %}>{{ listing.name | initials }}</span>{% if preview and listing.featured %}<img class="mono logo" alt="" width="56" height="56" data-preview="logo" hidden>{% endif %}{% endif %}
+      {%- else %}<span class="mono" aria-hidden="true"{% if preview %} data-preview="initials"{% endif %}>{{ listing.initials or (listing.name | initials) }}</span>{% if preview and listing.featured %}<img class="mono logo" alt="" width="56" height="56" data-preview="logo" hidden>{% endif %}{% endif %}
       <div>
         <h{{ headingLevel }} class="card-title">{% if preview %}<span data-preview="name">{{ listing.name }}</span>{% else %}<a href="{{ profile }}">{{ listing.name }}</a>{% endif %}</h{{ headingLevel }}>
         <p class="address">{{ icon('pin') | safe }}<span>{% if listing.address and not preview %}<span class="street">{{ listing.address }}, </span>{% endif %}<span data-preview="location">{{ listing.city }}, {{ listing.state }}</span>{% if listing.zip and not preview %} {{ listing.zip }}{% endif %}</span></p>

@@ -60,8 +60,21 @@
     "tradeLabelSingular": "marine contractor",
     "stateOwnerTitle": "Marine contractor in {state}?",
     "stateOwnerText": "Find your listing or explore paid placement in the cities you serve.",
-    "previewIntro": "Introduce your company, describe the waterfront projects you handle and explain which areas you serve.",
-    "previewName": "Your marine construction business",
+    "previewIntro": "Showcase your seawall repairs, waterfront construction projects and the communities your business serves.",
+    "previewName": "Your Company Name",
+    "previewInitials": "YC",
+    "previewNote": "Illustrative advertising preview. Photograph shown for demonstration purposes.",
+    "advertiseBenefits": [
+      { "icon": "search", "title": "Reach a specialized audience", "text": "Your business appears alongside searches for seawall repair and marine construction services." },
+      { "icon": "phone", "title": "Keep customer relationships direct", "text": "Homeowners can call your business or visit your website without submitting a referral form." },
+      { "icon": "image", "title": "Showcase your work", "text": "Use your own project photograph, logo and introduction to distinguish your business." },
+      { "icon": "pin", "title": "Choose your market", "text": "Request placement in the eligible locations where your business operates." }
+    ],
+    "pricingSteps": [
+      { "title": "Request your options", "text": "Tell us which city you want to advertise in." },
+      { "title": "Review your placement", "text": "We’ll email you availability, pricing and placement details." },
+      { "title": "Decide whether to proceed", "text": "Review the offer before committing to anything." }
+    ],
     "stateHeading": "Seawall repair and marine contractors in {state}",
     "cityHeading": "Seawall repair in {city}, {st}",
     "primaryGroupHeading": "Seawall repair contractors",
@@ -127,6 +140,11 @@
     "highlight-hover": "#ffda7e",
     "edge": "#d7e4e6",
     "line": "#aec4c9"
+  },
+  "marketActivity": {
+    "enabled": false,
+    "reportingPeriod": "",
+    "markets": {}
   },
   "isDemo": false
 }

@@ -133,6 +133,7 @@
       setText('[data-market-city]', next.city || '');
       setText('[data-market-state]', stateName);
       setText('[data-market-name]', next.city ? next.city + ', ' + next.state : stateName);
+      setText('[data-market-prefix]', 'Showing:');
       for (const [key, value] of Object.entries(values)) setText('[data-value="' + key + '"]', String(value));
       all('tr[data-row="city"]').forEach(row => { row.hidden = !next.city; });
       const p = pool.filter(offers).length;
@@ -152,13 +153,72 @@
       return label;
     }
 
-    function personalize(next, title) {
+    let current = null;
+    const lede = one('[data-market-lede]');
+    const ledeDefault = lede.textContent;
+    const titleFor = label => current ? 'See how ' + current.name + ' could appear in ' + label + '.' : 'Get your business featured in ' + label + '.';
+
+    // overwrite: a choice the visitor just made replaces whatever the form holds.
+    function personalize(next, overwrite) {
       const label = showMarket(next);
-      one('[data-market-title]').textContent = title || 'Get your business featured in ' + label + '.';
-      setCta('Get ' + label + ' pricing');
-      if (next.city && !field('city').value) field('city').value = next.city;
-      if (!field('state').value) field('state').value = next.state;
+      one('[data-market-title]').textContent = titleFor(label);
+      setCta('Request ' + label + ' pricing');
+      if (next.city && (overwrite || !field('city').value)) field('city').value = next.city;
+      if (overwrite || !field('state').value) field('state').value = next.state;
+      live();
     }
+
+    const picked = one('[data-picked]');
+    const idField = field('listing_id');
+    const nameField = field('listing_name');
+
+    function loadListing(listing, overwrite) {
+      current = listing;
+      exclude = listing.id;
+      lede.textContent = 'Preview your business above standard contractor listings in your local market.';
+      idField.value = listing.id;
+      nameField.value = listing.name;
+      idField.disabled = nameField.disabled = false;
+      if (overwrite || !field('business_name').value) field('business_name').value = listing.name;
+      if (overwrite || !field('phone').value) field('phone').value = listing.phone || '';
+      for (const [el, html] of defaults) if (el.dataset.preview === 'services' || el.dataset.preview === 'intro') el.innerHTML = html;
+      const tags = services(listing);
+      if (tags.length) for (const list of inMine('services')) list.replaceChildren(...tagItems(tags, primary));
+      fill('intro', listing.description || '');
+      for (const btn of inMine('website')) btn.hidden = !listing.website;
+      if (note) note.textContent = 'Illustrative advertising preview using the public details of ' + listing.name + '. Photograph shown for demonstration purposes.';
+      one('[data-picked-name]').textContent = listing.name;
+      one('[data-picked-location]').textContent = listing.city + ', ' + listing.state;
+      picked.hidden = false;
+      personalize({ city: listing.city, citySlug: listing.citySlug, state: listing.state }, overwrite);
+    }
+
+    one('[data-picked-continue]').addEventListener('click', () => {
+      picked.hidden = true;
+      field('email').focus();
+    });
+    function clearListing() {
+      picked.hidden = true;
+      current = null;
+      idField.value = nameField.value = '';
+      idField.disabled = nameField.disabled = true;
+      field('business_name').value = '';
+      field('phone').value = '';
+      for (const [el, html] of defaults) el.innerHTML = html;
+      for (const btn of inMine('website')) btn.hidden = false;
+      if (note) note.textContent = page.dataset.note;
+      lede.textContent = ledeDefault;
+      exclude = '';
+      if (market) one('[data-market-title]').textContent = titleFor(market.city || stateNameOf(market.state));
+      renderOthers();
+      history.replaceState(null, '', location.pathname + location.hash);
+      live();
+    }
+    one('[data-picked-change]').addEventListener('click', () => {
+      clearListing();
+      history.replaceState(null, '', location.pathname + '#request');
+      field('business_name').focus();
+    });
 
     const params = new URLSearchParams(location.search);
     const listingId = params.get('listing');
@@ -167,48 +227,7 @@
     const listing = listingId ? index.find(e => e.id === listingId) : null;
 
     if (listing) {
-      exclude = listing.id;
-      personalize({ city: listing.city, citySlug: listing.citySlug, state: listing.state }, 'See how ' + listing.name + ' could appear in ' + listing.city + '.');
-      one('[data-market-lede]').textContent = 'Preview your business above standard contractor listings in your local market.';
-      const picked = one('[data-picked]');
-      const idField = field('listing_id');
-      const nameField = field('listing_name');
-      const apply = () => {
-        idField.value = listing.id;
-        nameField.value = listing.name;
-        idField.disabled = nameField.disabled = false;
-        if (!field('business_name').value) field('business_name').value = listing.name;
-        if (listing.phone && !field('phone').value) field('phone').value = listing.phone;
-        const tags = services(listing);
-        if (tags.length) for (const list of inMine('services')) list.replaceChildren(...tagItems(tags, primary));
-        fill('intro', listing.description || '');
-        for (const btn of inMine('website')) btn.hidden = !listing.website;
-        if (note) note.textContent = 'Preview using the public details of ' + listing.name + ' with an illustrative image. Not live on the site. No contractor has purchased this placement.';
-        live();
-      };
-      one('[data-picked-name]').textContent = listing.name;
-      one('[data-picked-location]').textContent = listing.city + ', ' + listing.state;
-      picked.hidden = false;
-      apply();
-      one('[data-picked-continue]').addEventListener('click', () => {
-        picked.hidden = true;
-        field('email').focus();
-      });
-      one('[data-picked-change]').addEventListener('click', () => {
-        picked.hidden = true;
-        idField.value = nameField.value = '';
-        idField.disabled = nameField.disabled = true;
-        field('business_name').value = '';
-        field('phone').value = '';
-        for (const [el, html] of defaults) el.innerHTML = html;
-        for (const btn of inMine('website')) btn.hidden = false;
-        if (note) note.textContent = page.dataset.note;
-        exclude = '';
-        renderOthers();
-        history.replaceState(null, '', location.pathname + '#request');
-        live();
-        field('business_name').focus();
-      });
+      loadListing(listing, false);
     } else if (citySlug && stateCode) {
       const entry = index.find(e => e.citySlug === citySlug && e.state === stateCode);
       if (entry) personalize({ city: entry.city, citySlug, state: stateCode });
@@ -216,6 +235,103 @@
       personalize({ state: stateCode });
     }
     if (market === top) renderOthers();
+
+    // Customize panel: look up an existing listing in the directory index, or use a typed name.
+    const customize = one('.customize');
+    if (customize) {
+      customize.hidden = false;
+      const opener = one('.customize-preview', customize);
+      const panel = one('#preview-editor');
+      const lookup = one('#preview-business');
+      const results = one('[data-lookup-results]');
+      opener.addEventListener('click', () => {
+        const open = opener.getAttribute('aria-expanded') !== 'true';
+        opener.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+        if (open) lookup.focus();
+      });
+      const choose = entry => {
+        results.hidden = true;
+        lookup.value = entry.name;
+        loadListing(entry, true);
+        history.replaceState(null, '', location.pathname + '?listing=' + encodeURIComponent(entry.id));
+      };
+      const useName = name => {
+        results.hidden = true;
+        if (current) clearListing();
+        field('business_name').value = name;
+        live();
+      };
+      const option = (text, detail, action) => {
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        const strong = document.createElement('strong');
+        strong.textContent = text;
+        button.append(strong);
+        if (detail) {
+          const span = document.createElement('span');
+          span.textContent = detail;
+          button.append(span);
+        }
+        button.addEventListener('click', action);
+        li.append(button);
+        return li;
+      };
+      const matchesFor = q => index.filter(e => window.directoryNormalize(e.name).includes(q)).slice(0, 5);
+      lookup.addEventListener('input', () => {
+        const typed = lookup.value.trim();
+        const q = window.directoryNormalize(typed);
+        if (q.length < 2) {
+          results.hidden = true;
+          return;
+        }
+        const items = matchesFor(q).map(entry => option(entry.name, entry.city + ', ' + entry.state, () => choose(entry)));
+        items.push(option('Use “' + typed + '”', 'Not listed yet? Preview with this name.', () => useName(typed)));
+        results.replaceChildren(...items);
+        results.hidden = false;
+      });
+      lookup.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        const typed = lookup.value.trim();
+        const q = window.directoryNormalize(typed);
+        if (!q) return;
+        const first = matchesFor(q)[0];
+        if (first) choose(first);
+        else useName(typed);
+      });
+    }
+
+    // Market picker: a covered city or ZIP updates coverage, previews, form and CTA.
+    const picker = one('[data-market-form]');
+    if (picker) {
+      picker.hidden = false;
+      const input = one('#market-search', picker);
+      const error = one('.market-error', picker);
+      const cities = new Map();
+      for (const e of index) cities.set(e.city + ', ' + e.state, e);
+      one('#market-cities').replaceChildren(...[...cities.keys()].sort().map(label => {
+        const opt = document.createElement('option');
+        opt.value = label;
+        return opt;
+      }));
+      const resolve = raw => {
+        const text = raw.trim();
+        if (/^\d{5}$/.test(text)) return index.find(e => String(e.zip || '').slice(0, 5) === text);
+        const parts = text.split(',');
+        const city = window.directoryNormalize(parts[0]);
+        const st = (parts[1] || '').trim().toUpperCase();
+        return index.find(e => window.directoryNormalize(e.city) === city && (!st || e.state === st || window.directoryNormalize(e.stateName) === window.directoryNormalize(st)));
+      };
+      picker.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!input.value.trim()) return;
+        const entry = resolve(input.value);
+        error.hidden = Boolean(entry);
+        if (entry) personalize({ city: entry.city, citySlug: entry.citySlug, state: entry.state }, true);
+      });
+    }
 
     // Switch between the side-by-side comparison and an example results page.
     const toggle = one('.view-toggle');
