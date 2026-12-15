@@ -1,0 +1,79 @@
+---
+layout: base.njk
+title: Find and Claim Your Business Listing
+description: Search for your company to review its public listing, request corrections or claim your free listing. Not listed yet? Request a free standard listing.
+permalink: /claim-listing/index.html
+bodyClass: claim-page
+---
+{% from "icons.njk" import icon %}
+{% from "panels.njk" import formMeta, formFoot with context %}
+{% set stats = listingsData.stats %}
+<section class="intro pattern">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Claim a listing</span></nav>
+    <p class="kicker">For business owners</p>
+    <h1>Find your business listing</h1>
+    <p class="lede">Search for your company to review your public information, request corrections or claim your free listing.</p>
+    <form class="search-box hero-search" id="find-form" role="search" action="{{ '/claim-listing/' | url }}" method="get">
+      <label for="find" class="sr-only">Enter your business name</label>
+      {{ icon('briefcase') | safe }}<input id="find" type="search" name="name" placeholder="Enter your business name" required maxlength="100" autocomplete="organization" enterkeyhint="search">
+      <button type="submit" class="btn highlight">{{ icon('search') | safe }}<span>Find my listing</span></button>
+    </form>
+    <noscript><p class="small">Search needs JavaScript. You can also <a href="{{ '/#states' | url }}">browse by state</a> to find your city page.</p></noscript>
+  </div>
+</section>
+
+<div class="wrap block two-col">
+  <section aria-labelledby="find-title">
+    <div class="find-results" hidden>
+      <div class="section-head"><h2 id="find-title" tabindex="-1">Is this your business?</h2><span class="muted" id="find-count" role="status"></span></div>
+      <ul class="find-list" id="find-list"></ul>
+      <template id="find-item">
+        <li class="find-item">
+          <div><strong data-name></strong><span class="muted" data-location></span></div>
+          <div class="actions"><a class="btn dark" data-claim-link>Claim this listing</a><a class="textlink" data-profile-link>View public profile</a></div>
+        </li>
+      </template>
+    </div>
+    <div class="find-empty panel" hidden>
+      <h2>Can’t find your company?</h2>
+      <p>Request a standard listing in our directory. It’s free.</p>
+      <a href="#add" class="btn dark">Request a standard listing</a>
+    </div>
+
+    <div class="panel form-box add-box" id="add">
+      <h2 tabindex="-1">Add your business</h2>
+      <p class="muted">Standard listings are free. We check every request before it’s published.</p>
+      <form id="listingForm" method="POST" action="{{ config.forms.endpoint }}" class="request-form" data-kind="listing">
+        {{ formMeta('listing') | safe }}
+        <div class="fields">
+          <div class="field full"><label for="add_business">Business name</label><input type="text" id="add_business" name="business_name" required autocomplete="organization" maxlength="140"></div>
+          <div class="field town"><label for="add_city">City</label><input type="text" id="add_city" name="city" required autocomplete="address-level2" maxlength="85"></div>
+          <div class="field state-input"><label for="add_state">State</label><input type="text" id="add_state" name="state" required autocomplete="address-level1" autocapitalize="characters" maxlength="2" pattern="[a-zA-Z]{2}" title="Enter a two-letter state abbreviation"></div>
+          <div class="field half"><label for="add_email">Business email</label><input type="email" id="add_email" name="email" required autocomplete="email" maxlength="254"></div>
+          <div class="field half"><label for="add_phone">Business phone</label><input type="tel" id="add_phone" name="phone" required autocomplete="tel" maxlength="32"></div>
+          <div class="field full"><label for="add_website">Website <span>(optional)</span></label><input type="url" id="add_website" name="website" autocomplete="url" placeholder="https://" maxlength="500"></div>
+          <div class="field full"><label for="add_services">Services offered <span>(optional)</span></label><input type="text" id="add_services" name="services" placeholder="{{ config.copy.servicesPlaceholder }}" maxlength="300"></div>
+        </div>
+        <button class="btn dark submit" type="submit">Request a standard listing</button>
+        {{ formFoot() | safe }}
+      </form>
+    </div>
+  </section>
+  <aside class="sidebar">
+    <div class="panel owner">
+      <p class="kicker">{{ icon('circle-check') | safe }}What claiming does</p>
+      <ul class="checklist">
+        <li>{{ icon('check') | safe }}<span>Request corrections to your phone, website, address and services.</span></li>
+        <li>{{ icon('check') | safe }}<span>We review your connection to the business before changing anything.</span></li>
+        <li>{{ icon('check') | safe }}<span>Claiming your standard listing is free. Paid placement is optional.</span></li>
+      </ul>
+      <p class="small muted">Claiming does not mean a business is licensed, endorsed or vetted by {{ config.siteName }}.</p>
+    </div>
+    <div class="pitch pattern"><p class="kicker">For contractors</p>
+      <h2>Want more visibility?</h2><p>See how your business could appear above standard listings in the cities you serve.</p>
+      <a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Explore featured placement</a>
+    </div>
+  </aside>
+</div>
+<script src="{{ '/js/claim.js' | url }}" defer></script>

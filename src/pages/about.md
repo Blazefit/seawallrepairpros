@@ -7,6 +7,7 @@ bodyClass: about
 templateEngineOverride: njk
 ---
 {% from "icons.njk" import icon %}
+{% from "panels.njk" import sources, pitch with context %}
 {% set stats = listingsData.stats %}
 <section class="intro pattern">
   <div class="wrap">
@@ -20,18 +21,18 @@ templateEngineOverride: njk
     <h2>What we cover</h2>
     <p>{{ config.siteName }} lists {{ config.servicePlural }} and related work when known, including:</p>
     <ul class="tags">{% for s in config.services %}<li>{{ s.name }}</li>{% endfor %}</ul>
-    <h2>How listings are compiled</h2>
-    <p>{{ config.copy.sourcesHtml | safe }} The directory has {{ stats.listings | plural('listing') }} in {{ stats.cities | plural('city', 'cities') }} across {{ stats.states | plural('state') }}{% if stats.lastUpdated %}, last checked {{ stats.lastUpdated | longDate }}{% endif %}.</p>
-    <p>Each profile shows its source and the date it was last checked. License numbers appear when the source includes them. We don’t publish reviews or ratings.</p>
+    <p>The directory has {{ stats.listings | plural('listing') }} in {{ stats.cities | plural('city', 'cities') }} across {{ stats.states | plural('state') }}. We don’t publish reviews or ratings.</p>
+    <h2 id="sources">Where our listings come from</h2>
+    {{ sources(stats) | safe }}
+    <h2 id="ranking">How listings are ordered</h2>
+    <p>On city pages, businesses that list {{ config.primaryService }} appear first. Businesses that list only related services follow in a separate group. Within each group, paid placements appear first and are labeled Featured. Standard listings are alphabetical.</p>
+    <p>Featured placement changes visibility only. It doesn’t move a business that doesn’t list {{ config.primaryService }} above one that does, and it says nothing about credentials or the quality of a contractor’s work.</p>
     <h2>For business owners</h2>
-    <p>If you operate a {{ config.serviceName }}, you can claim your listing to correct contact details and services, or request featured placement above standard listings on your city and state pages.</p>
+    <p>If you operate a {{ config.serviceName }}, you can <a href="{{ '/claim-listing/' | url }}">claim your listing</a> for free to correct contact details and services, or <a href="{{ '/get-featured/' | url }}">request featured placement</a> above standard listings.</p>
     <h2>Contact</h2>
     <p>Questions or corrections are welcome at <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
   </div>
   <aside class="sidebar">
-    <div class="pitch pattern"><p class="kicker">For contractors</p>
-      <h2>Want your business seen first?</h2><p>Preview a paid placement above standard listings in your city.</p>
-      <a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Get featured</a>
-    </div>
+    {{ pitch('Work in this industry?', 'See how your business could appear above standard listings in the cities you serve.', '/get-featured/', 'Explore featured placement') | safe }}
   </aside>
 </div>
