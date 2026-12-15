@@ -43,8 +43,8 @@ templateEngineOverride: njk
       <details class="customize">
         <summary>Try your own logo and project photo</summary>
         <div class="customize-fields">
-          <label class="file"><span>Logo</span><input type="file" accept="image/*" data-upload="logo"></label>
-          <label class="file"><span>Project photo</span><input type="file" accept="image/*" data-upload="photo"></label>
+          <label class="file"><span>Logo</span><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="logo"></label>
+          <label class="file"><span>Project photo</span><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="photo"></label>
         </div>
         <p class="small muted">Your images stay on this device during the preview. They aren’t uploaded or sent with the form.</p>
       </details>

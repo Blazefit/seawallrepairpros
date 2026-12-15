@@ -51,7 +51,7 @@
         const kind = input.dataset.upload;
         const file = input.files && input.files[0];
         if (urls[kind]) URL.revokeObjectURL(urls[kind]);
-        urls[kind] = file && file.type.startsWith('image/') ? URL.createObjectURL(file) : '';
+        urls[kind] = file && /^image\/(jpeg|png|webp)$/.test(file.type) ? URL.createObjectURL(file) : '';
         for (const img of inMine(kind)) {
           if (!img.dataset.default) img.dataset.default = img.getAttribute('src') || '';
           if (urls[kind]) img.src = urls[kind];
