@@ -22,12 +22,27 @@ Edit `site.config.json`:
 
 | Field | Purpose |
 | --- | --- |
-| `siteName` / `serviceName` / `servicePlural` | Brand and copy |
-| `niche` / `serviceTypes` | Niche label and common services shown on the home/about pages |
+| `siteName` / `brand` / `serviceName` / `servicePlural` | Brand name, two-tone logo text and copy |
+| `niche` / `serviceTypes` | Niche label used in titles and the get-featured form |
+| `primaryService` | Service counted in state and city intros ("3 of 5 list seawall repair") |
+| `services` | Display names in order. `match` is the lowercase value in `listings.json`; `art` (1–6) picks the illustration on the home page |
+| `licenseLookups` | Per-state license search link shown in the hiring checklist and on profiles |
+| `stateLicenseData` | Optional URL fragment for counting listings whose license links to state records |
+| `copy` | All niche text: hero, headings (`{state}`, `{st}`, `{city}` placeholders), checklist, FAQ, sources note |
 | `domain` + `basePath` | Canonical URL, sitemap, robots, FormSubmit `_next` redirects |
 | `contactEmail` | FormSubmit recipient |
-| `colors` | CSS variables injected in the base layout |
+| `colors` | Overrides for the CSS variables in `src/css/style.css` (`ink`, `action`, `highlight`, `tint`, ...) |
 | `isDemo` | When `true`, shows the demo banner (keep `false` for this site) |
+
+### Reusing the design on a sister site
+
+The layouts, partials (`src/_includes/`), `src/css/style.css` and `src/js/` are niche-neutral. To port them to another directory built from the same template:
+
+1. Copy `src/` (except `src/pages/<state>/` and `src/pages/listing/`, which the build generates), `build.js` and `.eleventy.js`.
+2. In `site.config.json`, set `brand`, `services`, `primaryService`, `licenseLookups`, `copy` and `colors`.
+3. Replace the artwork in `src/assets/` keeping the file names (`mark.svg`, `shore.webp`, `shore-sm.webp`, `contours.svg` and six service SVGs), or point the `--logo`, `--cover-*`, `--pattern` and `--service-1`…`--service-6` variables at new files. Update `src/favicon.svg`.
+
+Fonts are self-hosted DM Sans (SIL Open Font License, see `src/assets/DM-Sans-LICENSE.txt`). The hero image is an original illustration, not stock photography.
 
 ### Custom domain
 
@@ -111,10 +126,12 @@ git push origin main
 ├── .eleventy.js
 └── src/
     ├── index.njk
-    ├── _layouts/
-    ├── _data/
-    ├── css/
-    ├── js/
+    ├── _layouts/      base, state, city, listing
+    ├── _includes/     icons, listing card, shared panels
+    ├── _data/         listings data loader, state names
+    ├── assets/        fonts, logo, hero image, service art
+    ├── css/style.css  design tokens and components
+    ├── js/            site.js (shared), search.js (/?q=), listing.js (claim dialog)
     └── pages/
 ```
 
