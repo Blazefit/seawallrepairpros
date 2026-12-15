@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Find Seawall Repair Near You | Seawall Repair Pros</title>
+  <meta name="description" content="Search Florida contractors by city, ZIP or name. Compare seawall repair, construction and dock services or browse the directory by state.">
+  <link rel="canonical" href="https://seawallrepairpros.com/">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/dm-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./florida.js" defer></script>
+  <script src="./directory.js" defer></script>
+</head>
+<body class="home" data-root="./" data-domain="https://seawallrepairpros.com">
+<a href="#main" class="skip">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a href="./" class="brand"><span class="mark" aria-hidden="true"></span><span>Seawall Repair <b>Pros</b></span></a>
+    <nav aria-label="Main" class="desktop-links"><a href="./#search">Find contractors</a><a href="./fl/">Florida directory</a><a href="./#how">How it works</a></nav>
+    <a href="./get-featured/" class="btn navy head-cta"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12a38 38 0 0 0 20 0M12 12v3"/></svg>Get featured</a>
+    <details class="mobile-nav"><summary aria-label="Navigation menu"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
+      <nav aria-label="Mobile"><a href="./#search">Find contractors</a><a href="./fl/">Florida directory</a><a href="./#how">How it works</a><a href="./#states">Browse all states</a><a href="./get-featured/">Get featured</a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="kicker overline">Free contractor directory</p>
+        <h1>Find seawall repair<br><span class="accent">near you.</span></h1>
+        <p class="lede">Compare Florida marine contractors by service and call them directly. No sign-up required.</p>
+        <form role="search" class="search-box" action="/" method="get">
+      <label for="search" class="sr-only">Search Florida by city, ZIP code, company or service</label>
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><input id="search" data-profile="listing/crocker-marine-services-fort-myers/" type="search" name="q" placeholder="City, ZIP or company" required maxlength="100" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="btn sun" aria-label="Search"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.1 16.1 5 5"/></svg><span>Search</span></button>
+    </form>
+        <div class="try"><span>Explore Florida</span><a href="./fl/fort-myers/">Fort Myers</a><a href="./?q=Cape+Coral">Cape Coral</a><a href="./?q=Sarasota">Sarasota</a></div>
+        <noscript><p>Search requires JavaScript. <a href="./fl/">Browse Florida cities</a> or <a href="./#states">select a state</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block results" aria-labelledby="result-title" hidden>
+    <div class="section-head"><h2 id="result-title" tabindex="-1">Search results</h2><a href="./" class="textlink">Clear search</a></div>
+    <p class="muted" id="result-count" role="status"></p>
+    <div id="matches" class="cards"></div>
+    <button class="btn outline" id="more" type="button" hidden>Show more results</button>
+    <p class="other-states">Searching outside Florida? <a href="#states">Browse all 21 states</a>.</p>
+    <template id="hit">
+      <article class="card"><div><h3><a data-name></a></h3>
+        <p class="address"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span data-address></span></p><ul class="tags"></ul></div>
+        <div class="card-actions"><a class="btn teal" data-phone><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.7 3H4.5a2 2 0 0 0-2 2C3.6 14.4 9.6 20.4 19 21.5a2 2 0 0 0 2-2v-3.2a2 2 0 0 0-1.6-2l-3.1-.9a2 2 0 0 0-2.1.6l-1.4 1.5a15 15 0 0 1-4.3-4.3L10 9.8a2 2 0 0 0 .6-2.1l-.9-3.1a2 2 0 0 0-2-1.6Z"/></svg><span></span></a><a class="btn outline" data-profile>View profile</a></div>
+      </article>
+    </template>
+  </section>
+  <section class="trust" aria-label="Directory facts">
+    <div class="wrap">
+      <div class="benefit"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg></span><div><strong>201 listings in 21 states</strong><p>104 contractors listed in Florida</p></div></div>
+      <div class="benefit"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v2m-6-7v6h6M8 9h2M8 13h2"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></svg></span><div><strong>License information</strong><p><a href="#sources">49 license numbers · 7 Florida links</a></p></div></div>
+      <div class="benefit"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.7 3H4.5a2 2 0 0 0-2 2C3.6 14.4 9.6 20.4 19 21.5a2 2 0 0 0 2-2v-3.2a2 2 0 0 0-1.6-2l-3.1-.9a2 2 0 0 0-2.1.6l-1.4 1.5a15 15 0 0 1-4.3-4.3L10 9.8a2 2 0 0 0 .6-2.1l-.9-3.1a2 2 0 0 0-2-1.6Z"/></svg></span><div><strong>Contact contractors directly</strong><p>No account or referral form needed</p></div></div>
+    </div>
+  </section>
+  <section class="block wrap discovery" id="services">
+    <div class="section-head"><h2>Browse by service</h2><a href="./fl/" class="textlink">Browse Florida cities</a></div>
+    <div class="services"><a href="./?q=Seawall+repair" class="service"><span class="illustration repair" aria-hidden="true"></span><span>Seawall repair</span></a><a href="./?q=Seawall+construction" class="service"><span class="illustration build" aria-hidden="true"></span><span>Seawall construction</span></a><a href="./?q=Seawall+cap+repair" class="service"><span class="illustration cap" aria-hidden="true"></span><span>Seawall cap repair</span></a><a href="./?q=Riprap" class="service"><span class="illustration riprap" aria-hidden="true"></span><span>Riprap</span></a><a href="./?q=Bulkheads" class="service"><span class="illustration bulkhead" aria-hidden="true"></span><span>Bulkheads</span></a><a href="./?q=Dock+work" class="service"><span class="illustration pier" aria-hidden="true"></span><span>Dock work</span></a></div>
+    <p class="small muted">Showing Florida services. <a href="./?q=Marine+construction">See all marine construction listings</a> or <a href="#states">choose another state</a>.</p>
+  </section>
+  <section class="soft discovery" id="how">
+    <div class="wrap block split">
+      <div><p class="kicker">For homeowners</p><h2>How it works</h2>
+      <p class="description">Search for a contractor, check the services listed and call the business to discuss your property.</p>
+      <a href="#search" class="btn navy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.1 16.1 5 5"/></svg>Find a contractor</a></div>
+      <div>
+        <details class="question"><summary>What should I ask when I call?</summary><p>Describe the damage and ask if the crew handles that kind of repair in your neighborhood. Ask about site visits, water access and who handles permits.</p></details>
+        <details class="question"><summary>How do I compare estimates?</summary><p>Request a written scope that separates repair, cap work and full replacement. Compare materials, access costs, cleanup and warranty terms for the same scope.</p></details>
+        <details class="question"><summary>How can I check a license?</summary><p>Ask for the contractor’s license number and the name it was issued under. Use the <a href="https://www.myfloridalicense.com/portalsearches/VerifyLicensee?mode=0">Florida license search</a> to look up the current record, or contact the relevant licensing office.</p></details>
+        <details class="question"><summary>Does paying for placement affect listings?</summary><p>A paid placement would be labeled Featured. It changes visibility only. A contractor’s credentials and the quality of their work are separate questions.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="block wrap" id="states">
+    <div class="section-head"><h2>Browse by state</h2><span class="muted">201 listings across 21 states</span></div>
+    <div class="places"><a href="https://seawallrepairpros.com/al/" class="place" data-code="AL">Alabama<span>7</span></a><a href="https://seawallrepairpros.com/az/" class="place" data-code="AZ">Arizona<span>1</span></a><a href="https://seawallrepairpros.com/ca/" class="place" data-code="CA">California<span>2</span></a><a href="./fl/" class="place" data-code="FL">Florida<span>104</span></a><a href="https://seawallrepairpros.com/ga/" class="place" data-code="GA">Georgia<span>9</span></a><a href="https://seawallrepairpros.com/la/" class="place" data-code="LA">Louisiana<span>3</span></a><a href="https://seawallrepairpros.com/ma/" class="place" data-code="MA">Massachusetts<span>1</span></a><a href="https://seawallrepairpros.com/md/" class="place" data-code="MD">Maryland<span>5</span></a><a href="https://seawallrepairpros.com/mi/" class="place" data-code="MI">Michigan<span>6</span></a><a href="https://seawallrepairpros.com/mn/" class="place" data-code="MN">Minnesota<span>1</span></a><a href="https://seawallrepairpros.com/mo/" class="place" data-code="MO">Missouri<span>1</span></a><a href="https://seawallrepairpros.com/ms/" class="place" data-code="MS">Mississippi<span>3</span></a><a href="https://seawallrepairpros.com/nc/" class="place" data-code="NC">North Carolina<span>12</span></a><a href="https://seawallrepairpros.com/nj/" class="place" data-code="NJ">New Jersey<span>4</span></a><a href="https://seawallrepairpros.com/ny/" class="place" data-code="NY">New York<span>9</span></a><a href="https://seawallrepairpros.com/oh/" class="place" data-code="OH">Ohio<span>4</span></a><a href="https://seawallrepairpros.com/sc/" class="place" data-code="SC">South Carolina<span>12</span></a><a href="https://seawallrepairpros.com/tx/" class="place" data-code="TX">Texas<span>9</span></a><a href="https://seawallrepairpros.com/va/" class="place" data-code="VA">Virginia<span>2</span></a><a href="https://seawallrepairpros.com/wa/" class="place" data-code="WA">Washington<span>3</span></a><a href="https://seawallrepairpros.com/wi/" class="place" data-code="WI">Wisconsin<span>3</span></a></div>
+    <div id="sources" class="source-note"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v2m-6-7v6h6M8 9h2M8 13h2"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></svg><div><h3>Where listings come from</h3><p>Listings come from contractor websites, the <a href="https://myfmca.org/directory/contractors/">Florida Marine Contractors Association directory</a> and the U.S. Army Corps of Engineers dock builders list. Across the directory, 49 listings show a license number and 7 link to Florida state licensing data. A published number alone does not establish that a license is active.</p></div></div>
+  </section>
+  <section class="sell pattern"><div class="wrap flex">
+    <div><p class="kicker">For contractors</p><h2>Want your business seen first?</h2>
+    <p>See how paid placement works in your city, or find your existing profile to claim it.</p></div>
+    <div class="actions"><a href="./get-featured/" class="btn sun"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12a38 38 0 0 0 20 0M12 12v3"/></svg>Get featured</a><a href="./#search" class="textlink">Find my listing</a></div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div><a href="./" class="brand"><span class="mark" aria-hidden="true"></span><span>Seawall Repair <b>Pros</b></span></a><p>A free directory of seawall and marine contractors.</p></div>
+      <nav aria-label="Explore"><strong>Find a contractor</strong><a href="./fl/">Florida directory</a><a href="./fl/fort-myers/">Fort Myers</a><a href="./#states">All states</a></nav>
+      <nav aria-label="Information"><strong>About the directory</strong><a href="./#how">How it works</a><a href="./#sources">Listing sources</a><a href="./get-featured/">Get featured</a></nav>
+    </div>
+    <div class="fineprint"><span>© 2026 Seawall Repair Pros</span><a href="mailto:listings@seawallrepairpros.com"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>listings@seawallrepairpros.com</a></div>
+  </div>
+</footer>
+<nav class="dock" aria-label="Quick actions" data-watch=".search-box"><a href="#search" class="btn navy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.1 16.1 5 5"/></svg>Find contractors</a><a href="./get-featured/" class="btn outline">Get featured</a></nav>
+</body>
+</html>
