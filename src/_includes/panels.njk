@@ -1,0 +1,33 @@
+{% from "icons.njk" import icon %}
+
+{% macro guide(state) -%}
+{% set lookup = config.licenseLookups[state] if (state and config.licenseLookups) else null %}
+<div class="panel guide">
+  <h2>{{ icon('clipboard') | safe }}Before you hire</h2>
+  <ul class="checklist">
+    {% for item in config.copy.hireChecklist %}
+    <li>{{ icon('check') | safe }}<span>{{ item }}</span></li>
+    {% endfor %}
+  </ul>
+  {% if lookup %}
+  <a href="{{ lookup.url }}" class="textlink" target="_blank" rel="noopener">{{ icon('license') | safe }}{{ lookup.label }}</a>
+  {% else %}
+  <p class="small muted">Check the number with your state or county contractor licensing office.</p>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro pitch(title, text) -%}
+<div class="pitch pattern"><p class="kicker">For contractors</p>
+  <h2>{{ title }}</h2><p>{{ text }}</p>
+  <a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Get featured</a>
+</div>
+{%- endmacro %}
+
+{% macro searchForm(id, label, placeholder, required = true) -%}
+<form role="search" class="search-box" action="{{ '/' | url }}" method="get">
+  <label for="{{ id }}" class="sr-only">{{ label }}</label>
+  {{ icon('pin') | safe }}<input id="{{ id }}" type="search" name="q" placeholder="{{ placeholder }}"{% if required %} required{% endif %} maxlength="100" autocomplete="off" enterkeyhint="search">
+  <button type="submit" class="btn highlight" aria-label="Search">{{ icon('search') | safe }}<span>Search</span></button>
+</form>
+{%- endmacro %}

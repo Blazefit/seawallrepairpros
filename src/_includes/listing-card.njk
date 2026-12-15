@@ -1,0 +1,21 @@
+{% from "icons.njk" import icon %}
+{% macro card(listing, headingLevel = 3) -%}
+{% set profile = ('/listing/' + listing.id + '/') | url %}
+<article class="card{% if listing.featured %} is-featured{% endif %}" data-services="{% for s in listing.serviceList %}{{ s | slug }} {% endfor %}">
+  <div class="id-block"><span class="mono" aria-hidden="true">{{ listing.name | initials }}</span>
+    <div>
+      {% if listing.featured %}<span class="paid">Featured</span>{% endif %}
+      <h{{ headingLevel }}><a href="{{ profile }}">{{ listing.name }}</a></h{{ headingLevel }}>
+      <p class="address">{{ icon('pin') | safe }}<span>{% if listing.address %}{{ listing.address }}, {% endif %}{{ listing.city }}, {{ listing.state }}{% if listing.zip %} {{ listing.zip }}{% endif %}</span></p>
+    </div>
+  </div>
+  {% if listing.serviceList.length %}
+  <ul class="tags" aria-label="Listed services">{% for s in listing.serviceList %}<li>{{ s }}</li>{% endfor %}</ul>
+  {% endif %}
+  <div class="card-actions">
+    {% if listing.phone %}<a href="{{ listing.phone | tel }}" class="btn action" aria-label="Call {{ listing.name }} at {{ listing.phone }}">{{ icon('phone') | safe }}{{ listing.phone }}</a>{% endif %}
+    <a href="{{ profile }}" class="btn outline" aria-label="View profile for {{ listing.name }}">View profile</a>
+    {% if listing.website %}<a href="{{ listing.website }}" class="textlink" target="_blank" rel="noopener" aria-label="Website for {{ listing.name }}">{{ icon('globe') | safe }}Website</a>{% endif %}
+  </div>
+</article>
+{%- endmacro %}

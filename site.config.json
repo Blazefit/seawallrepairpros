@@ -1,5 +1,6 @@
 {
   "siteName": "Seawall Repair Pros",
+  "brand": { "name": "Seawall Repair", "accent": "Pros" },
   "serviceName": "seawall repair company",
   "servicePlural": "seawall repair companies",
   "niche": "seawall repair",
@@ -18,15 +19,62 @@
     "Marine construction (general)",
     "Dock work"
   ],
+  "primaryService": "seawall repair",
+  "services": [
+    { "name": "Seawall repair", "match": "seawall repair", "art": 1 },
+    { "name": "Seawall construction", "match": "seawall construction", "art": 2 },
+    { "name": "Seawall cap repair", "match": "seawall cap repair", "art": 3 },
+    { "name": "Riprap", "match": "riprap", "art": 4 },
+    { "name": "Bulkheads", "match": "bulkheads", "art": 5 },
+    { "name": "Marine construction", "match": "marine construction" },
+    { "name": "Dock work", "match": "dock work", "art": 6 }
+  ],
+  "licenseLookups": {
+    "FL": { "label": "Florida license search", "url": "https://www.myfloridalicense.com/portalsearches/VerifyLicensee?mode=0" }
+  },
+  "stateLicenseData": { "match": "myfloridalicense.com", "label": "Florida state licensing data" },
+  "copy": {
+    "heroKicker": "Free contractor directory",
+    "heroTitle": "Find seawall repair",
+    "heroAccent": "near you.",
+    "heroLede": "Compare local marine contractors by service and call them directly. No sign-up required.",
+    "searchPlaceholder": "City, state, ZIP or company",
+    "contractorNoun": "contractor",
+    "contractorPlural": "contractors",
+    "stateHeading": "{state} seawall contractors",
+    "cityHeading": "Seawall repair in {city}, {st}",
+    "otherServices": "related marine services",
+    "servicesPlaceholder": "e.g. Seawall repair, cap repair, riprap, dock work",
+    "footerTagline": "A free directory of seawall and marine contractors.",
+    "sourcesHtml": "Listings come from contractor websites, the <a href=\"https://myfmca.org/directory/contractors/\">Florida Marine Contractors Association directory</a> and the U.S. Army Corps of Engineers dock builders list.",
+    "profileTip": "For a repair estimate, ask whether the crew can inspect your wall and quote repair and replacement separately.",
+    "hireChecklist": [
+      "Ask if the crew handles your type of wall and serves your address.",
+      "Request a license number and proof of insurance.",
+      "Get a written scope covering permits, materials and warranties."
+    ],
+    "faq": [
+      { "q": "What should I ask when I call?", "a": "Describe the damage and ask if the crew handles that kind of repair in your neighborhood. Ask about site visits, water access and who handles permits." },
+      { "q": "How do I compare estimates?", "a": "Request a written scope that separates repair, cap work and full replacement. Compare materials, access costs, cleanup and warranty terms for the same scope." },
+      { "q": "How can I check a license?", "a": "Ask for the contractor’s license number and the name it was issued under. In Florida, use the <a href=\"https://www.myfloridalicense.com/portalsearches/VerifyLicensee?mode=0\">Florida license search</a> to look up the current record. Elsewhere, contact your state or county licensing office." },
+      { "q": "Does paying for placement affect listings?", "a": "A paid placement is labeled Featured. It changes visibility only. A contractor’s credentials and the quality of their work are separate questions." }
+    ]
+  },
   "colors": {
-    "primary": "#1a3a4a",
-    "primaryDark": "#122a36",
-    "secondary": "#2f6f7a",
-    "text": "#1a1a1a",
-    "textLight": "#5a6570",
-    "background": "#ffffff",
-    "backgroundAlt": "#f2f5f7",
-    "border": "#d4dde3"
+    "ink": "#092f42",
+    "night": "#062635",
+    "body": "#294958",
+    "muted": "#506974",
+    "action": "#006e67",
+    "action-dark": "#005954",
+    "accent-soft": "#8ee5d9",
+    "action-tint": "#e1f6f2",
+    "tint": "#f2f8f8",
+    "paper": "#fff",
+    "highlight": "#ffca53",
+    "highlight-hover": "#ffda7e",
+    "edge": "#d7e4e6",
+    "line": "#aec4c9"
   },
   "isDemo": false
 }
