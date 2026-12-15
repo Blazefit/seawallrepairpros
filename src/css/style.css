@@ -376,6 +376,8 @@ body:has(input:focus, textarea:focus, dialog[open]) .dock { display: none; }
 .service-filters button { min-height: 2.75rem; padding: .5rem .875rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 700; font-size: .9375rem; }
 .service-filters button:hover { border-color: var(--action); }
 .service-filters [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.service-filters .count { font-weight: 400; color: var(--muted); margin-left: .125rem; }
+.service-filters [aria-pressed="true"] .count { color: #cfe1e6; }
 .alpha { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: 1rem; }
 .alpha a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border-radius: var(--radius-sm); font-weight: 700; text-decoration: none; background: var(--tint); }
 .alpha a:hover { background: var(--action-tint); text-decoration: underline; }

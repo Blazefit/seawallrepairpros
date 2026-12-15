@@ -63,7 +63,7 @@ bodyClass: state
     {% if meta.services.length > 1 %}
     <div class="service-filters" role="group" aria-label="Filter cities by service" hidden>
       <button type="button" aria-pressed="true" data-service="all">All services</button>
-      {% for s in meta.services %}<button type="button" aria-pressed="false" data-service="{{ s.slug }}">{{ s.name }}</button>{% endfor %}
+      {% for s in meta.services %}<button type="button" aria-pressed="false" data-service="{{ s.slug }}">{{ s.name }} <span class="count">{{ s.count }}</span></button>{% endfor %}
     </div>
     {% endif %}
     {% else %}
