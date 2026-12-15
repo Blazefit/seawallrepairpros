@@ -115,41 +115,44 @@ bodyClass: listing
 </div>
 
 {% set ownerCard %}
-{% if not listing.claimed %}
 <div class="panel owner">
+  {% if not listing.claimed %}
   <p class="kicker">{{ icon('briefcase') | safe }}For business owners</p>
-  <h2>Manage your business listing</h2>
-  <p>Request access to correct your contact details and services. Claiming your standard listing is free.</p>
-  <a href="{{ claimMail }}" class="btn dark" data-claim aria-haspopup="dialog">Claim your free listing</a>
-  <p class="small">Want more visibility? Featured listings appear above standard listings on the {{ listing.city }} and {{ listing.stateName }} pages and first in matching searches. <a href="{{ featureUrl }}">Preview my featured listing</a>.</p>
-</div>
-{% else %}
-<div class="panel owner">
+  <h2>Manage this listing</h2>
+  <p>Claim your free listing to request updates to your contact information and services.</p>
+  <a href="{{ claimMail }}" class="btn dark" data-claim aria-haspopup="dialog">Claim my free listing</a>
+  {% else %}
   <p class="kicker">{{ icon('circle-check') | safe }}Claimed listing</p>
-  <h2>Featured placement</h2>
-  <p class="small">Featured listings appear above standard listings on the {{ listing.city }} and {{ listing.stateName }} pages and first in matching searches. <a href="{{ featureUrl }}">Preview my featured listing</a>.</p>
+  {% endif %}
+  {% if not listing.featured %}
+  <div class="owner-upsell">
+    <h3>Want more visibility?</h3>
+    <p>Add your logo, showcase a project and appear above standard listings in eligible {{ listing.city }} and {{ listing.stateName }} results.</p>
+    <a href="{{ featureUrl }}" class="btn gold-outline">Preview my featured listing</a>
+  </div>
+  {% endif %}
 </div>
-{% endif %}
 {% endset %}
 
 <div class="wrap block two-col">
   <div>
-    {% if listing.description %}
     <section class="profile-details">
-      <h2>About the business</h2>
+      <h2>About {{ listing.name }}</h2>
+      {% if listing.description %}
       <p class="about-text">{{ listing.description }}</p>
-    </section>
-    {% endif %}
-    {% if listing.serviceList.length %}
-    <section class="profile-details">
-      <h2>Services listed</h2>
+      {% else %}
+      <p class="about-text">{{ listing.name }} is listed in {{ listing.city }}, {{ listing.stateName }}.{% if listing.serviceList.length %} Its listed services include {{ listing.serviceList | listJoin }}.{% endif %}</p>
+      {% endif %}
+      <p class="small muted">Contact the business directly to confirm availability and whether it serves your property.</p>
+      {% if listing.serviceList.length %}
+      <h3 class="subhead">Services listed</h3>
       <ul class="tags" aria-label="Listed services">{% for s in listing.serviceList %}<li>{{ s }}</li>{% endfor %}</ul>
+      {% endif %}
       {% if listing.service_areas and listing.service_areas.length %}
       <h3 class="subhead">Areas served</h3>
       <ul class="tags plain" aria-label="Areas served">{% for a in listing.service_areas %}<li>{{ a }}</li>{% endfor %}</ul>
       {% endif %}
     </section>
-    {% endif %}
     {% if listing.photos and listing.photos.length %}
     <section class="profile-details">
       <h2>Project photos</h2>
@@ -171,7 +174,7 @@ bodyClass: listing
         {% if listing.license %}
         <div><dt>License</dt><dd>{% if listing.license_source_url %}<a href="{{ listing.license_source_url }}" target="_blank" rel="noopener">{{ listing.license }}</a>{% else %}{{ listing.license }}{% endif %}{% if lookup %}<br><span class="small muted">Check its current status in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>.</span>{% endif %}</dd></div>
         {% else %}
-        <div><dt>License</dt><dd>License number unavailable in our listing. Ask the contractor for one{% if lookup %} and check it in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>{% endif %}.</dd></div>
+        <div><dt>License</dt><dd>We don't have a license number for this business. Ask the contractor for one{% if lookup %} and check it in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>{% endif %}.</dd></div>
         {% endif %}
       </dl>
     </section>
@@ -192,7 +195,7 @@ bodyClass: listing
     {% endif %}
     <div class="mobile-only">{{ ownerCard | safe }}</div>
     {% if cityCount > 1 %}
-    <a href="{{ cityUrl }}" class="textlink compare">Compare all {{ cityCount }} {{ listing.city }} {{ config.copy.contractorPlural }}</a>
+    <a href="{{ cityUrl }}" class="textlink compare">Compare {{ listing.city }} contractors</a>
     {% else %}
     <a href="{{ ('/' + listing.state.toLowerCase() + '/') | url }}" class="textlink compare">Browse other {{ listing.stateName }} cities</a>
     {% endif %}
