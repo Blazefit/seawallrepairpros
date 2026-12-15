@@ -57,10 +57,15 @@
     "contractorNoun": "contractor",
     "contractorPlural": "contractors",
     "tradeLabel": "marine contractors",
+    "tradeLabelSingular": "marine contractor",
+    "stateOwnerTitle": "Marine contractor in {state}?",
+    "stateOwnerText": "Find your listing or explore paid placement in the cities you serve.",
+    "previewIntro": "Introduce your company, describe the waterfront projects you handle and explain which areas you serve.",
+    "previewName": "Your marine construction business",
     "stateHeading": "Seawall repair and marine contractors in {state}",
     "cityHeading": "Seawall repair in {city}, {st}",
-    "primaryGroupHeading": "Seawall repair contractors in {city}",
-    "relatedGroupHeading": "Other marine contractors in {city}",
+    "primaryGroupHeading": "Seawall repair contractors",
+    "relatedGroupHeading": "Other marine contractors",
     "relatedGroupNote": "These businesses list related services. Contact them to confirm whether they handle seawall repairs.",
     "noPrimaryGroupNote": "None of these businesses list seawall repair. Contact them to confirm whether they handle seawall repairs.",
     "otherServices": "related marine services",
@@ -74,13 +79,12 @@
       "Who handles permits and inspections?"
     ],
     "salesKicker": "Advertise your marine construction business",
-    "salesTitle": "Get seen by homeowners looking for seawall contractors.",
-    "salesLede": "Put your business above standard listings when homeowners search for marine contractors in your area. They can call you directly or visit your website.",
+    "salesTitle": "Get found by local waterfront homeowners.",
+    "salesLede": "Feature your marine construction business above standard listings when homeowners search for contractors in your area.",
     "salesBenefits": [
-      "Appear above standard listings in eligible local searches.",
-      "Add your logo, a project photo and a short business introduction.",
-      "Receive calls directly at your business number.",
-      "Give homeowners a direct link to your website."
+      "Stand out above standard listings.",
+      "Showcase your logo, projects and services.",
+      "Receive calls and website visits directly."
     ],
     "bannerKicker": "For marine contractors",
     "bannerTitle": "Get your business in front of homeowners searching your area.",
@@ -98,11 +102,14 @@
     ],
     "featuredFaq": [
       { "q": "How much does featured placement cost?", "a": "Request pricing for your city and we’ll email you the current options before you make a decision. Submitting a request does not create a purchase." },
-      { "q": "Where will my business appear?", "a": "Featured businesses appear above standard listings on their city page, at the top of their state page and first among matching site searches covered by their placement agreement. Every placement is labeled Featured." },
+      { "q": "Where will my business appear?", "a": "Above standard listings within the relevant service group on eligible city pages, in a labeled Featured section on eligible state pages, and above standard results when your business matches a site search. Your placement agreement lists the pages included. Every placement is labeled Featured." },
       { "q": "Can homeowners contact me directly?", "a": "Yes. Homeowners can call your listed business number or visit your website directly. We don’t sit between you and the homeowner." },
       { "q": "Do you guarantee calls or jobs?", "a": "No. Featured placement provides additional visibility within the directory. Calls, inquiries and booked projects are not guaranteed." },
       { "q": "Can another contractor be featured in my city?", "a": "We’ll explain the available placement positions and how businesses are ordered before you purchase." },
-      { "q": "Can I update my existing listing without paying?", "a": "Yes. You can request access to correct your standard listing without purchasing featured placement. Claiming is free." }
+      { "q": "Can I update my existing listing without paying?", "a": "Yes. You can request access to correct your standard listing without purchasing featured placement. Claiming is free. <a href=\"/claim-listing/\">Find your listing</a>." },
+      { "q": "How long does featured placement last?", "a": "Your placement agreement will specify the start date, duration and renewal terms before you purchase." },
+      { "q": "What information can I include?", "a": "Featured listings support your business logo, a project photograph, a short introduction, listed services and direct contact information. Submitted information is reviewed before publication." },
+      { "q": "How can I measure results?", "a": "Featured contractors get a placement report covering listing views, profile visits, phone clicks and website clicks for each reporting period. Clicks show interest. They don’t confirm that a call connected or a project was booked." }
     ]
   },
   "colors": {
