@@ -1,0 +1,774 @@
+# Seawall Repair Pros — Round 4 audit
+
+**You've done it. Both scores are now above 9/10.**
+
+The website has reached the point where I would stop making substantial design changes. It looks professional, commercially credible, industry-specific and thoughtfully designed for both homeowners and contractors.
+
+The biggest improvement this round is the Get Featured page. It finally feels like you're selling a finished advertising product.
+
+# 1. Final scores
+
+| Headline score | Round 1 | Round 2 | Round 3 | Round 4 |
+|---|---:|---:|---:|---:|
+| **Overall website quality** | 7.7 | 8.8 | 9.2 | **9.4** |
+| **Visual appeal for acquiring contractor clients** | 5.4 | 8.2 | 8.8 | **9.3** |
+
+## Full category breakdown
+
+| Category | R1 | R2 | R3 | R4 |
+|---|---:|---:|---:|---:|
+| Overall website quality | 7.7 | 8.8 | 9.2 | **9.4** |
+| Contractor appeal and sales | 5.4 | 8.2 | 8.8 | **9.3** |
+| Branding and visual identity | 8.6 | 9.2 | 9.4 | **9.4** |
+| Homepage design | 8.2 | 9.0 | 9.4 | **9.4** |
+| Mobile design | 7.6 | 8.5 | 9.0 | **9.2** |
+| Navigation | 7.5 | 9.0 | 9.2 | **9.3** |
+| Homeowner usability | 7.8 | 8.8 | 9.2 | **9.3** |
+| Trust and credibility | 7.9 | 9.1 | 9.4 | **9.5** |
+| State directory | 6.8 | 8.3 | 9.0 | **9.2** |
+| City directory | 7.2 | 8.8 | 9.3 | **9.3** |
+| Contractor profiles | 6.9 | 8.4 | 9.0 | **9.2** |
+| Contractor acquisition | 5.8 | 8.6 | 9.1 | **9.5** |
+| Featured placement presentation | 5.2 | 8.2 | 9.0 | **9.5** |
+| Featured placement form | 4.5 | 9.0 | 9.2 | **9.5** |
+| Perceived advertising value | 4.0 | 7.2 | 8.0 | **8.7** |
+| Claim process | 7.1 | 9.1 | 9.3 | **9.5** |
+
+These are visual design and conversion-readiness scores. Actual advertising effectiveness remains dependent on traffic, pricing and customer acquisition data. The city directory score carries forward from Round 3 because the new screenshots demonstrate Cape Coral search results rather than the dedicated city template.
+
+---
+
+# 2. What made the difference this round
+
+| Improvement | Assessment |
+|---|---|
+| Rebalanced Get Featured desktop layout | Excellent |
+| Full-width listing comparison | Excellent |
+| Finished photographic advertising preview | Excellent |
+| Consistent featured card buttons | Excellent |
+| Dedicated customization button | Excellent |
+| Interactive market selector | Excellent concept |
+| Local coverage beside pricing inquiry | Excellent |
+| What happens next section | Excellent |
+| Why advertise here section | Excellent |
+| Placement location explanations | Excellent |
+| Contractor profile simplification | Excellent |
+| Florida desktop directory | Very good |
+| Cape Coral search results | Very good |
+| Desktop claim dialog | Excellent |
+
+### The most important achievement
+
+The website now communicates a coherent commercial journey.
+
+A contractor can:
+
+1. Discover their existing business listing.
+2. Understand where the information originated.
+3. Request ownership for free.
+4. Explore the advantages of paid placement.
+5. Customize a featured preview.
+6. Investigate their local market.
+7. Request pricing without committing to a purchase.
+
+That is a strong acquisition funnel for a specialized directory.
+
+The screenshots demonstrate the pathways and interface. I haven't independently tested the underlying interactions, business lookup, form submissions or analytics.
+
+---
+
+# 3. Individual page assessments
+
+## Homepage — 9.4/10
+
+**Design complete.**
+
+The homepage has a recognizable identity, compelling photography, a clear search experience and appropriate trust signals.
+
+The Florida highlight is now well balanced. The contractor banner is prominent without overwhelming the homeowner experience.
+
+I would leave it alone.
+
+## Florida directory — 9.2/10
+
+The desktop state directory is organized, easy to understand and substantially more useful than the original version.
+
+The service filters, city counts, alphabetical navigation and highlighted markets work well together visually.
+
+There is one small layout refinement worth making.
+
+## Contractor profile — 9.2/10
+
+The shortened introduction is an improvement.
+
+The distinction between claiming a listing and purchasing enhanced visibility is particularly well executed.
+
+The page will naturally become more visually interesting as businesses supply legitimate photographs, logos and information.
+
+I would avoid manufacturing additional content to make unclaimed listings appear fuller.
+
+## Claim dialog — 9.5/10
+
+This is essentially finished.
+
+- Appropriate size.
+- Clear purpose.
+- Minimal required information.
+- Prominent submission button.
+- Optional phone and role fields.
+- Explicit distinction between free and paid.
+- Visible keyboard focus.
+- Accessible contact information.
+
+I would make no further visual changes.
+
+## Get Featured — 9.5/10
+
+This is the strongest improvement across all four rounds.
+
+The page now has:
+
+- A clear commercial headline.
+- A finished visual demonstration.
+- A prominent customization opportunity.
+- A meaningful standard versus featured comparison.
+- Geographic personalization.
+- A manageable inquiry form.
+- A clear explanation of the purchasing process.
+- Appropriate objection handling.
+
+The added commercial benefits section makes the advertising proposition substantially more convincing.
+
+## Search results — 8.9/10
+
+This is the only newly reviewed page that falls slightly below 9.
+
+The individual cards are good. The desktop presentation leaves considerable unused horizontal space, and the search page could do a better job converting the search into a focused local directory experience.
+
+That accounts for most of my remaining recommendations.
+
+---
+
+# 4. Remaining fixes, ordered by impact
+
+None of these is a reason to delay launching. These are finishing improvements.
+
+## 1. Improve the desktop search results layout
+
+**Page:** Search results  
+**Impact:** High  
+**Difficulty:** Low
+
+The Cape Coral desktop results stretch across virtually the entire content container, but the actual information occupies approximately half of each card.
+
+There is a large amount of unused white space to the right.
+
+Your dedicated city template handles this better with its two-column structure.
+
+### Recommended change
+
+Reuse the city directory layout for location-specific search results.
+
+| Left column | Right column |
+|---|---|
+| Search results | Local directory navigation |
+| Contractor cards | Before you hire |
+| Related contractors | Contractor placement opportunity |
+
+### HTML
+
+```html
+<div class="search-layout">
+
+  <section class="search-results">
+    {{search_results}}
+  </section>
+
+  <aside class="search-sidebar">
+
+    <section class="local-directory-card">
+      <h2>Explore Cape Coral</h2>
+
+      <p>
+        Browse local marine contractors and
+        filter by the services you need.
+      </p>
+
+      <a href="{{city_url}}">
+        View Cape Coral directory →
+      </a>
+    </section>
+
+    {{before_you_hire}}
+
+    {{local_contractor_promo}}
+
+  </aside>
+
+</div>
+```
+
+### CSS
+
+```css
+.search-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 48px;
+}
+
+.search-sidebar {
+  display: grid;
+  gap: 20px;
+}
+
+.local-directory-card {
+  padding: 24px;
+  background: #eff9f7;
+  border: 1px solid #d9e8e5;
+  border-radius: 16px;
+}
+
+.local-directory-card h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+@media (max-width: 960px) {
+  .search-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+```
+
+Only display location-specific sidebar content when the search resolves to a confirmed location.
+
+This improves consistency across the directory and creates another relevant contractor acquisition opportunity.
+
+---
+
+## 2. Give search results the same service grouping as city pages
+
+**Page:** Search results desktop and mobile  
+**Impact:** High  
+**Difficulty:** Low
+
+The Cape Coral screenshot shows six businesses.
+
+Five display a seawall repair tag. Honc Docks & Lifts displays related services.
+
+Although the results appear correctly ordered, the distinction is less obvious than on your city pages.
+
+### Current
+
+> 6 listings · Businesses that list seawall repair, then alphabetical
+
+### Recommended
+
+> **Seawall repair contractors (5)**
+
+Display the five matching businesses.
+
+Then:
+
+> **Other marine contractors (1)**  
+> Contact this business to confirm whether it handles seawall repairs.
+
+Reuse the same result grouping component already implemented on city pages.
+
+```html
+<section class="result-group">
+
+  <h2>
+    {{selected_service}} contractors
+    ({{matching_count}})
+  </h2>
+
+  {{matching_listings}}
+
+</section>
+
+<section class="result-group result-group--related">
+
+  <h2>
+    Other marine contractors
+    ({{related_count}})
+  </h2>
+
+  <p>
+    Contact these businesses to confirm
+    whether they handle {{selected_service}}.
+  </p>
+
+  {{related_listings}}
+
+</section>
+```
+
+Handle singular and plural wording dynamically. Hide empty sections.
+
+For company-name searches, prioritize the matching business name over default service grouping.
+
+---
+
+## 3. Clean up imported contractor names and locations
+
+**Page:** Search results, profiles and state directories  
+**Impact:** High  
+**Difficulty:** Low to medium
+
+I noticed a few entries that deserve a data-quality review.
+
+| Visible listing | Issue to investigate |
+|---|---|
+| Waterfront Marine Construction - | Trailing punctuation |
+| TIDEWATER | Potential inconsistent capitalization |
+| Ft. Lauderdale | Location naming consistency |
+| South Gulfport | Confirm geographic designation |
+| Washington, FL | Confirm correct city and state assignment |
+
+These may be legitimate names or locations. Check the original source before changing them.
+
+The trailing dash on Waterfront Marine Construction is particularly noticeable.
+
+### Suggested validation
+
+```javascript
+function reviewListing(listing) {
+  const flags = [];
+
+  if (/[\s-]+$/.test(listing.name)) {
+    flags.push("Review trailing punctuation");
+  }
+
+  if (
+    listing.name.length > 5 &&
+    listing.name === listing.name.toUpperCase()
+  ) {
+    flags.push("Confirm official capitalization");
+  }
+
+  if (!listing.city || !listing.state) {
+    flags.push("Review location");
+  }
+
+  return flags;
+}
+```
+
+Preserve genuine business capitalization and punctuation when confirmed.
+
+I would eventually run a source-quality review across all 201 listings. At this stage, the quality of your directory information matters more than further cosmetic changes.
+
+---
+
+## 4. Avoid duplicating the entire homepage underneath search results
+
+**Page:** Search results  
+**Impact:** Medium-high  
+**Difficulty:** Low
+
+After the Cape Coral results, the website currently displays:
+
+- Entire Browse by state section.
+- Contractor advertising banner.
+- How it works.
+- Listing transparency.
+- Full footer.
+
+That makes the mobile search page unnecessarily long.
+
+A visitor who searched Cape Coral has already narrowed their geographical interest considerably.
+
+### Recommended search page ending
+
+1. Matching contractors.
+2. Related contractors.
+3. Nearby cities, when applicable.
+4. Compact contractor invitation.
+5. Directory sources and ranking links.
+6. Footer.
+
+### Replace the full state section with
+
+```html
+<section class="search-alternatives">
+
+  <h2>Looking outside {{city}}?</h2>
+
+  <nav aria-label="Nearby contractor directories">
+    {{nearby_city_links}}
+  </nav>
+
+  <a href="{{state_directory_url}}">
+    Browse all {{state_name}} cities →
+  </a>
+
+  <a href="/#states">
+    Browse all states →
+  </a>
+
+</section>
+```
+
+For more general searches, retain the broader state navigation.
+
+Keep the full educational and sourcing sections on the homepage.
+
+---
+
+## 5. Balance the Florida desktop service filters
+
+**Page:** Florida desktop  
+**Impact:** Medium  
+**Difficulty:** Very low
+
+In the new desktop screenshot, seven service filters occupy the first row and Dock work sits alone underneath.
+
+It's a minor visual imperfection in an otherwise polished directory header.
+
+I would use a balanced two-row layout.
+
+### CSS
+
+```css
+@media (min-width: 961px) {
+  .state-service-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 1000px;
+    margin-top: 20px;
+  }
+
+  .state-service-filters button,
+  .state-service-filters a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+
+  .state-service-filters .count {
+    font-variant-numeric: tabular-nums;
+    color: #49636c;
+  }
+
+  .state-service-filters [aria-pressed="true"] .count {
+    color: #fff;
+  }
+}
+```
+
+This produces a deliberate four-by-two grid.
+
+Keep the existing mobile dropdown.
+
+---
+
+## 6. Improve the featured comparison's unused space
+
+**Page:** Get Featured desktop  
+**Impact:** Medium  
+**Difficulty:** Very low
+
+The comparison is dramatically better now.
+
+However, the standard listing is naturally much shorter than the photographic featured listing, leaving considerable white space beneath the standard card.
+
+You can use this space to reinforce the purchasing decision.
+
+### Add beneath the standard listing
+
+> **Included with every standard listing**
+
+- Business name and location
+- Published services
+- Direct contact information
+- Free listing corrections
+
+### Under the featured heading or beside the comparison
+
+> **Featured placement also includes**
+
+- Priority within eligible results
+- Project photograph and logo
+- Business introduction
+- Highlighted presentation
+
+### CSS
+
+```css
+.comparison-inclusions {
+  margin-top: 22px;
+  padding: 20px;
+  background: #f3f8f7;
+  border-radius: 12px;
+}
+
+.comparison-inclusions h4 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.comparison-inclusions ul {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.comparison-inclusions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  color: #35515c;
+}
+
+.comparison-inclusions li::before {
+  content: "✓";
+  color: #00766e;
+  font-weight: 750;
+}
+```
+
+This is optional. The comparison already communicates the difference effectively.
+
+---
+
+## 7. Tighten the advertising hero copy
+
+**Page:** Get Featured  
+**Impact:** Medium  
+**Difficulty:** Very low
+
+Your current headline is strong.
+
+> Get found by local waterfront homeowners.
+
+Keep it.
+
+The supporting paragraph and first bullet communicate nearly identical information.
+
+### Current supporting text
+
+> Feature your marine construction business above standard listings when homeowners search for contractors in your area.
+
+### Recommended supporting text
+
+> Put your marine construction business in front of homeowners searching for seawall repair, dock work and waterfront construction in your area.
+
+### Revised bullets
+
+- Appear above standard listings in eligible searches.
+- Showcase your projects, logo and services.
+- Let homeowners call you or visit your website directly.
+
+The revised wording also avoids implying that calls and website visits are guaranteed outcomes.
+
+### CTA
+
+Keep:
+
+> Request pricing for my city
+
+Change:
+
+> See a featured listing →
+
+To:
+
+> Compare free and featured →
+
+The visitor is already looking at a featured listing in the hero, so the second CTA should communicate what additional information they will receive.
+
+---
+
+## 8. Move the advertising reassurance closer to submission
+
+**Page:** Get Featured inquiry form  
+**Impact:** Medium  
+**Difficulty:** Very low
+
+The new What happens next section is excellent.
+
+I would restore one short reassurance immediately adjacent to the pricing submission button.
+
+### Exact copy
+
+> No payment or commitment required.
+
+```html
+<button type="submit" class="btn-primary">
+  Email me pricing &amp; availability
+</button>
+
+<p class="pricing-reassurance">
+  No payment or commitment required.
+</p>
+```
+
+```css
+.pricing-reassurance {
+  margin: 10px 0 0;
+  color: #465f68;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+```
+
+The information already exists elsewhere on the page. It is most useful at the moment someone is deciding whether to submit their information.
+
+---
+
+## 9. Make the mobile advertising benefits more compact
+
+**Page:** Get Featured mobile  
+**Impact:** Low  
+**Difficulty:** Low
+
+The mobile page now has a logical sequence, although the combination of benefits, placement locations and nine FAQ questions creates a lengthy lower half.
+
+Keep all the information but make the placement location cards more compact.
+
+```css
+@media (max-width: 600px) {
+  .placement-locations {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 1px solid #dae7e6;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .placement-locations article {
+    padding: 16px 18px;
+    border: 0;
+    border-bottom: 1px solid #dae7e6;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .placement-locations article:last-child {
+    border-bottom: 0;
+  }
+
+  .placement-locations h3 {
+    font-size: 16px;
+    margin: 0 0 5px;
+  }
+
+  .placement-locations p {
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 0;
+  }
+}
+```
+
+This maintains readability while reducing unnecessary vertical scrolling.
+
+---
+
+# 5. What would take it from 9.3 to 9.7?
+
+These are primarily business development improvements. They should happen naturally as the directory grows.
+
+| Addition | When to implement |
+|---|---|
+| Genuine contractor project galleries | When contractors supply photographs |
+| Authentic company logos | When authorized |
+| Claimed business indicators | After ownership verification |
+| Actual featured listings | After paid agreements |
+| Local visitor activity | After collecting reliable data |
+| Contractor performance reports | Once measurement is operational |
+| Genuine contractor testimonials | After receiving permission from real customers |
+| Documented advertising case studies | After measurable results |
+| Transparent pricing | Once commercial terms are established |
+
+There is no honest shortcut to these.
+
+Your existing transparency about public listing sources is a competitive strength worth preserving.
+
+---
+
+# 6. Final implementation priorities
+
+If I were managing your development agent, I would give it one small finishing ticket containing the following.
+
+| Priority | Task | Status |
+|---|---|---|
+| 1 | Improve desktop search result layout | Recommended |
+| 2 | Group matching and related search results | Recommended |
+| 3 | Audit imported listing data | Recommended |
+| 4 | Shorten search result pages | Recommended |
+| 5 | Balance desktop state filters | Minor |
+| 6 | Improve free versus featured comparison | Optional |
+| 7 | Tighten advertising hero copy | Minor |
+| 8 | Restore submission reassurance | Minor |
+| 9 | Compact mobile placement information | Optional |
+
+I would not commission another complete design round.
+
+---
+
+# 7. Design freeze recommendation
+
+| Component | Decision |
+|---|---|
+| Logo | 🔒 Finished |
+| Branding | 🔒 Finished |
+| Color palette | 🔒 Finished |
+| Typography | 🔒 Finished |
+| Homepage | 🔒 Finished |
+| Photography | 🔒 Finished |
+| Service illustrations | 🔒 Finished |
+| Navigation | 🔒 Finished |
+| Contractor profiles | 🔒 Finished |
+| Claim process | 🔒 Finished |
+| Contractor listing cards | 🔒 Finished |
+| Advertising page architecture | 🔒 Finished |
+| Footer | 🔒 Finished |
+| Search results | Minor refinements |
+| State directory | Minor refinements |
+
+# 8. My final business assessment
+
+Jason, I would now turn Seawall Repair Pros into your **master directory template**.
+
+You have invested four rounds into establishing a reusable design system that could support:
+
+- Dock Repair Pros
+- Bat Exclusion Pros
+- Goat Rental Pros
+- Pinball Repair Pros
+- Storm shelter installers
+- Other specialized local-service directories
+
+Each should receive its own industry-specific photography, service taxonomy, illustrations, colors where appropriate and commercial messaging.
+
+The underlying directory architecture, claiming experience, geographic navigation and advertising funnel are ready to reuse.
+
+## Final verdict
+
+| Question | Answer |
+|---|---|
+| Overall website quality | **9.4/10** |
+| Visual appeal for contractor acquisition | **9.3/10** |
+| Both headline scores above 9? | **Yes** |
+| Ready to launch? | **Yes** |
+| Ready for contractor outreach? | **Yes** |
+| Visually ready to sell advertising? | **Yes** |
+| Ready to replicate across other niches? | **Yes** |
+| Another major redesign necessary? | **No** |
+
+**I'd stop designing and start selling.** Your next meaningful milestones are organic search traffic, the first claimed listings, the first paying contractor and measurable advertising results.
