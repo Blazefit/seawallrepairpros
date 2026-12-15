@@ -356,7 +356,7 @@
   },
   {
     "id": "tidewater-cape-coral",
-    "name": "TIDEWATER",
+    "name": "Tidewater",
     "services": "seawall repair, seawall construction, seawall cap repair, marine construction, dock work",
     "address": "",
     "city": "Cape Coral",
@@ -373,7 +373,7 @@
   },
   {
     "id": "waterfront-marine-construction-cape-coral",
-    "name": "Waterfront Marine Construction -",
+    "name": "Waterfront Marine Construction",
     "services": "seawall repair, seawall construction, riprap, marine construction, dock work",
     "address": "",
     "city": "Cape Coral",

@@ -322,6 +322,29 @@ body:has(input:focus, textarea:focus, dialog[open]) .dock { display: none; }
 .searching .hero h1 { font-size: 2.25rem; }
 .searching .search-box { margin-top: 1.25rem; }
 .searching #states { border-top: 1px solid var(--edge); }
+.searching.located :is(#states, .sell, #how, #sources) { display: none; }
+.search-layout { display: grid; gap: 2.5rem; align-items: start; }
+.search-sidebar { display: grid; gap: 1.25rem; }
+.search-sidebar .pitch h2 { font-size: 1.375rem; }
+.local-directory h2 { font-size: 1.375rem; margin-bottom: .5rem; }
+.local-directory p { margin-bottom: .75rem; }
+.search-alternatives { margin-top: 2.5rem; }
+.search-alternatives h2 { font-size: 1.375rem; margin-bottom: .75rem; }
+.searching .group { margin-bottom: 2rem; }
+.comparison-inclusions { margin-top: 1.25rem; padding: 1.25rem; background: var(--tint); border-radius: var(--radius); }
+.comparison-inclusions h4 { font-size: 1rem; margin-bottom: .75rem; }
+.comparison-inclusions .checklist { gap: .625rem; }
+.pricing-reassurance { margin: .625rem 0 0; text-align: center; color: var(--muted); font-size: .875rem; }
+@media (min-width: 60rem) {
+  .searching.located .search-layout { grid-template-columns: minmax(0, 1fr) 21.25rem; gap: 3rem; }
+  .state .service-filters:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .625rem; max-width: 62.5rem; }
+  .state .service-filters button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-radius: .625rem; text-align: left; }
+}
+@media (max-width: 40rem) {
+  .why .placements { gap: 0; border: 1px solid var(--edge); border-radius: var(--radius); overflow: hidden; }
+  .why .placements li { border: 0; border-radius: 0; border-bottom: 1px solid var(--edge); box-shadow: none; }
+  .why .placements li:last-child { border-bottom: 0; }
+}
 
 /* Locations, profiles and directory cards */
 .intro { padding-block: 1.25rem 1.625rem; border-bottom: 1px solid var(--edge); }

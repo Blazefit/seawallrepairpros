@@ -93,11 +93,25 @@
     ],
     "salesKicker": "Advertise your marine construction business",
     "salesTitle": "Get found by local waterfront homeowners.",
-    "salesLede": "Feature your marine construction business above standard listings when homeowners search for contractors in your area.",
+    "salesLede": "Put your marine construction business in front of homeowners searching for seawall repair, dock work and waterfront construction in your area.",
     "salesBenefits": [
-      "Stand out above standard listings.",
-      "Showcase your logo, projects and services.",
-      "Receive calls and website visits directly."
+      "Appear above standard listings in eligible searches.",
+      "Showcase your projects, logo and services.",
+      "Let homeowners call you or visit your website directly."
+    ],
+    "standardIncludesTitle": "Included with every standard listing",
+    "standardIncludes": [
+      "Business name and location",
+      "Published services",
+      "Direct contact information",
+      "Free listing corrections"
+    ],
+    "featuredIncludesTitle": "Featured placement also includes",
+    "featuredIncludes": [
+      "Priority within eligible results",
+      "Project photograph and logo",
+      "Business introduction",
+      "Highlighted presentation"
     ],
     "bannerKicker": "For marine contractors",
     "bannerTitle": "Get your business in front of homeowners searching your area.",

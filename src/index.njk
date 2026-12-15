@@ -6,7 +6,7 @@ permalink: /index.html
 bodyClass: home
 ---
 {% from "icons.njk" import icon %}
-{% from "panels.njk" import searchForm, sources with context %}
+{% from "panels.njk" import searchForm, sources, guide with context %}
 {% set stats = listingsData.stats %}
 {% set topState = listingsData.topState %}
 <section class="hero">
@@ -24,13 +24,35 @@ bodyClass: home
   </div>
 </section>
 
-<section class="wrap block results" aria-labelledby="result-title" data-primary="{{ config.primaryService }}" hidden>
-  <div class="section-head"><h2 id="result-title" tabindex="-1">Search results</h2><a href="{{ '/' | url }}" class="textlink">Clear search</a></div>
-  <p class="muted" id="result-count" role="status"></p>
-  <div id="result-links" class="result-links" hidden></div>
-  <div id="matches" class="cards"></div>
-  <button class="btn outline" id="more" type="button" hidden>Show more results</button>
-  <p class="other-states">Not finding your area? <a href="#states">Browse all {{ stats.states }} states</a>.</p>
+<section class="wrap block results" aria-labelledby="result-title" data-primary="{{ config.primaryService }}" data-primary-heading="{{ config.copy.primaryGroupHeading }}" data-related-heading="{{ config.copy.relatedGroupHeading }}" data-related-note="{{ config.copy.relatedGroupNote }}" data-noun="{{ config.copy.contractorNoun }}" hidden>
+  <div class="search-layout">
+    <div class="search-main">
+      <div class="section-head"><h2 id="result-title" tabindex="-1">Search results</h2><a href="{{ '/' | url }}" class="textlink">Clear search</a></div>
+      <p class="muted" id="result-count" role="status"></p>
+      <div id="result-links" class="result-links" hidden></div>
+      <div id="matches" class="cards"></div>
+      <button class="btn outline" id="more" type="button" hidden>Show more results</button>
+      <p class="other-states">Not finding your area? <a href="#states">Browse all {{ stats.states }} states</a>.</p>
+    </div>
+    <aside class="search-sidebar" hidden>
+      <section class="local-directory panel">
+        <h2 data-local-title></h2>
+        <p data-local-text></p>
+        <a class="textlink" data-local-link></a>
+      </section>
+      {{ guide('') | safe }}
+      <div class="pitch pattern">
+        <p class="kicker">{{ config.copy.bannerKicker }}</p>
+        <h2>{{ config.copy.bannerTitle }}</h2>
+        <p>{{ config.copy.bannerText }}</p>
+        <a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Explore featured placement</a>
+      </div>
+    </aside>
+  </div>
+  <section class="search-alternatives" hidden>
+    <h2 data-alt-title></h2>
+    <nav class="result-links" data-alt-links aria-label="Other directories"></nav>
+  </section>
   <template id="hit">
     <article class="card"><div class="card-body"><p class="paid" data-featured hidden>Featured · Paid placement</p>
       <div class="id-block"><span class="mono" aria-hidden="true" data-initials></span><div><h3 class="card-title"><a data-name></a></h3>
