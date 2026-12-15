@@ -6,7 +6,7 @@ permalink: /claim-listing/index.html
 bodyClass: claim-page
 ---
 {% from "icons.njk" import icon %}
-{% from "panels.njk" import formMeta, formFoot with context %}
+{% from "panels.njk" import formMeta, formFoot, stateSelect with context %}
 {% set stats = listingsData.stats %}
 <section class="intro pattern">
   <div class="wrap">
@@ -49,7 +49,7 @@ bodyClass: claim-page
         <div class="fields">
           <div class="field full"><label for="add_business">Business name</label><input type="text" id="add_business" name="business_name" required autocomplete="organization" maxlength="140"></div>
           <div class="field town"><label for="add_city">City</label><input type="text" id="add_city" name="city" required autocomplete="address-level2" maxlength="85"></div>
-          <div class="field state-input"><label for="add_state">State</label><input type="text" id="add_state" name="state" required autocomplete="address-level1" autocapitalize="characters" maxlength="2" pattern="[a-zA-Z]{2}" title="Enter a two-letter state abbreviation"></div>
+          <div class="field state-input"><label for="add_state">State</label>{{ stateSelect('add_state') | safe }}</div>
           <div class="field half"><label for="add_email">Business email</label><input type="email" id="add_email" name="email" required autocomplete="email" maxlength="254"></div>
           <div class="field half"><label for="add_phone">Business phone</label><input type="tel" id="add_phone" name="phone" required autocomplete="tel" maxlength="32"></div>
           <div class="field full"><label for="add_website">Website <span>(optional)</span></label><input type="url" id="add_website" name="website" autocomplete="url" placeholder="https://" maxlength="500"></div>
