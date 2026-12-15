@@ -139,7 +139,19 @@
     }
     const matchName = (service || primary).toLowerCase();
     const relevant = e => serviceList(e).some(s => s.toLowerCase() === matchName);
-    matches.sort((a, b) => (b.featured - a.featured) || (relevant(b) - relevant(a)) || a.name.localeCompare(b.name, 'en'));
+    const oneCity = !service && cityHits.length && new Set(cityHits.map(e => e.state + '|' + e.citySlug)).size === 1;
+    const locatedCity = oneCity ? cityHits[0] : null;
+    let found = null;
+    if (locatedCity) found = locatedCity;
+    else if (!service && !stateMatch && /^\d{5}$/.test(q) && matches.length) {
+      const same = matches.every(e => e.citySlug === matches[0].citySlug && e.state === matches[0].state);
+      if (same) found = matches[0];
+    } else if (stateMatch) found = { state: stateMatch.code, stateName: stateMatch.name, city: '' };
+    const nameSearch = !service && !found && matches.some(e => normalize(e.name).includes(q));
+    matches.sort((a, b) => {
+      const nameRank = nameSearch ? (normalize(b.name).includes(q) - normalize(a.name).includes(q)) : 0;
+      return nameRank || (b.featured - a.featured) || (relevant(b) - relevant(a)) || a.name.localeCompare(b.name, 'en');
+    });
 
     if (stateMatch) {
       links.append(link(basePath + '/' + stateMatch.code.toLowerCase() + '/', 'Open the ' + stateMatch.name + ' directory by city'));
@@ -153,9 +165,10 @@
       }
     }
 
-    const where = scope ? ' in ' + scope.name : '';
+    const where = found && found.city ? ' in ' + found.city + ', ' + found.state : (scope ? ' in ' + scope.name : '');
+    const grouped = Boolean(found) && !nameSearch;
     const featuredFirst = matches.some(m => m.featured);
-    const byService = matchName && !service && matches.some(relevant) && !matches.every(relevant);
+    const byService = !grouped && matchName && !service && matches.some(relevant) && !matches.every(relevant);
     const sorted = (featuredFirst ? 'Featured first, then ' : '') +
       (byService ? (featuredFirst ? 'businesses' : 'Businesses') + ' that list ' + matchName + ', then alphabetical' : (featuredFirst ? 'alphabetical' : 'Alphabetical order'));
     if (!matches.length) {
@@ -180,7 +193,70 @@
       return;
     }
     links.hidden = !links.children.length;
-    status.textContent = plural(matches.length, 'listing') + where + ' · ' + sorted;
+    status.textContent = plural(matches.length, 'listing') + where + (grouped ? '' : ' · ' + sorted);
+
+    if (grouped) {
+      document.body.classList.add('located');
+      const sidebar = one('.search-sidebar');
+      const noun = section.dataset.noun || 'contractor';
+      const placeName = found.city || found.stateName || found.state;
+      one('[data-local-title]').textContent = 'Explore ' + placeName;
+      one('[data-local-text]').textContent = found.city
+        ? 'Browse local ' + noun + 's and filter by the services you need.'
+        : 'Browse every listed city in ' + placeName + ' and filter by service.';
+      const local = one('[data-local-link]');
+      local.href = basePath + '/' + found.state.toLowerCase() + '/' + (found.city ? found.citySlug + '/' : '');
+      local.textContent = 'View ' + placeName + ' directory';
+      sidebar.hidden = false;
+      const altLinks = one('[data-alt-links]');
+      one('[data-alt-title]').textContent = found.city ? 'Looking outside ' + found.city + '?' : 'Looking in a different state?';
+      const counts = new Map();
+      for (const e of entries) {
+        if (e.state !== found.state || (found.city && e.citySlug === found.citySlug)) continue;
+        if (!counts.has(e.citySlug)) counts.set(e.citySlug, { e, n: 0 });
+        counts.get(e.citySlug).n++;
+      }
+      for (const { e, n } of [...counts.values()].sort((a, b) => b.n - a.n).slice(0, 6)) {
+        altLinks.append(link(basePath + '/' + e.state.toLowerCase() + '/' + e.citySlug + '/', e.city + ' (' + plural(n, 'listing') + ')'));
+      }
+      if (found.city) altLinks.append(link(basePath + '/' + found.state.toLowerCase() + '/', 'Browse all ' + (found.stateName || found.state) + ' cities'));
+      altLinks.append(link(basePath + '/#states', 'Browse all states'));
+      one('.search-alternatives').hidden = false;
+      const other = one('.other-states');
+      if (other) other.hidden = true;
+    }
+
+    const buckets = {};
+    if (grouped) {
+      const headingFor = (text, n) => (n === 1 ? String(text).replace(/\bcontractors\b/g, 'contractor') : text) + ' (' + n + ')';
+      const make = (key, title, note) => {
+        const group = document.createElement('div');
+        group.className = 'group';
+        group.hidden = true;
+        const head = document.createElement('div');
+        head.className = 'group-head';
+        const h = document.createElement('h3');
+        h.textContent = title;
+        head.append(h);
+        if (note) {
+          const p = document.createElement('p');
+          p.textContent = note;
+          head.append(p);
+        }
+        const cards = document.createElement('div');
+        cards.className = 'cards';
+        group.append(head, cards);
+        pane.append(group);
+        return { group, cards };
+      };
+      const primaryCount = matches.filter(e => e.primary).length;
+      const relatedCount = matches.length - primaryCount;
+      if (primaryCount) buckets.primary = make('primary', headingFor(section.dataset.primaryHeading || 'Matching contractors', primaryCount), '');
+      const relatedNote = relatedCount === 1
+        ? String(section.dataset.relatedNote || '').replace('These businesses list', 'This business lists')
+        : (section.dataset.relatedNote || '');
+      if (relatedCount) buckets.related = make('related', headingFor(section.dataset.relatedHeading || 'Other contractors', relatedCount), relatedNote);
+    }
 
     let displayed = 0;
     function renderBatch() {
@@ -226,12 +302,17 @@
           site.href = entry.website;
           site.setAttribute('aria-label', 'Website for ' + entry.name);
         } else site.remove();
-        pane.append(item);
+        const bucket = grouped ? (entry.primary ? buckets.primary : buckets.related) : null;
+        if (bucket) {
+          bucket.group.hidden = false;
+          bucket.cards.append(item);
+        } else pane.append(item);
       }
       displayed += batch.length;
       more.hidden = displayed >= matches.length;
       if (!more.hidden) more.textContent = 'Show more (' + (matches.length - displayed) + ' remaining)';
-      if (previous) one('[data-name]', pane.children[previous]).focus();
+      const shown = pane.querySelectorAll('.card');
+      if (previous && shown[previous]) one('[data-name]', shown[previous]).focus();
     }
     more.addEventListener('click', renderBatch);
     renderBatch();

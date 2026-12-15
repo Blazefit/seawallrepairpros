@@ -33,7 +33,7 @@ templateEngineOverride: njk
       </ul>
       <div class="offer-actions">
         <a href="#request" class="btn highlight" data-market-cta>{{ cta | safe }}</a>
-        <a href="#preview" class="textlink">See a featured listing{{ icon('arrow') | safe }}</a>
+        <a href="#compare" class="textlink">Compare free and featured{{ icon('arrow') | safe }}</a>
       </div>
     </div>
     <div class="preview-box" id="preview" aria-labelledby="preview-title">
@@ -82,6 +82,7 @@ templateEngineOverride: njk
         <div class="field full"><label for="phone">Phone <span>(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="32"></div>
       </div>
       <button class="btn highlight submit" type="submit">Email me pricing &amp; availability</button>
+      <p class="pricing-reassurance">No payment or commitment required.</p>
       {{ formFoot() | safe }}
     </form>
     <div class="pricing-next-steps">
@@ -103,8 +104,12 @@ templateEngineOverride: njk
       </div>
       {% endif %}
       <div class="placement-comparison" role="group" aria-label="Example listing layouts" data-view="compare">
-        <div class="compare-col"><h3>Standard listing <span class="pill">Free</span></h3>{{ card(example, 4, '', true) | safe }}</div>
-        <div class="compare-col"><h3>Featured listing <span class="pill paid-pill">Paid placement</span></h3>{{ card(featuredExample, 4, '', true) | safe }}</div>
+        <div class="compare-col"><h3>Standard listing <span class="pill">Free</span></h3>{{ card(example, 4, '', true) | safe }}
+          <div class="comparison-inclusions"><h4>{{ config.copy.standardIncludesTitle }}</h4><ul class="checklist">{% for item in config.copy.standardIncludes %}<li>{{ icon('check') | safe }}<span>{{ item }}</span></li>{% endfor %}</ul></div>
+        </div>
+        <div class="compare-col"><h3>Featured listing <span class="pill paid-pill">Paid placement</span></h3>{{ card(featuredExample, 4, '', true) | safe }}
+          <div class="comparison-inclusions"><h4>{{ config.copy.featuredIncludesTitle }}</h4><ul class="checklist">{% for item in config.copy.featuredIncludes %}<li>{{ icon('check') | safe }}<span>{{ item }}</span></li>{% endfor %}</ul></div>
+        </div>
       </div>
       {% if top %}
       <div class="search-preview" data-view="search" data-city="{{ top.name }}" data-city-slug="{{ top.slug }}" data-state="{{ top.state }}" hidden>
