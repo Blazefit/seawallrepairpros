@@ -28,7 +28,7 @@ Edit `site.config.json`:
 | `services` | Display names in order. `match` is the lowercase value in `listings.json`; `art` (1–6) picks the illustration on the home page; `footer: true` adds a footer link |
 | `licenseLookups` | Per-state license search link shown in the hiring checklist and on profiles |
 | `stateLicenseData` | Optional URL fragment for counting listings whose license links to state records |
-| `copy` | All niche text: hero, search, headings (`{state}`, `{st}`, `{city}` placeholders), city group headings, checklist, profile questions, home sales banner, get-featured offer (`sales*`) and FAQ (`featuredFaq`), footer `disclosure` (`{site}` placeholder) |
+| `copy` | All niche text: hero, search, headings (`{state}`, `{st}`, `{city}` placeholders), city group headings, checklist, profile questions, home sales banner, get-featured offer (`sales*`), preview card text (`previewName`, `previewIntro`), state-page contractor block (`stateOwner*`) and FAQ (`featuredFaq`), footer `disclosure` (`{site}` placeholder) |
 | `sources` | Maps each listing `source` value to a public `label` (and optional `url`) for the sources list on the home and About pages and the Source row on profiles |
 | `domain` + `basePath` | Canonical URL, sitemap, robots, form thank-you redirects |
 | `contactEmail` | Address shown on forms, the footer and correction links |
@@ -118,7 +118,11 @@ The claim dialog (on every profile, also opened by `/listing/<id>/#claim`), the 
 
 `src/js/site.js` validates the fields, then sends them to the Web3Forms JSON API. On success it opens the redirect URL; on a rejected submission it shows the error and keeps what was typed. If the API answers with anything other than JSON (for example a bot check page), or the request fails, the form falls back to a normal browser POST, which Web3Forms redirects to the thank-you page. Without JavaScript the forms post normally.
 
-The Get Featured page reads `?listing=<id>`, `?city=<slug>&state=<st>` or `?state=<st>` to personalize the headline, coverage table, form and listing preview; city, state and profile pages link to it that way. The thank-you page reads `?type=` (`claim`, `featured`, `listing`) and, for claims, `?listing=`.
+The Get Featured page reads `?listing=<id>`, `?city=<slug>&state=<st>` or `?state=<st>` to personalize the headline, coverage figures, form and preview cards; city, state and profile pages link to it that way. With `?listing=`, the preview cards use that listing's real name, location, phone, services and description. The photo stays the site's own illustration (labeled as illustrative) unless the visitor picks a logo or photo with the file inputs under the preview. Those files are shown with local `blob:` URLs only: the inputs have no `name`, sit outside the form and are never uploaded. "Preview search results" shows the visitor's featured card above up to two real standard listings from the same city, marked as a preview. The thank-you page reads `?type=` (`claim`, `featured`, `listing`) and, for claims, `?listing=`.
+
+## Listing interactions
+
+The site has no analytics and sends nothing about visitors. Call, profile and website buttons on listing cards carry `data-track`, and `site.js` fires a `listing:interaction` event on `document` (`detail: { listing, action }`) when one is clicked. Nothing listens to it by default. If you later add first-party reporting for featured contractors, listen for that event, update `/privacy/`, and only report figures you actually collect.
 
 ## Deploy
 
