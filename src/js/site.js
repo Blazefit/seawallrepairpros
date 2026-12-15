@@ -46,7 +46,7 @@
       if (card) document.dispatchEvent(new CustomEvent('listing:interaction', { detail: { listing: card.dataset.listing, action: action.dataset.track } }));
     });
 
-    // Hide the mobile action bar while the control it duplicates is on screen.
+    // Hide the mobile action bar while the control it duplicates, or the footer, is on screen.
     const dock = one('.dock');
     if (dock && dock.dataset.watch && 'IntersectionObserver' in window) {
       const visible = new Set();
@@ -57,7 +57,7 @@
         }
         dock.hidden = visible.size > 0;
       });
-      all(dock.dataset.watch).forEach(el => observer.observe(el));
+      all(dock.dataset.watch + ', footer').forEach(el => observer.observe(el));
     }
 
     // State pages: live city filter plus service buttons that recount each city.

@@ -145,4 +145,4 @@ bodyClass: city
   </aside>
 </div>
 
-<nav class="dock" aria-label="Quick actions" data-watch=".section-head">{% if n > 1 and meta.services.length > 1 %}<a href="#listings" class="btn dark">{{ icon('sliders') | safe }}Filter services</a>{% else %}<a href="#listings" class="btn dark">{{ icon('search') | safe }}See {{ noun if n == 1 else nouns }}</a>{% endif %}<a href="{{ stateUrl }}" class="btn outline">Change city</a></nav>
+<nav class="dock" aria-label="Quick actions" data-watch=".intro, .results-toolbar">{% if n > 1 and meta.services.length > 1 %}<a href="#listings" class="btn dark">{{ icon('sliders') | safe }}Filter services</a>{% else %}<a href="#listings" class="btn dark">{{ icon('search') | safe }}See {{ noun if n == 1 else nouns }}</a>{% endif %}<a href="{{ stateUrl }}" class="btn outline">Change city</a></nav>
