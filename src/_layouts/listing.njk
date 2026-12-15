@@ -3,7 +3,7 @@ layout: base.njk
 bodyClass: listing
 ---
 {% from "icons.njk" import icon %}
-{% from "panels.njk" import guide, formMeta with context %}
+{% from "panels.njk" import guide, formMeta, formFoot with context %}
 
 {% set listing = null %}
 {% for item in listingsData.listings %}
@@ -89,38 +89,71 @@ bodyClass: listing
 }
 </script>
 
+{% set claimMail = 'mailto:' + config.contactEmail + '?subject=' + (('Claim ' + listing.name) | urlencode) %}
+{% set featureUrl = ('/get-featured/?listing=' + listing.id) | url %}
 <div class="intro profile-intro pattern">
   <div class="wrap">
     <nav aria-label="Breadcrumb" class="crumbs"><a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span><a href="{{ ('/' + listing.state.toLowerCase() + '/') | url }}">{{ listing.stateName }}</a><span aria-hidden="true">/</span><a href="{{ cityUrl }}">{{ listing.city }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ listing.name }}</span></nav>
     <div class="id-block">
-      <span class="mono" aria-hidden="true">{{ listing.name | initials }}</span>
-      <div>{% if listing.featured %}<span class="paid">Featured</span>{% endif %}<h1>{{ listing.name }}</h1>
+      {% if listing.featured and listing.logo %}<img class="mono logo" src="{{ listing.logo }}" alt="{{ listing.name }} logo" width="84" height="84">
+      {%- else %}<span class="mono" aria-hidden="true">{{ listing.name | initials }}</span>{% endif %}
+      <div>{% if listing.featured %}<span class="paid">Featured · Paid placement</span>{% endif %}<h1>{{ listing.name }}</h1>
         <p class="address">{{ icon('pin') | safe }}{{ listing.city }}, {{ listing.stateName }}</p></div>
     </div>
     {% if listing.phone or listing.website %}
     <div class="actions contact">
-      {% if listing.phone %}<a href="{{ listing.phone | tel }}" class="btn action" aria-label="Call {{ listing.name }} at {{ listing.phone }}">{{ icon('phone') | safe }}{{ listing.phone }}</a>{% endif %}
+      {% if listing.phone %}<a href="{{ listing.phone | tel }}" class="btn action" aria-label="Call {{ listing.name }} at {{ listing.phone }}">{{ icon('phone') | safe }}Call {{ listing.phone }}</a>{% endif %}
       {% if listing.website %}<a href="{{ listing.website }}" class="btn {{ 'outline' if listing.phone else 'action' }}" target="_blank" rel="noopener">{{ icon('globe') | safe }}Visit website</a>{% endif %}
     </div>
     {% else %}
     <p class="contact muted">No phone number or website on file yet.</p>
     {% endif %}
+    {% if not listing.claimed %}
+    <p class="claim-inline">Own this business? <a href="{{ claimMail }}" data-claim aria-haspopup="dialog">Claim your free listing{{ icon('arrow') | safe }}</a></p>
+    {% endif %}
   </div>
 </div>
 
+{% set ownerCard %}
+{% if not listing.claimed %}
+<div class="panel owner">
+  <p class="kicker">{{ icon('briefcase') | safe }}For business owners</p>
+  <h2>Manage your business listing</h2>
+  <p>Request access to correct your contact details and services. Claiming your standard listing is free.</p>
+  <a href="{{ claimMail }}" class="btn dark" data-claim aria-haspopup="dialog">Claim your free listing</a>
+  <p class="small">Want more visibility? Featured listings appear above standard listings on the {{ listing.city }} and {{ listing.stateName }} pages and first in matching searches. <a href="{{ featureUrl }}">Preview my featured listing</a>.</p>
+</div>
+{% else %}
+<div class="panel owner">
+  <p class="kicker">{{ icon('circle-check') | safe }}Claimed listing</p>
+  <h2>Featured placement</h2>
+  <p class="small">Featured listings appear above standard listings on the {{ listing.city }} and {{ listing.stateName }} pages and first in matching searches. <a href="{{ featureUrl }}">Preview my featured listing</a>.</p>
+</div>
+{% endif %}
+{% endset %}
+
 <div class="wrap block two-col">
   <div>
+    {% if listing.description %}
+    <section class="profile-details">
+      <h2>About the business</h2>
+      <p class="about-text">{{ listing.description }}</p>
+    </section>
+    {% endif %}
     {% if listing.serviceList.length %}
     <section class="profile-details">
       <h2>Services listed</h2>
       <ul class="tags" aria-label="Listed services">{% for s in listing.serviceList %}<li>{{ s }}</li>{% endfor %}</ul>
-      <p>{{ config.copy.profileTip }}</p>
+      {% if listing.service_areas and listing.service_areas.length %}
+      <h3 class="subhead">Areas served</h3>
+      <ul class="tags plain" aria-label="Areas served">{% for a in listing.service_areas %}<li>{{ a }}</li>{% endfor %}</ul>
+      {% endif %}
     </section>
     {% endif %}
-    {% if listing.description %}
+    {% if listing.photos and listing.photos.length %}
     <section class="profile-details">
-      <h2>About</h2>
-      <p class="about-text">{{ listing.description }}</p>
+      <h2>Project photos</h2>
+      <div class="gallery">{% for ph in listing.photos %}<img src="{{ ph.src or ph }}" alt="{{ ph.alt or ('Project by ' + listing.name) }}" loading="lazy" width="360" height="270">{% endfor %}</div>
     </section>
     {% endif %}
     <section class="profile-details">
@@ -134,41 +167,38 @@ bodyClass: listing
         {% endif %}
         {% if listing.phone %}<div><dt>Phone</dt><dd><a href="{{ listing.phone | tel }}">{{ listing.phone }}</a></dd></div>{% endif %}
         {% if listing.website %}<div><dt>Website</dt><dd><a href="{{ listing.website }}" target="_blank" rel="noopener">{{ listing.website | displayUrl | truncate(48) }}</a></dd></div>{% endif %}
+        {% if listing.hours %}<div><dt>Hours</dt><dd>{{ listing.hours }}</dd></div>{% endif %}
         {% if listing.license %}
         <div><dt>License</dt><dd>{% if listing.license_source_url %}<a href="{{ listing.license_source_url }}" target="_blank" rel="noopener">{{ listing.license }}</a>{% else %}{{ listing.license }}{% endif %}{% if lookup %}<br><span class="small muted">Check its current status in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>.</span>{% endif %}</dd></div>
         {% else %}
-        <div><dt>License</dt><dd>No license number on file. Ask the contractor for one{% if lookup %} and check it in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>{% endif %}.</dd></div>
+        <div><dt>License</dt><dd>License number unavailable in our listing. Ask the contractor for one{% if lookup %} and check it in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>{% endif %}.</dd></div>
         {% endif %}
-        {% if listing.source or listing.last_verified %}
-        <div><dt>Source</dt><dd>{% if listing.source %}{% if listing.source_url %}<a href="{{ listing.source_url }}" target="_blank" rel="noopener">{{ listing.source }}</a>{% else %}{{ listing.source }}{% endif %}{% endif %}{% if listing.last_verified %}<br><span class="small muted">Listing checked {{ listing.last_verified | longDate }}</span>{% endif %}</dd></div>
-        {% endif %}
-        <div><dt>Status</dt><dd>{% if listing.claimed %}Claimed by the business{% else %}Unclaimed. The business has not confirmed these details.{% endif %}</dd></div>
       </dl>
-      <a href="mailto:{{ config.contactEmail }}?subject={{ ('Listing correction: ' + listing.name) | urlencode }}" class="textlink">{{ icon('mail') | safe }}Report incorrect details</a>
     </section>
+    <section class="profile-details">
+      <h2>Listing information</h2>
+      <dl class="records">
+        {% if listing.source %}<div><dt>Source</dt><dd>{% if listing.source_url %}<a href="{{ listing.source_url }}" target="_blank" rel="noopener">{{ listing.sourceLabel }}</a>{% else %}{{ listing.sourceLabel }}{% endif %}</dd></div>{% endif %}
+        {% if listing.last_verified %}<div><dt>Last checked</dt><dd>{{ listing.last_verified | longDate }}</dd></div>{% endif %}
+        <div><dt>Status</dt><dd>{% if listing.claimed %}Claimed by the business. Claiming does not mean a business is licensed, endorsed or vetted.{% else %}This listing was compiled from public sources and has not been confirmed by the business.{% endif %}</dd></div>
+      </dl>
+      <a href="mailto:{{ config.contactEmail }}?subject={{ ('Listing correction: ' + listing.name) | urlencode }}" class="textlink">{{ icon('mail') | safe }}Suggest a correction</a>
+    </section>
+    {% if config.copy.profileQuestions %}
+    <section class="profile-details questions">
+      <h2>Questions to ask {{ listing.name }}</h2>
+      <ul class="checklist">{% for q in config.copy.profileQuestions %}<li>{{ icon('check') | safe }}<span>{{ q }}</span></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    <div class="mobile-only">{{ ownerCard | safe }}</div>
     {% if cityCount > 1 %}
-    <a href="{{ cityUrl }}" class="textlink">Compare all {{ cityCount }} {{ listing.city }} {{ config.copy.contractorPlural }}</a>
+    <a href="{{ cityUrl }}" class="textlink compare">Compare all {{ cityCount }} {{ listing.city }} {{ config.copy.contractorPlural }}</a>
     {% else %}
-    <a href="{{ ('/' + listing.state.toLowerCase() + '/') | url }}" class="textlink">Browse other {{ listing.stateName }} cities</a>
+    <a href="{{ ('/' + listing.state.toLowerCase() + '/') | url }}" class="textlink compare">Browse other {{ listing.stateName }} cities</a>
     {% endif %}
   </div>
   <aside class="sidebar">
-    {% if not listing.claimed %}
-    <div class="panel owner">
-      <p class="kicker">{{ icon('briefcase') | safe }}Unclaimed listing</p>
-      <h2>Is this your business?</h2>
-      <p>Request access to correct your contact details and services.</p>
-      <button class="btn dark" type="button" data-claim aria-haspopup="dialog" aria-controls="claim" hidden>Claim This Listing</button>
-      <a href="mailto:{{ config.contactEmail }}?subject={{ ('Claim ' + listing.name) | urlencode }}" class="btn dark" data-fallback>Claim This Listing</a>
-      <p class="small">Want more visibility? Featured listings appear first on the {{ listing.city }} and {{ listing.stateName }} pages and in site search. <a href="{{ '/get-featured/' | url }}">Preview featured placement</a>.</p>
-    </div>
-    {% else %}
-    <div class="panel owner">
-      <p class="kicker">{{ icon('circle-check') | safe }}Claimed listing</p>
-      <h2>Featured placement</h2>
-      <p class="small">Featured listings appear first on the {{ listing.city }} and {{ listing.stateName }} pages and in site search. <a href="{{ '/get-featured/' | url }}">Preview featured placement</a>.</p>
-    </div>
-    {% endif %}
+    <div class="desktop-only">{{ ownerCard | safe }}</div>
     {{ guide(listing.state) | safe }}
   </aside>
 </div>
@@ -177,23 +207,23 @@ bodyClass: listing
 <dialog id="claim" aria-labelledby="claim-title" aria-describedby="claim-summary">
   <div class="dialog-wrap">
     <div class="section-head">
-      <h2 id="claim-title">Claim This Listing</h2>
+      <h2 id="claim-title">Claim your free listing</h2>
       <button class="close" aria-label="Close claim form" type="button">{{ icon('close') | safe }}</button>
     </div>
-    <p id="claim-summary">Request access to update <strong>{{ listing.name }}</strong>. We’ll review your connection to the business.</p>
-    <form id="claimForm" method="POST" action="{{ config.forms.endpoint }}" class="request-form">
-      {{ formMeta('claim', listing.name) | safe }}
+    <p id="claim-summary">Request access to manage <strong>{{ listing.name }}</strong>. We’ll review your connection to the business before approving changes.</p>
+    <form id="claimForm" method="POST" action="{{ config.forms.endpoint }}" class="request-form" data-kind="claim">
+      {{ formMeta('claim', listing.name, '&listing=' + listing.id) | safe }}
       <input type="hidden" name="listing_name" value="{{ listing.name }}">
       <input type="hidden" name="listing_id" value="{{ listing.id }}">
       <div class="fields">
         <div class="field full"><label for="claim_name">Your name</label><input type="text" id="claim_name" name="name" required autocomplete="name" maxlength="100"></div>
-        <div class="field full"><label for="claim_email">Work email</label><input type="email" id="claim_email" name="email" required autocomplete="email" maxlength="254"></div>
-        <div class="field full"><label for="claim_phone">Phone</label><input type="tel" id="claim_phone" name="phone" required autocomplete="tel" maxlength="32"></div>
-        <div class="field full"><label for="claim_message">Additional information <span>(optional)</span></label><textarea id="claim_message" name="message" placeholder="Your role and any details to correct" rows="2" maxlength="1500"></textarea></div>
+        <div class="field full"><label for="claim_email">Business email</label><input type="email" id="claim_email" name="email" required autocomplete="email" maxlength="254"></div>
+        <div class="field half"><label for="claim_phone">Phone <span>(optional)</span></label><input type="tel" id="claim_phone" name="phone" autocomplete="tel" maxlength="32"></div>
+        <div class="field half"><label for="claim_role">Your role <span>(optional)</span></label><input type="text" id="claim_role" name="role" autocomplete="organization-title" placeholder="Owner, manager…" maxlength="100"></div>
       </div>
-      <p class="small muted">Sent to <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
-      <button class="btn highlight submit" type="submit">Submit claim for review</button>
-      <p class="form-status small" role="status"></p>
+      <button class="btn dark submit" type="submit">Request listing access</button>
+      <p class="small muted reassure">Claiming your standard listing is free. Paid placement is optional.</p>
+      {{ formFoot() | safe }}
     </form>
   </div>
 </dialog>
@@ -201,8 +231,8 @@ bodyClass: listing
 
 {% if listing.phone or listing.website %}
 <nav class="dock" aria-label="Quick actions" data-watch=".contact">
-  {% if listing.phone %}<a href="{{ listing.phone | tel }}" class="btn action" aria-label="Call {{ listing.name }} at {{ listing.phone }}">{{ icon('phone') | safe }}{{ listing.phone }}</a>{% endif %}
-  {% if listing.website %}<a href="{{ listing.website }}" class="btn {{ 'outline' if listing.phone else 'action' }}" target="_blank" rel="noopener">{{ icon('globe') | safe }}Visit website</a>{% endif %}
+  {% if listing.phone %}<a href="{{ listing.phone | tel }}" class="btn action" aria-label="Call {{ listing.name }} at {{ listing.phone }}">{{ icon('phone') | safe }}Call {{ listing.phone }}</a>{% endif %}
+  {% if listing.website %}<a href="{{ listing.website }}" class="btn {{ 'outline' if listing.phone else 'action' }}" target="_blank" rel="noopener">{{ icon('globe') | safe }}Website</a>{% endif %}
 </nav>
 {% endif %}
 <script src="{{ '/js/listing.js' | url }}" defer></script>
