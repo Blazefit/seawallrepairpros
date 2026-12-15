@@ -19,6 +19,8 @@
       "listing": "seawallrepairpros.com: new listing request"
     }
   },
+  "featuredPrice": "$99/year",
+  "featuredPaymentUrl": "https://buy.stripe.com/bJe5kDafFeHR6tJ89F5wI00",
   "serviceTypes": [
     "Seawall repair",
     "Seawall construction / replacement",
@@ -71,9 +73,9 @@
       { "icon": "pin", "title": "Choose your market", "text": "Request placement in the eligible locations where your business operates." }
     ],
     "pricingSteps": [
-      { "title": "Request your options", "text": "Tell us which city you want to advertise in." },
-      { "title": "Review your placement", "text": "We’ll email you availability, pricing and placement details." },
-      { "title": "Decide whether to proceed", "text": "Review the offer before committing to anything." }
+      { "title": "Pay for 12 months", "text": "Featured placement is $99, paid once, using the payment link on this page." },
+      { "title": "We mark the listing", "text": "Within 1 business day after payment, we mark your listing featured." },
+      { "title": "We email you", "text": "We email you when the featured listing is live." }
     ],
     "stateHeading": "Seawall repair and marine contractors in {state}",
     "cityHeading": "Seawall repair in {city}, {st}",
@@ -95,8 +97,8 @@
     "salesTitle": "Get found by local waterfront homeowners.",
     "salesLede": "Put your marine construction business in front of homeowners searching for seawall repair, dock work and waterfront construction in your area.",
     "salesBenefits": [
-      "Appear above standard listings in eligible searches.",
-      "Showcase your projects, logo and services.",
+      "Pinned to the top of your city page, with a Featured badge and a highlighted card.",
+      "Labeled Featured · Paid placement.",
       "Let homeowners call you or visit your website directly."
     ],
     "standardIncludesTitle": "Included with every standard listing",
@@ -106,12 +108,11 @@
       "Direct contact information",
       "Free listing corrections"
     ],
-    "featuredIncludesTitle": "Featured placement also includes",
+    "featuredIncludesTitle": "A featured listing includes",
     "featuredIncludes": [
-      "Priority within eligible results",
-      "Project photograph and logo",
-      "Business introduction",
-      "Highlighted presentation"
+      "Pinned to the top of the city page",
+      "Featured badge",
+      "Highlighted card"
     ],
     "bannerKicker": "For marine contractors",
     "bannerTitle": "Get your business in front of homeowners searching your area.",
@@ -128,15 +129,14 @@
       { "q": "Does paying for placement affect listings?", "a": "A paid placement is labeled Featured. It changes visibility only. A contractor’s credentials and the quality of their work are separate questions." }
     ],
     "featuredFaq": [
-      { "q": "How much does featured placement cost?", "a": "Request pricing for your city and we’ll email you the current options before you make a decision. Submitting a request does not create a purchase." },
-      { "q": "Where will my business appear?", "a": "Above standard listings within the relevant service group on eligible city pages, in a labeled Featured section on eligible state pages, and above standard results when your business matches a site search. Your placement agreement lists the pages included. Every placement is labeled Featured." },
+      { "q": "How much does featured placement cost?", "a": "Featured placement is $99, paid once for 12 months. The payment link on this page is how you buy it. The question form does not take payment." },
+      { "q": "Where will my business appear?", "a": "A featured listing is pinned to the top of its city page, marked with a Featured badge, and shown on a highlighted card. In site search, featured listings are ordered ahead of standard listings. The badge says Featured · Paid placement." },
       { "q": "Can homeowners contact me directly?", "a": "Yes. Homeowners can call your listed business number or visit your website directly. We don’t sit between you and the homeowner." },
       { "q": "Do you guarantee calls or jobs?", "a": "No. Featured placement provides additional visibility within the directory. Calls, inquiries and booked projects are not guaranteed." },
-      { "q": "Can another contractor be featured in my city?", "a": "We’ll explain the available placement positions and how businesses are ordered before you purchase." },
+      { "q": "Can another contractor be featured in my city?", "a": "A city page can include more than one featured listing. Each one is pinned above standard listings and labeled Featured." },
       { "q": "Can I update my existing listing without paying?", "a": "Yes. You can request access to correct your standard listing without purchasing featured placement. Claiming is free. <a href=\"/claim-listing/\">Find your listing</a>." },
-      { "q": "How long does featured placement last?", "a": "Your placement agreement will specify the start date, duration and renewal terms before you purchase." },
-      { "q": "What information can I include?", "a": "Featured listings support your business logo, a project photograph, a short introduction, listed services and direct contact information. Submitted information is reviewed before publication." },
-      { "q": "How can I measure results?", "a": "Featured contractors get a placement report covering listing views, profile visits, phone clicks and website clicks for each reporting period. Clicks show interest. They don’t confirm that a call connected or a project was booked." }
+      { "q": "How long does featured placement last?", "a": "Featured placement lasts 12 months. After payment, we mark the listing featured within 1 business day and email you when it is live." },
+      { "q": "What information can I include?", "a": "Featured listings support your business logo, a project photograph, a short introduction, listed services and direct contact information. Submitted information is reviewed before publication." }
     ]
   },
   "colors": {

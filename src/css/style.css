@@ -335,6 +335,8 @@ body:has(input:focus, textarea:focus, dialog[open]) .dock { display: none; }
 .comparison-inclusions h4 { font-size: 1rem; margin-bottom: .75rem; }
 .comparison-inclusions .checklist { gap: .625rem; }
 .pricing-reassurance { margin: .625rem 0 0; text-align: center; color: var(--muted); font-size: .875rem; }
+.featured-price { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; color: var(--night); }
+.featured-detail { margin: 0 0 1rem; }
 @media (min-width: 60rem) {
   .searching.located .search-layout { grid-template-columns: minmax(0, 1fr) 21.25rem; gap: 3rem; }
   .state .service-filters:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .625rem; max-width: 62.5rem; }

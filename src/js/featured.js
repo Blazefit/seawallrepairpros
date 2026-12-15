@@ -34,8 +34,6 @@
         else el.innerHTML = defaults.get(el);
       }
     };
-    const setCta = text => all('[data-market-cta] span').forEach(el => { el.textContent = text; });
-
     // Comparison: collapsed on small screens, always open on wider ones.
     const details = one('.compare-details');
     if (details) {
@@ -162,7 +160,6 @@
     function personalize(next, overwrite) {
       const label = showMarket(next);
       one('[data-market-title]').textContent = titleFor(label);
-      setCta('Request ' + label + ' pricing');
       if (next.city && (overwrite || !field('city').value)) field('city').value = next.city;
       if (overwrite || !field('state').value) field('state').value = next.state;
       live();
