@@ -1,0 +1,878 @@
+# Seawall Repair Pros — Round 3 audit
+
+**You've crossed 9/10 for overall website quality. You're extremely close on contractor appeal and sales.**
+
+This is now a professional, credible, commercially viable niche directory. I would be comfortable putting this website in front of established marine construction companies.
+
+I would also be comfortable using this design as the foundation for your other directory businesses.
+
+There are only a handful of meaningful improvements remaining.
+
+# 1. Updated scores
+
+| Headline score | Round 1 | Round 2 | Round 3 |
+|---|---:|---:|---:|
+| **Overall website quality** | 7.7 | 8.8 | **9.2** |
+| **Contractor appeal and sales** | 5.4 | 8.2 | **8.8** |
+
+## Full category breakdown
+
+| Category | Round 1 | Round 2 | Round 3 |
+|---|---:|---:|---:|
+| Overall website quality | 7.7 | 8.8 | **9.2** |
+| Contractor appeal and sales | 5.4 | 8.2 | **8.8** |
+| Branding and visual identity | 8.6 | 9.2 | **9.4** |
+| Homepage design | 8.2 | 9.0 | **9.4** |
+| Mobile design | 7.6 | 8.5 | **9.0** |
+| Navigation | 7.5 | 9.0 | **9.2** |
+| Homeowner usability | 7.8 | 8.8 | **9.2** |
+| Trust and credibility | 7.9 | 9.1 | **9.4** |
+| State directory | 6.8 | 8.3 | **9.0** |
+| City directory | 7.2 | 8.8 | **9.3** |
+| Contractor profiles | 6.9 | 8.4 | **9.0** |
+| Contractor acquisition | 5.8 | 8.6 | **9.1** |
+| Featured placement presentation | 5.2 | 8.2 | **9.0** |
+| Featured placement form | 4.5 | 9.0 | **9.2** |
+| Perceived advertising value | 4.0 | 7.2 | **8.0** |
+| Claim process | 7.1 | 9.1 | **9.3** |
+
+These are screenshot-based design and conversion assessments. I cannot verify actual form submissions, personalization behavior, analytics, loading performance or interactive functionality from static screenshots.
+
+---
+
+# 2. What is now genuinely excellent
+
+| Component | Assessment |
+|---|---|
+| Homepage hero | Excellent |
+| Logo and branding | Excellent |
+| Color system | Excellent |
+| Service illustrations | Excellent |
+| Desktop navigation | Excellent |
+| Search prominence | Excellent |
+| Geographic hierarchy | Excellent |
+| Contractor result ordering | Excellent |
+| Mobile contractor cards | Excellent |
+| Listing transparency | Excellent |
+| Contractor acquisition pathways | Excellent |
+| Free listing claim process | Excellent |
+| Advertising inquiry form | Excellent |
+| Footer organization | Excellent |
+
+The most impressive improvement is how cohesive everything now feels. The homepage, city pages, profiles and advertising page all look like parts of the same established business.
+
+The website also maintains a good balance between homeowners and contractors. It doesn't feel like an advertising platform disguised as a directory.
+
+**I would consider the homeowner-facing visual redesign complete.**
+
+---
+
+# 3. Why contractor sales are still at 8.8
+
+If I put myself in the position of a marine contractor, the purchasing experience now looks like this.
+
+| Question | Answered? |
+|---|---|
+| What is this website? | ✅ |
+| Does it look legitimate? | ✅ |
+| Is my business already listed? | ✅ |
+| Can I claim my listing for free? | ✅ |
+| What does a featured listing look like? | ✅ |
+| Where will my listing appear? | ✅ |
+| Can homeowners contact me directly? | ✅ |
+| Can I showcase my work? | ✅ |
+| Can I preview my placement? | ✅ Visible pathway |
+| How do I request pricing? | ✅ |
+| How many potential customers will see me? | Unestablished |
+| What results can I reasonably expect? | Unestablished |
+| What exactly will I receive for my money? | Partially established |
+
+The remaining weakness is concentrated in the commercial proposition.
+
+The website does an excellent job demonstrating **what the advertising looks like**, but there is still room to improve how it communicates the value of purchasing it.
+
+I'm also seeing a few specific design issues in the new screenshots.
+
+---
+
+# 4. Remaining fixes ordered by impact
+
+## 1. Improve the desktop Get Featured page layout
+
+**Page:** Get Featured desktop  
+**Impact:** 9.5/10  
+**Difficulty:** Low
+
+This is the most obvious remaining design weakness.
+
+The desktop page currently has an excellent hero, followed by a comparison section with three competing columns:
+
+- Standard listing.
+- Featured listing.
+- Pricing form.
+
+The comparison cards become narrow, and the pricing form occupies the right side. Farther down, the directory coverage section remains confined to the left portion of the page, leaving a large empty area on the right.
+
+It feels less balanced than the rest of the website.
+
+### Recommended layout
+
+| Section | Left column | Right column |
+|---|---|---|
+| Hero | Sales proposition | Featured preview |
+| Comparison | Standard listing | Featured listing |
+| Market coverage | Local directory information | Pricing inquiry form |
+| Placement locations | Four horizontal cards | |
+| FAQ | Heading | Questions |
+| Final CTA | Headline | Button |
+
+Give the comparison section the full available container width.
+
+### HTML structure
+
+```html
+<section class="comparison-section">
+  <div class="container">
+
+    <h2>What changes when you get featured?</h2>
+
+    <div class="comparison-controls">
+      {{comparison_controls}}
+    </div>
+
+    <div class="comparison-grid">
+      {{standard_preview}}
+      {{featured_preview}}
+    </div>
+
+  </div>
+</section>
+
+<section class="market-section">
+  <div class="container market-grid">
+
+    <div class="market-content">
+      {{local_market_information}}
+    </div>
+
+    <aside id="pricing">
+      {{pricing_form}}
+    </aside>
+
+  </div>
+</section>
+```
+
+### CSS
+
+```css
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.market-section {
+  background: #f1f9f7;
+  padding-block: 72px;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(360px, 440px);
+  gap: 64px;
+  align-items: start;
+}
+
+.placement-locations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#pricing {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 900px) {
+  .comparison-grid,
+  .market-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .placement-locations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .placement-locations {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+Preserve the existing mobile order, where the pricing form appears before the expandable comparison.
+
+---
+
+## 2. Make the featured demonstration look completely finished
+
+**Page:** Get Featured  
+**Impact:** 9.4/10  
+**Difficulty:** Low
+
+The photograph made an enormous difference.
+
+However, the featured card still contains instructional placeholder copy:
+
+> Your marine construction business
+
+> Introduce your company, describe the waterfront projects you handle and explain which areas you serve.
+
+This still looks slightly like an editor waiting for someone to complete it.
+
+You can make this feel more polished while maintaining complete transparency.
+
+### Replace the generic preview content
+
+**Badge**
+
+> Featured · Paid placement
+
+**Business name**
+
+> Your Company Name
+
+**Location**
+
+> Jacksonville, FL
+
+**Description**
+
+> Showcase your seawall repairs, waterfront construction projects and the communities your business serves.
+
+**Service tags**
+
+> Seawall repair · Seawall construction · Dock work
+
+**Buttons**
+
+> Call business  
+> View profile  
+> Website
+
+### Improve the disclosure
+
+Current:
+
+> Example listing using an illustrative image. No contractor has purchased this placement.
+
+Recommended:
+
+> Illustrative advertising preview. Photograph shown for demonstration purposes.
+
+That is accurate and professional. The current sentence unnecessarily emphasizes the absence of paying customers.
+
+Continue to clearly label every example as illustrative.
+
+### Improve the card buttons
+
+On the desktop hero, the Call business and View profile buttons appear together, while Website wraps onto its own row.
+
+Adopt the mobile interaction layout consistently within narrow featured cards.
+
+```css
+.featured-preview__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.featured-preview__actions .btn-call {
+  grid-column: 1 / -1;
+}
+
+.featured-preview__actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+}
+```
+
+For illustrative previews without real destinations, use noninteractive visual representations rather than buttons that appear broken when clicked.
+
+---
+
+## 3. Make personalization the centerpiece of the sales experience
+
+**Page:** Get Featured and contractor profiles  
+**Impact:** 9.4/10  
+**Difficulty:** Low to medium
+
+The new Get Featured page has an excellent feature:
+
+> Try your own logo and project photo
+
+But it is currently a relatively small underlined text link beneath the preview.
+
+This is one of your strongest sales tools. Give it more visual importance.
+
+### Replace the link with a dedicated button
+
+```html
+<button
+  type="button"
+  class="customize-preview"
+  aria-controls="preview-editor"
+  aria-expanded="false"
+>
+  Customize this preview
+</button>
+
+<p class="preview-helper">
+  Try your company logo and a project photo.
+</p>
+```
+
+```css
+.customize-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #9acbc4;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.customize-preview:hover {
+  background: rgba(255, 255, 255, .09);
+}
+
+.preview-helper {
+  text-align: center;
+  font-size: 14px;
+  color: #c6dedf;
+  margin-top: 8px;
+}
+```
+
+### Add a business lookup option
+
+When customization opens:
+
+> **Preview your business**
+
+> Search our directory to load your existing listing or enter your business name below.
+
+```html
+<label for="preview-business">
+  Business name
+</label>
+
+<input
+  id="preview-business"
+  type="search"
+  placeholder="Find your business"
+  autocomplete="organization"
+>
+```
+
+When arriving from an existing profile, automatically load the relevant business information and market.
+
+**Personalized example**
+
+> See how Crocker Marine Services could appear in Fort Myers.
+
+CTA:
+
+> Request Fort Myers pricing
+
+If this personalization is already implemented, there's no need to rebuild it. The generic screenshots don't demonstrate the personalized state.
+
+---
+
+## 4. Improve the commercial value proposition without inventing traffic
+
+**Page:** Get Featured  
+**Impact:** 9.3/10  
+**Difficulty:** Low
+
+You currently have an accurate market coverage section. Keep it.
+
+I would add one concise section explaining why a contractor might choose to advertise through this particular website.
+
+### New section
+
+**Headline**
+
+> Why advertise here?
+
+| Benefit | Exact supporting copy |
+|---|---|
+| Reach a specialized audience | Your business appears alongside searches for seawall repair and marine construction services. |
+| Keep customer relationships direct | Homeowners can call your business or visit your website without submitting a referral form. |
+| Showcase your work | Use your own project photograph, logo and introduction to distinguish your business. |
+| Choose your market | Request placement in the eligible locations where your business operates. |
+
+Use the existing icon system.
+
+```css
+.advertising-benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+
+.advertising-benefit {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.advertising-benefit h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.advertising-benefit p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #455f69;
+}
+
+@media (max-width: 640px) {
+  .advertising-benefits {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+I would integrate this with the existing placement-location section, replacing repetitive content where appropriate. Avoid making the mobile page significantly longer.
+
+---
+
+## 5. Show contractors what happens after requesting pricing
+
+**Page:** Get Featured  
+**Impact:** 9.2/10  
+**Difficulty:** Very low
+
+The simplified form is excellent, but one element from an earlier version deserves to return in a more concise format.
+
+Contractors should know what the sales process involves.
+
+### Add immediately below the pricing form
+
+> **What happens next?**
+
+**1. Request your options**  
+Tell us which city you want to advertise in.
+
+**2. Review your placement**  
+We'll email you availability, pricing and placement details.
+
+**3. Decide whether to proceed**  
+Review the offer before committing to anything.
+
+```html
+<section class="pricing-next-steps">
+  <h3>What happens next?</h3>
+
+  <ol>
+    <li>Request pricing for your market.</li>
+    <li>Review availability and placement details.</li>
+    <li>Decide whether you want to proceed.</li>
+  </ol>
+</section>
+```
+
+```css
+.pricing-next-steps {
+  margin-top: 24px;
+  padding: 20px;
+  background: #eff8f6;
+  border-radius: 12px;
+}
+
+.pricing-next-steps h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.pricing-next-steps ol {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.pricing-next-steps li {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-block: 8px;
+}
+```
+
+This can replace the existing payment reassurance underneath the form to avoid unnecessary repetition.
+
+---
+
+## 6. Make the local market section interactive
+
+**Page:** Get Featured  
+**Impact:** 9.1/10  
+**Difficulty:** Medium
+
+The generic advertising page still presents Jacksonville as the example market.
+
+For a contractor in Texas, Louisiana or Michigan, the Jacksonville information may feel irrelevant.
+
+### Add a market selector
+
+> **Explore your local placement**
+
+> Choose a city to see the current directory listings and where a featured business could appear.
+
+```html
+<label for="market-search">
+  City or ZIP code
+</label>
+
+<div class="market-search">
+  <input
+    id="market-search"
+    type="search"
+    placeholder="Enter your city or ZIP code"
+  >
+
+  <button type="button">
+    View market
+  </button>
+</div>
+```
+
+Selecting a market should update:
+
+- Featured preview location.
+- Pricing form city and state.
+- Directory coverage counts.
+- Existing local results.
+- Search position demonstration.
+- Location-specific CTA.
+
+### Generic default
+
+If no location is selected:
+
+> Example market: Jacksonville, FL
+
+### Unsupported location
+
+> We don't currently have listings for this location. You can still request information about adding your business.
+
+Never present a zero-listing market as an established advertising opportunity.
+
+---
+
+## 7. Resolve the mobile floating filter overlap
+
+**Page:** Fort Myers mobile and other city pages  
+**Impact:** 9.0/10  
+**Difficulty:** Low
+
+There is one conspicuous issue in the supplied mobile city screenshot.
+
+The floating bar containing:
+
+- Filter services
+- Change city
+
+appears directly across the bottom of the Crocker Marine Services card, obscuring its secondary buttons.
+
+This may be an artifact of full-page screenshot capture with a fixed-position element. Verify it on a real mobile viewport before changing the implementation.
+
+If the bar is fixed, it needs safe spacing.
+
+### CSS
+
+```css
+@media (max-width: 700px) {
+  :root {
+    --mobile-filter-height: 72px;
+  }
+
+  .mobile-filter-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 10px;
+    padding: 10px 16px;
+    padding-bottom:
+      calc(10px + env(safe-area-inset-bottom));
+
+    background: #fff;
+    border-top: 1px solid #dce5e6;
+    box-shadow: 0 -4px 16px rgb(9 47 65 / 8%);
+  }
+
+  .mobile-filter-bar button {
+    min-height: 48px;
+  }
+
+  .city-page {
+    padding-bottom:
+      calc(var(--mobile-filter-height)
+      + env(safe-area-inset-bottom));
+  }
+
+  html:has(.city-page) {
+    scroll-padding-bottom:
+      calc(var(--mobile-filter-height)
+      + env(safe-area-inset-bottom) + 16px);
+  }
+}
+```
+
+### Additional behavior
+
+Only show the floating filter after the original service dropdown has scrolled out of view.
+
+Hide it:
+
+- When a dialog opens.
+- When the on-screen keyboard opens.
+- When the visitor reaches the footer.
+
+There is little benefit in showing the floating controls while the original filter is still visible.
+
+---
+
+## 8. Remove unnecessary repetition from contractor profiles
+
+**Page:** Individual business profiles  
+**Impact:** 8.5/10  
+**Difficulty:** Very low
+
+The factual company introduction improves the page, but the paragraph and service tags now repeat exactly the same information.
+
+For Crocker Marine Services, the visitor reads all four services and immediately sees the same four services again.
+
+### Current
+
+> Crocker Marine Services is listed in Fort Myers, Florida. Its listed services include seawall repair, seawall construction, marine construction and dock work.
+
+Then the same four service tags.
+
+### Recommended replacement
+
+> Crocker Marine Services is a marine contractor listed in Fort Myers, Florida. Contact the business directly to confirm availability and whether it serves your property.
+
+Then retain the four service tags.
+
+Remove the separate muted availability paragraph since it is now included.
+
+For other companies, derive the business category from documented sources and omit it when uncertain.
+
+This makes the profile slightly more natural and compact.
+
+---
+
+## 9. Simplify the state directory heading
+
+**Page:** Florida mobile  
+**Impact:** 7.5/10  
+**Difficulty:** Very low
+
+A very minor issue.
+
+Current:
+
+> All 62 listed Florida cities
+
+Immediately underneath:
+
+> 62 cities
+
+Remove the second line.
+
+### Recommended HTML
+
+```html
+<h2>
+  All {{city_count}} listed {{state_name}} cities
+</h2>
+
+<div class="city-jump">
+  <label for="city-letter">Jump to</label>
+
+  <select id="city-letter">
+    <option value="">Letter</option>
+    {{available_letters}}
+  </select>
+</div>
+```
+
+The rest of the redesigned Florida mobile page is good.
+
+---
+
+## 10. Establish genuine advertising performance evidence
+
+**Page:** Get Featured and contractor reporting  
+**Impact:** 10/10 commercially  
+**Difficulty:** Dependent on real usage
+
+I'm separating this from the visual improvements because it requires genuine operational data.
+
+This is the main thing preventing me from giving the contractor experience a 9.5.
+
+Once sufficient legitimate activity exists, introduce a market-specific performance section.
+
+### Future layout
+
+> ## Local directory activity
+>
+> Activity in {{city}}, {{state}} during {{reporting_period}}.
+
+| Metric | Value |
+|---|---|
+| City page views | Actual measured value |
+| Contractor profile views | Actual measured value |
+| Phone button clicks | Actual measured value |
+| Contractor website clicks | Actual measured value |
+
+Include:
+
+> These figures reflect activity across directory listings in this market. They do not guarantee inquiries, completed calls or booked projects for an individual business.
+
+### Display rules
+
+```javascript
+const showMarketActivity =
+  analytics.isValidated &&
+  analytics.reportingPeriodComplete &&
+  analytics.hasReliableMarketData &&
+  analytics.excludesInternalTraffic &&
+  analytics.excludesKnownBots;
+```
+
+When those conditions aren't met, omit the entire section.
+
+Do not replace missing activity with:
+
+- Estimated homeowner demand.
+- Projected leads.
+- Industry-wide search volume presented as site traffic.
+- The number of listed contractors presented as customers.
+- Artificial scarcity.
+
+You have maintained excellent transparency throughout the redesign. Preserve that advantage.
+
+---
+
+# 5. What I would stop changing immediately
+
+These components have reached the point of diminishing returns.
+
+| Component | Decision |
+|---|---|
+| Logo | Finished |
+| Brand colors | Finished |
+| Typography | Finished |
+| Homepage photograph | Finished |
+| Service illustrations | Finished |
+| Desktop navigation | Finished |
+| Homepage layout | Finished |
+| Homepage search | Finished |
+| Trust strip | Finished |
+| Directory sourcing | Finished |
+| Standard contractor cards | Finished |
+| Claim dialog | Finished |
+| Footer design | Finished |
+| Homeowner FAQ layout | Finished |
+| City page desktop layout | Finished |
+
+There is no justification for another comprehensive redesign.
+
+---
+
+# 6. Final implementation checklist
+
+If I were handing instructions to your development agent, I would keep the final round extremely focused.
+
+| Priority | Task | Effort |
+|---|---|---|
+| 1 | Rebalance desktop advertising page | Low |
+| 2 | Finish featured example copy and buttons | Low |
+| 3 | Promote interactive preview customization | Low |
+| 4 | Strengthen commercial benefits | Low |
+| 5 | Clarify pricing inquiry process | Very low |
+| 6 | Add or verify interactive market selection | Medium |
+| 7 | Verify mobile floating filter positioning | Low |
+| 8 | Remove repeated contractor description content | Very low |
+| 9 | Remove duplicate state city count | Very low |
+| 10 | Collect and eventually display genuine performance data | Ongoing |
+
+### Expected design scores after these refinements
+
+| Category | Current | Potential |
+|---|---:|---:|
+| Overall quality | 9.2 | **9.4** |
+| Contractor appeal and sales | 8.8 | **9.2** |
+| Featured placement presentation | 9.0 | **9.5** |
+| Perceived advertising value | 8.0 | **9.0+ with genuine evidence** |
+| Mobile design | 9.0 | **9.3** |
+
+---
+
+# 7. My recommendation as a business owner
+
+Jason, I would launch this website now.
+
+You have improved the website from a functional directory into something that looks like a legitimate independent industry platform.
+
+The commercial side has progressed significantly.
+
+| Round | My reaction as a contractor |
+|---|---|
+| Round 1 | I would probably claim my free listing. |
+| Round 2 | I would consider asking about advertising. |
+| Round 3 | I would preview my business and seriously consider requesting pricing. |
+
+At this stage, I would allocate most of your remaining effort toward acquiring search traffic, reaching contractors and validating the advertising offer.
+
+I'd also start extracting the reusable components for **Dock Repair Pros** and your other niche directory projects. This design is sufficiently mature to serve as your master template.
+
+## Final verdict
+
+| Question | Answer |
+|---|---|
+| Overall quality | **9.2/10** |
+| Contractor appeal and sales | **8.8/10** |
+| Ready for public launch? | **Yes** |
+| Ready for contractor outreach? | **Yes** |
+| Ready to sell featured placements? | **Yes, once actual commercial terms are established** |
+| Ready to reuse for other directories? | **Yes** |
+| Needs another full redesign? | **Absolutely not** |
+| Has reached 9+ on both? | **Almost. One small refinement round remains.** |
+
+**The website is no longer the primary obstacle to making money. Audience acquisition and proving advertising value are the next priorities.**
