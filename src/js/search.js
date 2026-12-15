@@ -193,6 +193,7 @@
         name.href = url;
         name.textContent = entry.name;
         one('[data-initials]', item).textContent = initials(entry.name);
+        one('.card', item).dataset.listing = entry.id;
         if (entry.featured) {
           one('[data-featured]', item).hidden = false;
           one('.card', item).classList.add('is-featured');

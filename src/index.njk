@@ -17,7 +17,7 @@ bodyClass: home
       <p class="lede">{{ config.copy.heroLede }}</p>
       {{ searchForm('search', 'Search by city, state, ZIP code, company or service', config.copy.searchPlaceholder, true, config.copy.searchButton) | safe }}
       {% if listingsData.topCities.length %}
-      <div class="try"><span>Popular</span>{% for c in listingsData.topCities %}<a href="{{ ('/' + c.state.toLowerCase() + '/' + c.slug + '/') | url }}">{{ c.name }}</a>{% endfor %}</div>
+      <div class="try"><span>Browse cities</span>{% for c in listingsData.topCities %}<a href="{{ ('/' + c.state.toLowerCase() + '/' + c.slug + '/') | url }}">{{ c.name }}</a>{% endfor %}</div>
       {% endif %}
       <noscript><p>Search requires JavaScript. <a href="#states">Browse by state</a> instead.</p></noscript>
     </div>
@@ -32,13 +32,13 @@ bodyClass: home
   <button class="btn outline" id="more" type="button" hidden>Show more results</button>
   <p class="other-states">Not finding your area? <a href="#states">Browse all {{ stats.states }} states</a>.</p>
   <template id="hit">
-    <article class="card"><p class="paid" data-featured hidden>Featured · Paid placement</p><div class="card-body"><div class="card-main">
+    <article class="card"><div class="card-body"><p class="paid" data-featured hidden>Featured · Paid placement</p>
       <div class="id-block"><span class="mono" aria-hidden="true" data-initials></span><div><h3 class="card-title"><a data-name></a></h3>
       <p class="address">{{ icon('pin') | safe }}<span data-address></span></p></div></div>
       <p class="card-intro" data-intro hidden></p>
       <ul class="tags" aria-label="Listed services"></ul>
-      <div class="card-actions"><a class="btn action call" data-phone>{{ icon('phone') | safe }}<span></span></a><a class="btn outline" data-profile>View profile</a><a class="btn outline" data-website target="_blank" rel="noopener">{{ icon('globe') | safe }}Website</a></div>
-    </div></div></article>
+      <div class="card-actions"><a class="btn action call" data-phone data-track="phone">{{ icon('phone') | safe }}<span></span></a><a class="btn outline" data-profile data-track="profile">View profile</a><a class="btn outline" data-website data-track="website" target="_blank" rel="noopener">{{ icon('globe') | safe }}Website</a></div>
+    </div></article>
   </template>
 </section>
 
@@ -54,24 +54,27 @@ bodyClass: home
 
 {% set artServices = config.services | selectattr('art') %}
 {% if artServices.length %}
-<section class="block wrap discovery" id="services">
+<section class="block wrap discovery home-services" id="services">
   <div class="section-head"><h2>Browse by service</h2>{% if topState %}<a href="{{ ('/' + topState.slug + '/') | url }}" class="textlink">Browse {{ topState.name }} cities</a>{% endif %}</div>
   <div class="services">{% for s in artServices %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" class="service"><span class="illustration art-{{ s.art }}" aria-hidden="true"></span><span>{{ s.name }}</span></a>{% endfor %}</div>
-  <p class="small muted">Services as listed by each business. {% for s in config.services | rejectattr('art') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}">See all {{ s.name | lower }} listings</a> or {% endfor %}<a href="#states">choose a state</a>.</p>
+  <p class="small muted">Services reflect the published sources for each listing. {% for s in config.services | rejectattr('art') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}">See all {{ s.name | lower }} listings</a> or {% endfor %}<a href="#states">choose a state</a>.</p>
 </section>
 {% endif %}
 
-<section class="block wrap" id="states">
+<section class="block wrap home-states" id="states">
   <div class="section-head"><h2>Browse by state</h2>{% if stats.listings > 0 %}<span class="muted">{{ stats.listings | plural('listing') }} across {{ stats.states | plural('state') }}</span>{% endif %}</div>
   {% if stats.listings == 0 %}
   <p class="empty panel">Listings are being added. Check back soon, or <a href="{{ '/claim-listing/#add' | url }}">ask to add your company</a>.</p>
   {% else %}
   {% if topState and stats.states > 1 %}
-  <a href="{{ ('/' + topState.slug + '/') | url }}" class="state-feature">
-    <span class="symbol">{{ icon('map') | safe }}</span>
-    <span><strong>{{ topState.name }}</strong><span>{{ topState.count | plural('contractor listing') }} across {{ topState.cities.length | plural('city', 'cities') }}</span></span>
-    <span class="textlink">Browse {{ topState.name }} contractors{{ icon('arrow') | safe }}</span>
-  </a>
+  <div class="state-feature">
+    <div class="state-feature-text"><span class="symbol">{{ icon('map') | safe }}</span>
+    <div><strong>{{ topState.name }}</strong><span>{{ topState.count | plural('contractor listing') }} across {{ topState.cities.length | plural('city', 'cities') }}</span></div></div>
+    <div class="state-feature-links">
+      <a href="{{ ('/' + topState.slug + '/') | url }}" class="textlink">Browse {{ topState.name }} contractors{{ icon('arrow') | safe }}</a>
+      <p>{% for c in (topState.cities | sort(true, false, 'count')).slice(0, 3) %}<a href="{{ ('/' + topState.slug + '/' + c.slug + '/') | url }}">{{ c.name }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}</p>
+    </div>
+  </div>
   {% endif %}
   <div class="places">{% for st in listingsData.statesSorted %}<a href="{{ ('/' + st.slug + '/') | url }}" class="place{% if topState and st.code == topState.code %} top{% endif %}" data-code="{{ st.code }}">{{ st.name }}<span>{{ st.count }}</span></a>{% endfor %}</div>
   {% endif %}
@@ -80,7 +83,7 @@ bodyClass: home
 <section class="sell pattern"><div class="wrap flex">
   <div><p class="kicker">{{ config.copy.bannerKicker }}</p><h2>{{ config.copy.bannerTitle }}</h2>
   <p>{{ config.copy.bannerText }}</p></div>
-  <div class="actions"><a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Explore featured placement</a><a href="{{ '/claim-listing/' | url }}" class="btn ghost">Find my free listing</a></div>
+  <div class="actions"><a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Explore featured placement</a><a href="{{ '/claim-listing/' | url }}" class="btn ghost">Find my listing</a></div>
 </div></section>
 
 <section class="soft discovery" id="how">

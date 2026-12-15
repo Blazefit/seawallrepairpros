@@ -21,15 +21,14 @@
 <div class="pitch pattern"><p class="kicker">For contractors</p>
   <h2>{{ title }}</h2><p>{{ text }}</p>
   <a href="{{ href | url }}" class="btn highlight">{{ icon('briefcase') | safe }}{{ label }}</a>
-  <a href="{{ '/claim-listing/' | url }}" class="textlink">Find my free listing</a>
+  <a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing</a>
 </div>
 {%- endmacro %}
 
 {% macro promo(city, href) -%}
 <aside class="promo" aria-label="For contractors">
-  <div><strong>Work in {{ city }}?</strong>
-  <p>See how your business could appear above standard listings.</p></div>
-  <a href="{{ href | url }}" class="textlink">Preview featured placement{{ icon('arrow') | safe }}</a>
+  <strong>Marine contractor in {{ city }}?</strong>
+  <a href="{{ href | url }}" class="textlink">Preview your featured listing{{ icon('arrow') | safe }}</a>
 </aside>
 {%- endmacro %}
 
@@ -66,4 +65,8 @@
 {% macro formFoot() -%}
 <p class="form-status small" role="status" aria-live="polite"></p>
 <p class="small muted form-help">Questions? <a href="mailto:{{ config.contactEmail }}">Email our directory team</a>.</p>
+{%- endmacro %}
+
+{% macro stateSelect(id, placeholder = 'Choose a state') -%}
+<select id="{{ id }}" name="state" required autocomplete="address-level1"><option value="">{{ placeholder }}</option>{% for code, name in stateNames | dictsort(false, 'value') %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select>
 {%- endmacro %}
