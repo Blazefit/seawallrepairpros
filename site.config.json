@@ -15,7 +15,8 @@
     "fromName": "seawallrepairpros.com",
     "subjects": {
       "featured": "seawallrepairpros.com: new featured request",
-      "claim": "seawallrepairpros.com: listing claim"
+      "claim": "seawallrepairpros.com: listing claim",
+      "listing": "seawallrepairpros.com: new listing request"
     }
   },
   "serviceTypes": [
@@ -29,14 +30,19 @@
   ],
   "primaryService": "seawall repair",
   "services": [
-    { "name": "Seawall repair", "match": "seawall repair", "art": 1 },
+    { "name": "Seawall repair", "match": "seawall repair", "art": 1, "footer": true },
     { "name": "Seawall construction", "match": "seawall construction", "art": 2 },
     { "name": "Seawall cap repair", "match": "seawall cap repair", "art": 3 },
     { "name": "Riprap", "match": "riprap", "art": 4 },
     { "name": "Bulkheads", "match": "bulkheads", "art": 5 },
-    { "name": "Marine construction", "match": "marine construction" },
-    { "name": "Dock work", "match": "dock work", "art": 6 }
+    { "name": "Marine construction", "match": "marine construction", "footer": true },
+    { "name": "Dock work", "match": "dock work", "art": 6, "footer": true }
   ],
+  "sources": {
+    "Business website (found via web search)": { "label": "Contractor websites", "profileLabel": "Contractor website" },
+    "FMCA directory": { "label": "Florida Marine Contractors Association directory", "url": "https://myfmca.org/directory/contractors/" },
+    "USACE dock builders list": { "label": "U.S. Army Corps of Engineers dock builders list" }
+  },
   "licenseLookups": {
     "FL": { "label": "Florida license search", "url": "https://www.myfloridalicense.com/portalsearches/VerifyLicensee?mode=0" }
   },
@@ -46,16 +52,39 @@
     "heroTitle": "Find seawall repair",
     "heroAccent": "near you.",
     "heroLede": "Compare local marine contractors by service and call them directly. No sign-up required.",
-    "searchPlaceholder": "City, state, ZIP or company",
+    "searchPlaceholder": "Enter a city, ZIP code or business",
+    "searchButton": "Search contractors",
     "contractorNoun": "contractor",
     "contractorPlural": "contractors",
-    "stateHeading": "{state} seawall contractors",
+    "tradeLabel": "marine contractors",
+    "stateHeading": "Seawall repair and marine contractors in {state}",
     "cityHeading": "Seawall repair in {city}, {st}",
+    "primaryGroupHeading": "Seawall repair contractors in {city}",
+    "relatedGroupHeading": "Other marine contractors in {city}",
+    "relatedGroupNote": "These businesses list related services. Contact them to confirm whether they handle seawall repairs.",
+    "noPrimaryGroupNote": "None of these businesses list seawall repair. Contact them to confirm whether they handle seawall repairs.",
     "otherServices": "related marine services",
     "servicesPlaceholder": "e.g. Seawall repair, cap repair, riprap, dock work",
     "footerTagline": "A free directory of seawall and marine contractors.",
-    "sourcesHtml": "Listings come from contractor websites, the <a href=\"https://myfmca.org/directory/contractors/\">Florida Marine Contractors Association directory</a> and the U.S. Army Corps of Engineers dock builders list.",
-    "profileTip": "For a repair estimate, ask whether the crew can inspect your wall and quote repair and replacement separately.",
+    "disclosure": "{site} is an independent contractor directory. Featured listings are paid placements. We do not perform construction work or guarantee contractor qualifications.",
+    "sourcesIntro": "We compile business information from publicly available industry and contractor sources.",
+    "profileQuestions": [
+      "Do you handle the type of seawall on my property?",
+      "Do you offer separate repair and replacement estimates?",
+      "Who handles permits and inspections?"
+    ],
+    "salesKicker": "Advertise your marine construction business",
+    "salesTitle": "Get seen by homeowners looking for seawall contractors.",
+    "salesLede": "Put your business above standard listings when homeowners search for marine contractors in your area. They can call you directly or visit your website.",
+    "salesBenefits": [
+      "Appear above standard listings in eligible local searches.",
+      "Add your logo, a project photo and a short business introduction.",
+      "Receive calls directly at your business number.",
+      "Give homeowners a direct link to your website."
+    ],
+    "bannerKicker": "For marine contractors",
+    "bannerTitle": "Get your business in front of homeowners searching your area.",
+    "bannerText": "Claim your existing listing for free or explore paid placement above standard results in the cities you serve.",
     "hireChecklist": [
       "Ask if the crew handles your type of wall and serves your address.",
       "Request a license number and proof of insurance.",
@@ -66,6 +95,14 @@
       { "q": "How do I compare estimates?", "a": "Request a written scope that separates repair, cap work and full replacement. Compare materials, access costs, cleanup and warranty terms for the same scope." },
       { "q": "How can I check a license?", "a": "Ask for the contractor’s license number and the name it was issued under. In Florida, use the <a href=\"https://www.myfloridalicense.com/portalsearches/VerifyLicensee?mode=0\">Florida license search</a> to look up the current record. Elsewhere, contact your state or county licensing office." },
       { "q": "Does paying for placement affect listings?", "a": "A paid placement is labeled Featured. It changes visibility only. A contractor’s credentials and the quality of their work are separate questions." }
+    ],
+    "featuredFaq": [
+      { "q": "How much does featured placement cost?", "a": "Request pricing for your city and we’ll email you the current options before you make a decision. Submitting a request does not create a purchase." },
+      { "q": "Where will my business appear?", "a": "Featured businesses appear above standard listings on their city page, at the top of their state page and first among matching site searches covered by their placement agreement. Every placement is labeled Featured." },
+      { "q": "Can homeowners contact me directly?", "a": "Yes. Homeowners can call your listed business number or visit your website directly. We don’t sit between you and the homeowner." },
+      { "q": "Do you guarantee calls or jobs?", "a": "No. Featured placement provides additional visibility within the directory. Calls, inquiries and booked projects are not guaranteed." },
+      { "q": "Can another contractor be featured in my city?", "a": "We’ll explain the available placement positions and how businesses are ordered before you purchase." },
+      { "q": "Can I update my existing listing without paying?", "a": "Yes. You can request access to correct your standard listing without purchasing featured placement. Claiming is free." }
     ]
   },
   "colors": {

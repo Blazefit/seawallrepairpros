@@ -52,7 +52,7 @@ function capitalize(str) {
 }
 
 function removeGeneratedPages() {
-  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk']);
+  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md']);
 
   fs.readdirSync(pagesDir, { withFileTypes: true }).forEach(entry => {
     if (keep.has(entry.name)) return;
@@ -117,10 +117,17 @@ function offersPrimary(listing) {
   return !!primaryService && listing.serviceList.some(s => s.toLowerCase() === primaryService);
 }
 
+const sourceConfig = config.sources || {};
+
 listings.forEach(listing => {
   listing.serviceList = serviceList(listing);
   listing.stateName = stateName(listing.state);
   listing.citySlug = sanitizeForFilename(listing.city);
+  listing.primary = offersPrimary(listing);
+  if (listing.source) {
+    const info = sourceConfig[listing.source] || {};
+    listing.sourceLabel = info.profileLabel || info.label || listing.source;
+  }
 });
 
 function distanceKm(a, b) {
@@ -169,7 +176,18 @@ Object.entries(listingsByState).forEach(([state, stateListings]) => {
     slug: state.toLowerCase(),
     count: stateListings.length,
     primaryCount: stateListings.filter(offersPrimary).length,
-    cities: cities.map(city => ({ name: city, slug: sanitizeForFilename(city), count: listingsByCity[`${state}|${city}`].length }))
+    services: configuredServices
+      .map(s => ({ name: s.name, slug: sanitizeForFilename(s.name), count: stateListings.filter(l => l.serviceList.includes(s.name)).length }))
+      .filter(s => s.count > 0),
+    cities: cities.map(city => {
+      const meta = cityMeta[`${state}|${city}`];
+      return {
+        name: city,
+        slug: sanitizeForFilename(city),
+        count: meta.count,
+        serviceCounts: Object.fromEntries(meta.services.map(s => [sanitizeForFilename(s.name), s.count]))
+      };
+    })
   };
 });
 
@@ -184,6 +202,14 @@ const sourceCounts = {};
 listings.forEach(l => {
   if (l.source) sourceCounts[l.source] = (sourceCounts[l.source] || 0) + 1;
 });
+const sourceList = Object.entries(sourceCounts)
+  .sort((a, b) => b[1] - a[1])
+  .map(([name, count]) => {
+    const info = sourceConfig[name] || {};
+    const sample = listings.find(l => l.source === name && l.source_url);
+    const isWebsite = info.profileLabel && !info.url;
+    return { name, label: info.label || name, url: info.url || (!isWebsite && sample ? sample.source_url : ''), count };
+  });
 const licenseDataMatch = config.stateLicenseData && config.stateLicenseData.match;
 const lastUpdated = listings.map(l => l.last_verified).filter(Boolean).sort().pop() || '';
 
@@ -197,7 +223,8 @@ const stats = {
     : 0,
   featured: listings.filter(l => l.featured).length,
   lastUpdated,
-  sources: sourceCounts
+  sources: sourceCounts,
+  sourceList
 };
 
 fs.writeFileSync(
@@ -217,7 +244,10 @@ const searchIndex = listings.map(l => ({
   citySlug: l.citySlug,
   zip: l.zip || '',
   phone: l.phone || '',
+  website: l.website || '',
   services: l.serviceList.join(', '),
+  primary: l.primary,
+  description: l.description ? String(l.description).slice(0, 240) : '',
   featured: !!l.featured
 }));
 
@@ -308,6 +338,9 @@ try {
     '/',
     '/about/',
     '/get-featured/',
+    '/claim-listing/',
+    '/privacy/',
+    '/terms/',
     ...Object.keys(listingsByState).map(state => `/${state.toLowerCase()}/`),
     ...Object.keys(listingsByCity).map(key => {
       const [state, city] = key.split('|');
