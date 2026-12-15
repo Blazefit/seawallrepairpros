@@ -31,3 +31,11 @@
   <button type="submit" class="btn highlight" aria-label="Search">{{ icon('search') | safe }}<span>Search</span></button>
 </form>
 {%- endmacro %}
+
+{% macro formMeta(type, detail = '') -%}
+<input type="hidden" name="access_key" value="{{ config.forms.accessKey }}">
+<input type="hidden" name="subject" value="{{ config.forms.subjects[type] }}{% if detail %} — {{ detail }}{% endif %}">
+<input type="hidden" name="from_name" value="{{ config.forms.fromName }}">
+<input type="hidden" name="redirect" value="{{ ('/thank-you/?type=' + type) | absoluteUrl }}">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+{%- endmacro %}

@@ -7,6 +7,7 @@ bodyClass: featured
 templateEngineOverride: njk
 ---
 {% from "icons.njk" import icon %}
+{% from "panels.njk" import formMeta with context %}
 {% set stats = listingsData.stats %}
 <section class="sell-page pattern">
   <div class="wrap feature-layout">
@@ -39,9 +40,8 @@ templateEngineOverride: njk
     <section id="request" class="panel form-box" aria-labelledby="form-title">
       <h2 id="form-title" tabindex="-1">Request featured placement</h2>
       <p class="muted small">All fields are required except the website. No payment is collected here.</p>
-      <form id="featuredForm" method="POST" action="{{ config.formSubmitUrl }}{{ config.contactEmail }}" class="request-form">
-        <input type="hidden" name="_subject" value="Featured Listing Request">
-        <input type="hidden" name="_next" value="{{ '/thank-you/?type=featured' | absoluteUrl }}">
+      <form id="featuredForm" method="POST" action="{{ config.forms.endpoint }}" class="request-form">
+        {{ formMeta('featured') | safe }}
         <fieldset><legend>Business contact</legend>
           <div class="fields">
             <div class="field full"><label for="business_name">Business name</label><input type="text" id="business_name" name="business_name" required autocomplete="organization" maxlength="140"></div>
@@ -66,7 +66,7 @@ templateEngineOverride: njk
           </div>
         </fieldset>
         <a class="textlink return-preview" href="#sample">Review my placement preview</a>
-        <p class="small muted">Sent via FormSubmit to <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
+        <p class="small muted">Sent to <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
         <button class="btn highlight submit" type="submit">Submit placement request</button>
         <p class="form-status small" role="status"></p>
       </form>

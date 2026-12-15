@@ -8,8 +8,16 @@
   "basePath": "",
   "description": "Find local seawall repair companies near you. Browse listings for seawall repair, construction, cap repair, riprap, bulkheads, and marine construction along coastal communities.",
   "contactEmail": "listings@seawallrepairpros.com",
-  "formSubmitProvider": "formsubmit",
-  "formSubmitUrl": "https://formsubmit.co/",
+  "forms": {
+    "provider": "web3forms",
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "719c7f75-b1b1-4771-a58f-59326b61bd06",
+    "fromName": "seawallrepairpros.com",
+    "subjects": {
+      "featured": "seawallrepairpros.com: new featured request",
+      "claim": "seawallrepairpros.com: listing claim"
+    }
+  },
   "serviceTypes": [
     "Seawall repair",
     "Seawall construction / replacement",

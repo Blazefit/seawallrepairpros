@@ -29,8 +29,9 @@ Edit `site.config.json`:
 | `licenseLookups` | Per-state license search link shown in the hiring checklist and on profiles |
 | `stateLicenseData` | Optional URL fragment for counting listings whose license links to state records |
 | `copy` | All niche text: hero, headings (`{state}`, `{st}`, `{city}` placeholders), checklist, FAQ, sources note |
-| `domain` + `basePath` | Canonical URL, sitemap, robots, FormSubmit `_next` redirects |
-| `contactEmail` | FormSubmit recipient |
+| `domain` + `basePath` | Canonical URL, sitemap, robots, form thank-you redirects |
+| `contactEmail` | Address shown on forms, the footer and correction links |
+| `forms` | Web3Forms `endpoint`, public `accessKey`, `fromName` and email `subjects` for the featured and claim forms |
 | `colors` | Overrides for the CSS variables in `src/css/style.css` (`ink`, `action`, `highlight`, `tint`, ...) |
 | `isDemo` | When `true`, shows the demo banner (keep `false` for this site) |
 
@@ -102,7 +103,7 @@ Example shape:
 
 ## Forms
 
-Claim listing and Get Featured forms use [FormSubmit](https://formsubmit.co/). Recipient is `contactEmail` in `site.config.json`. The `_next` thank-you redirect is built with `domain` + `basePath`.
+Claim listing and Get Featured forms post to [Web3Forms](https://web3forms.com/) using `forms` in `site.config.json`. Submissions go to the email address registered for `accessKey` (a public key, safe to commit). The hidden fields come from the `formMeta` macro in `src/_includes/panels.njk`: `access_key`, `subject` (claims append the listing name), `from_name`, `redirect` (built with `domain` + `basePath`, e.g. `/thank-you/?type=claim`) and the `botcheck` honeypot.
 
 ## Deploy
 

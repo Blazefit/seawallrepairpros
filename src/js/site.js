@@ -110,7 +110,7 @@
         refresh();
       });
       form.addEventListener('submit', event => {
-        for (const field of all('input:not([type="hidden"]), textarea', form)) {
+        for (const field of all('input:not([type="hidden"], [type="checkbox"]), textarea', form)) {
           field.value = field.value.trim();
           if (field.name === 'state') field.value = field.value.toUpperCase();
           if (field.type === 'tel' && field.value.replace(/\D/g, '').length < 10) {

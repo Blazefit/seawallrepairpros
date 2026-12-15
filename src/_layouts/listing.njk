@@ -3,7 +3,7 @@ layout: base.njk
 bodyClass: listing
 ---
 {% from "icons.njk" import icon %}
-{% from "panels.njk" import guide with context %}
+{% from "panels.njk" import guide, formMeta with context %}
 
 {% set listing = null %}
 {% for item in listingsData.listings %}
@@ -181,9 +181,8 @@ bodyClass: listing
       <button class="close" aria-label="Close claim form" type="button">{{ icon('close') | safe }}</button>
     </div>
     <p id="claim-summary">Request access to update <strong>{{ listing.name }}</strong>. We’ll review your connection to the business.</p>
-    <form id="claimForm" method="POST" action="{{ config.formSubmitUrl }}{{ config.contactEmail }}" class="request-form">
-      <input type="hidden" name="_subject" value="Claim Listing: {{ listing.name }}">
-      <input type="hidden" name="_next" value="{{ ('/thank-you/?type=claim&listing=' + listing.id) | absoluteUrl }}">
+    <form id="claimForm" method="POST" action="{{ config.forms.endpoint }}" class="request-form">
+      {{ formMeta('claim', listing.name) | safe }}
       <input type="hidden" name="listing_name" value="{{ listing.name }}">
       <input type="hidden" name="listing_id" value="{{ listing.id }}">
       <div class="fields">
@@ -192,7 +191,7 @@ bodyClass: listing
         <div class="field full"><label for="claim_phone">Phone</label><input type="tel" id="claim_phone" name="phone" required autocomplete="tel" maxlength="32"></div>
         <div class="field full"><label for="claim_message">Additional information <span>(optional)</span></label><textarea id="claim_message" name="message" placeholder="Your role and any details to correct" rows="2" maxlength="1500"></textarea></div>
       </div>
-      <p class="small muted">Sent via FormSubmit to <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
+      <p class="small muted">Sent to <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
       <button class="btn highlight submit" type="submit">Submit claim for review</button>
       <p class="form-status small" role="status"></p>
     </form>
