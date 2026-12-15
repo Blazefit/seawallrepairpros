@@ -4,7 +4,7 @@ bodyClass: city
 ---
 {% from "icons.njk" import icon %}
 {% from "listing-card.njk" import card with context %}
-{% from "panels.njk" import guide, pitch with context %}
+{% from "panels.njk" import guide, pitch, promo with context %}
 {% set key = state + '|' + city %}
 {% set cityListings = listingsData.listingsByCity[key] or [] %}
 {% set meta = listingsData.cityMeta[key] %}
@@ -92,8 +92,10 @@ bodyClass: city
   </div>
 </section>
 
+{% set featureUrl = '/get-featured/?city=' + (city | slug) + '&state=' + state.toLowerCase() %}
 <div class="wrap block two-col">
   <section id="listings" aria-labelledby="contractors">
+    {{ promo(city, featureUrl) | safe }}
     {% if n == 0 %}
     <p class="empty panel">No listings in {{ city }}, {{ state }} yet. <a href="{{ stateUrl }}">Browse other {{ stateLabel }} cities</a>.</p>
     {% else %}
@@ -105,12 +107,25 @@ bodyClass: city
       </label>
       {% endif %}
     </div>
-    <div class="cards">
-      {% for listing in cityListings | sort(false, false, 'name') | sort(true, false, 'featured') %}
-      {{ card(listing) | safe }}
-      {% endfor %}
+    {% set sorted = cityListings | sort(false, false, 'name') | sort(true, false, 'featured') %}
+    {% set matching = sorted | selectattr('primary') %}
+    {% set related = sorted | rejectattr('primary') %}
+    {% set vars = { city: city, st: state, state: stateLabel } %}
+    {% if matching.length %}
+    <div class="group" data-group>
+      <div class="group-head"><h3>{{ config.copy.primaryGroupHeading | fill(vars) }}</h3>
+      <p class="muted small">{{ 'All ' + n + ' businesses list' if (matching.length == n and n > 1) else ((matching.length | plural('business', 'businesses')) + (' lists' if matching.length == 1 else ' list')) }} this service.</p></div>
+      <div class="cards">{% for listing in matching %}{{ card(listing, 4) | safe }}{% endfor %}</div>
     </div>
-    <p class="muted small">{% if cityListings | selectattr('featured') | length %}Featured listings first, then alphabetical.{% else %}Sorted alphabetically.{% endif %} Services reflect each listing. <a href="{{ '/#sources' | url }}">See directory sources</a>.</p>
+    {% endif %}
+    {% if related.length %}
+    <div class="group" data-group>
+      <div class="group-head"><h3>{{ (config.copy.relatedGroupHeading | fill(vars)) if matching.length else ((config.copy.tradeLabel | capitalize) + ' in ' + city) }}</h3>
+      <p class="muted small">{{ config.copy.relatedGroupNote if matching.length else config.copy.noPrimaryGroupNote }}</p></div>
+      <div class="cards">{% for listing in related %}{{ card(listing, 4) | safe }}{% endfor %}</div>
+    </div>
+    {% endif %}
+    <p class="muted small sort-note">Matching services appear first. Paid placements are labeled Featured. Standard listings are alphabetical within each group. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
     {% endif %}
     {% if meta and meta.nearby.length %}
     <h2 class="nearby">{{ 'Nearby cities' if meta.nearbyByDistance else 'Other cities in ' + stateLabel }}</h2>
@@ -119,7 +134,7 @@ bodyClass: city
   </section>
   <aside class="sidebar">
     {{ guide(state) | safe }}
-    {{ pitch('Work in this area?', 'Preview a paid placement above standard listings in ' + city + '.') | safe }}
+    {{ pitch('Work in ' + city + '?', 'See how your business could appear above standard listings in ' + city + '. Claiming your standard listing is free.', featureUrl) | safe }}
   </aside>
 </div>
 

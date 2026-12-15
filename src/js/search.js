@@ -19,17 +19,6 @@
     return 'tel:' + (digits.length === 10 ? '+1' + digits : digits);
   }
 
-  async function loadIndex() {
-    try {
-      const response = await fetch(basePath + '/search-index.json');
-      if (!response.ok) return null;
-      const data = await response.json();
-      return Array.isArray(data) ? data : [];
-    } catch (error) {
-      return null;
-    }
-  }
-
   function link(href, text) {
     const a = document.createElement('a');
     a.className = 'textlink';
@@ -38,15 +27,49 @@
     return a;
   }
 
+  function serviceList(entry) {
+    return String(entry.services || '').split(',').map(s => s.trim()).filter(Boolean);
+  }
+
+  // Suggest real directory locations and businesses as the visitor types.
+  function suggest(input) {
+    const list = input.list;
+    if (!list) return;
+    let filled = false;
+    const fill = () => {
+      if (filled) return;
+      filled = true;
+      window.directoryIndex().then(entries => {
+        if (!entries) return;
+        const seen = new Set();
+        const options = [];
+        const add = value => {
+          if (seen.has(value)) return;
+          seen.add(value);
+          const option = document.createElement('option');
+          option.value = value;
+          options.push(option);
+        };
+        for (const e of entries) add(e.city + ', ' + e.state);
+        for (const e of entries) add(e.stateName);
+        for (const e of entries) add(e.name);
+        list.replaceChildren(...options);
+      });
+    };
+    input.addEventListener('focus', fill, { once: true });
+    input.addEventListener('input', fill, { once: true });
+  }
+
   document.addEventListener('DOMContentLoaded', async function() {
     const input = one('#search');
     if (!input) return;
+    suggest(input);
     input.addEventListener('input', () => input.setCustomValidity(''));
     input.form.addEventListener('submit', event => {
       input.value = input.value.trim();
       if (!normalize(input.value)) {
         event.preventDefault();
-        input.setCustomValidity('Enter a city, state, ZIP, business name or service.');
+        input.setCustomValidity('Enter a city, ZIP code, business name or state.');
         input.reportValidity();
       }
     });
@@ -59,6 +82,7 @@
     one('.hero h1').textContent = 'Search the directory';
     const section = one('.results');
     section.hidden = false;
+    const primary = (section.dataset.primary || '').toLowerCase();
     const title = one('#result-title');
     title.textContent = 'Results for “' + query + '”';
     document.title = title.textContent + ' | ' + one('.brand').textContent.trim();
@@ -67,7 +91,7 @@
     const links = one('#result-links');
     const more = one('#more');
 
-    const entries = await loadIndex();
+    const entries = await window.directoryIndex();
     if (entries === null) {
       status.textContent = 'The search index could not load. Refresh the page or browse by state.';
       return;
@@ -99,12 +123,12 @@
     }
 
     const pool = scope ? entries.filter(e => e.state === scope.code) : entries;
-    const serviceNames = [...new Set(entries.flatMap(e => String(e.services).split(',').map(s => s.trim()).filter(Boolean)))];
+    const serviceNames = [...new Set(entries.flatMap(serviceList))];
     const service = serviceNames.find(name => normalize(name) === q);
     const cityHits = pool.filter(e => normalize(e.city) === q);
     let matches;
     if (stateMatch) matches = pool;
-    else if (service) matches = pool.filter(e => String(e.services).split(',').map(s => s.trim()).includes(service));
+    else if (service) matches = pool.filter(e => serviceList(e).includes(service));
     else if (cityHits.length) matches = cityHits;
     else {
       const words = q.split(' ');
@@ -113,7 +137,9 @@
         return words.every(word => text.includes(word));
       });
     }
-    matches.sort((a, b) => (b.featured - a.featured) || a.name.localeCompare(b.name, 'en'));
+    const matchName = (service || primary).toLowerCase();
+    const relevant = e => serviceList(e).some(s => s.toLowerCase() === matchName);
+    matches.sort((a, b) => (b.featured - a.featured) || (relevant(b) - relevant(a)) || a.name.localeCompare(b.name, 'en'));
 
     if (stateMatch) {
       links.append(link(basePath + '/' + stateMatch.code.toLowerCase() + '/', 'Open the ' + stateMatch.name + ' directory by city'));
@@ -126,14 +152,35 @@
         links.append(link(basePath + '/' + e.state.toLowerCase() + '/' + e.citySlug + '/', 'See the ' + e.city + ', ' + e.state + ' page'));
       }
     }
-    links.hidden = !links.children.length;
 
     const where = scope ? ' in ' + scope.name : '';
-    const order = matches.some(m => m.featured) ? 'Featured first, then alphabetical' : 'Alphabetical order';
-    status.textContent = matches.length
-      ? plural(matches.length, 'listing') + where + ' · ' + order
-      : 'No listings matched' + where + '. Try a nearby city, a state, a company name or a shorter search.';
-    if (!matches.length) return;
+    const featuredFirst = matches.some(m => m.featured);
+    const byService = matchName && !service && matches.some(relevant) && !matches.every(relevant);
+    const sorted = (featuredFirst ? 'Featured first, then ' : '') +
+      (byService ? (featuredFirst ? 'businesses' : 'Businesses') + ' that list ' + matchName + ', then alphabetical' : (featuredFirst ? 'alphabetical' : 'Alphabetical order'));
+    if (!matches.length) {
+      status.textContent = 'We don’t have listings matching “' + query + '”' + where + ' yet. Try a nearby city, a ZIP code, a business name or a shorter search.';
+      // Point to real coverage: the state named in the search, or the busiest cities overall.
+      const counts = new Map();
+      for (const e of (scope ? pool : entries)) {
+        const key = e.state + '|' + e.city;
+        counts.set(key, (counts.get(key) || { e, n: 0 }));
+        counts.get(key).n++;
+      }
+      const top = [...counts.values()].sort((a, b) => b.n - a.n).slice(0, 4);
+      if (scope) links.append(link(basePath + '/' + scope.code.toLowerCase() + '/', 'Browse all ' + scope.name + ' cities'));
+      const label = document.createElement('span');
+      label.className = 'muted';
+      label.textContent = scope ? 'Most listings in ' + scope.name + ':' : 'Cities with the most listings:';
+      if (top.length) links.append(label);
+      for (const { e, n } of top) {
+        links.append(link(basePath + '/' + e.state.toLowerCase() + '/' + e.citySlug + '/', e.city + ', ' + e.state + ' (' + plural(n, 'listing') + ')'));
+      }
+      links.hidden = !links.children.length;
+      return;
+    }
+    links.hidden = !links.children.length;
+    status.textContent = plural(matches.length, 'listing') + where + ' · ' + sorted;
 
     let displayed = 0;
     function renderBatch() {
@@ -149,24 +196,35 @@
         if (entry.featured) {
           one('[data-featured]', item).hidden = false;
           one('.card', item).classList.add('is-featured');
+          if (entry.description) {
+            const intro = one('[data-intro]', item);
+            intro.textContent = entry.description.length > 220 ? entry.description.slice(0, 217) + '…' : entry.description;
+            intro.hidden = false;
+          }
         }
         const profile = one('[data-profile]', item);
         profile.href = url;
         profile.setAttribute('aria-label', 'View profile for ' + entry.name);
         one('[data-address]', item).textContent = entry.city + ', ' + entry.state + (entry.zip ? ' ' + entry.zip : '');
         const tags = one('.tags', item);
-        for (const s of String(entry.services).split(',').map(x => x.trim()).filter(Boolean)) {
+        for (const s of serviceList(entry)) {
           const tag = document.createElement('li');
           tag.textContent = s;
+          if (s.toLowerCase() === matchName) tag.className = 'is-match';
           tags.append(tag);
         }
         if (!tags.children.length) tags.remove();
         const phone = one('[data-phone]', item);
         if (entry.phone) {
           phone.href = telHref(entry.phone);
-          one('span', phone).textContent = entry.phone;
+          one('span', phone).textContent = 'Call ' + entry.phone;
           phone.setAttribute('aria-label', 'Call ' + entry.name + ' at ' + entry.phone);
         } else phone.remove();
+        const site = one('[data-website]', item);
+        if (entry.website) {
+          site.href = entry.website;
+          site.setAttribute('aria-label', 'Website for ' + entry.name);
+        } else site.remove();
         pane.append(item);
       }
       displayed += batch.length;

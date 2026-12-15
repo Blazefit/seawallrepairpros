@@ -17,25 +17,53 @@
 </div>
 {%- endmacro %}
 
-{% macro pitch(title, text) -%}
+{% macro pitch(title, text, href = '/get-featured/', label = 'Preview featured placement') -%}
 <div class="pitch pattern"><p class="kicker">For contractors</p>
   <h2>{{ title }}</h2><p>{{ text }}</p>
-  <a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Get featured</a>
+  <a href="{{ href | url }}" class="btn highlight">{{ icon('briefcase') | safe }}{{ label }}</a>
+  <a href="{{ '/claim-listing/' | url }}" class="textlink">Find my free listing</a>
 </div>
 {%- endmacro %}
 
-{% macro searchForm(id, label, placeholder, required = true) -%}
-<form role="search" class="search-box" action="{{ '/' | url }}" method="get">
+{% macro promo(city, href) -%}
+<aside class="promo" aria-label="For contractors">
+  <div><strong>Work in {{ city }}?</strong>
+  <p>See how your business could appear above standard listings.</p></div>
+  <a href="{{ href | url }}" class="textlink">Preview featured placement{{ icon('arrow') | safe }}</a>
+</aside>
+{%- endmacro %}
+
+{% macro sources(stats) -%}
+<p>{{ config.copy.sourcesIntro }}</p>
+<ul class="source-list">
+  {% for s in stats.sourceList %}
+  <li>{{ icon('check') | safe }}<span>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a>{% else %}{{ s.label }}{% endif %} <span class="muted">· {{ s.count | plural('listing') }}</span></span></li>
+  {% endfor %}
+</ul>
+<p>Each profile identifies its source and the date its information was last checked{% if stats.lastUpdated %} (most recently {{ stats.lastUpdated | longDate }}){% endif %}. Inclusion does not imply endorsement by these organizations.</p>
+{% if stats.licensed %}
+<p><strong>License information.</strong> {{ stats.licensed | plural('listing') }} {{ 'includes' if stats.licensed == 1 else 'include' }} a published license number.{% if stats.stateLicenseLinks %} {{ stats.stateLicenseLinks }} link to {{ config.stateLicenseData.label }}.{% endif %} A published number alone does not establish an active license.</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro searchForm(id, label, placeholder, required = true, button = '') -%}
+<form role="search" class="search-box{% if button %} hero-search{% endif %}" action="{{ '/' | url }}" method="get">
   <label for="{{ id }}" class="sr-only">{{ label }}</label>
-  {{ icon('pin') | safe }}<input id="{{ id }}" type="search" name="q" placeholder="{{ placeholder }}"{% if required %} required{% endif %} maxlength="100" autocomplete="off" enterkeyhint="search">
-  <button type="submit" class="btn highlight" aria-label="Search">{{ icon('search') | safe }}<span>Search</span></button>
+  {{ icon('pin') | safe }}<input id="{{ id }}" type="search" name="q" placeholder="{{ placeholder }}"{% if required %} required{% endif %} maxlength="100" autocomplete="off" enterkeyhint="search"{% if button %} list="{{ id }}-options"{% endif %}>
+  {% if button %}<datalist id="{{ id }}-options"></datalist>{% endif %}
+  <button type="submit" class="btn highlight"{% if not button %} aria-label="Search"{% endif %}>{{ icon('search') | safe }}<span>{{ button or 'Search' }}</span></button>
 </form>
 {%- endmacro %}
 
-{% macro formMeta(type, detail = '') -%}
+{% macro formMeta(type, detail = '', query = '') -%}
 <input type="hidden" name="access_key" value="{{ config.forms.accessKey }}">
 <input type="hidden" name="subject" value="{{ config.forms.subjects[type] }}{% if detail %} — {{ detail }}{% endif %}">
 <input type="hidden" name="from_name" value="{{ config.forms.fromName }}">
-<input type="hidden" name="redirect" value="{{ ('/thank-you/?type=' + type) | absoluteUrl }}">
+<input type="hidden" name="redirect" value="{{ ('/thank-you/?type=' + type + query) | absoluteUrl }}">
 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+{%- endmacro %}
+
+{% macro formFoot() -%}
+<p class="form-status small" role="status" aria-live="polite"></p>
+<p class="small muted form-help">Questions? <a href="mailto:{{ config.contactEmail }}">Email our directory team</a>.</p>
 {%- endmacro %}
