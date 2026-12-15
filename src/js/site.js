@@ -38,6 +38,14 @@
       });
     }
 
+    // Listing actions announce a "listing:interaction" event for a future first-party
+    // reporting setup. Nothing is stored or sent by this site today.
+    document.addEventListener('click', event => {
+      const action = event.target.closest('[data-track]');
+      const card = action && action.closest('[data-listing]');
+      if (card) document.dispatchEvent(new CustomEvent('listing:interaction', { detail: { listing: card.dataset.listing, action: action.dataset.track } }));
+    });
+
     // Hide the mobile action bar while the control it duplicates is on screen.
     const dock = one('.dock');
     if (dock && dock.dataset.watch && 'IntersectionObserver' in window) {
@@ -78,15 +86,34 @@
         if (count) count.textContent = plural(shown, 'city', 'cities');
         if (empty) empty.hidden = shown > 0;
       };
+      const serviceSelect = one('#state-service');
+      const setService = value => {
+        service = value;
+        for (const p of pills) p.setAttribute('aria-pressed', String(p.dataset.service === value));
+        if (serviceSelect) serviceSelect.value = value;
+        filterTowns();
+      };
       if (pills.length) {
         pills[0].parentElement.hidden = false;
-        for (const pill of pills) {
-          pill.addEventListener('click', () => {
-            service = pill.dataset.service;
-            for (const p of pills) p.setAttribute('aria-pressed', String(p === pill));
-            filterTowns();
-          });
-        }
+        for (const pill of pills) pill.addEventListener('click', () => setService(pill.dataset.service));
+      }
+      if (serviceSelect) {
+        serviceSelect.closest('label').hidden = false;
+        serviceSelect.addEventListener('change', () => setService(serviceSelect.value));
+      }
+      const jump = one('#letter-jump');
+      if (jump) {
+        jump.closest('label').hidden = false;
+        one('.alpha').classList.add('has-select');
+        jump.addEventListener('change', () => {
+          const letter = jump.value.replace('letter-', '');
+          const target = towns.find(el => !el.hidden && el.dataset.town.charAt(0).toUpperCase() === letter);
+          if (target) {
+            target.scrollIntoView({ block: 'center' });
+            target.focus({ preventScroll: true });
+          }
+          jump.value = '';
+        });
       }
       cityInput.addEventListener('input', filterTowns);
       window.addEventListener('pageshow', filterTowns);
@@ -99,21 +126,29 @@
       });
     }
 
-    // City pages: service filter across the matching and related groups.
+    // City pages: service filter that recounts the matching and related groups.
     const filter = one('#service-filter');
     if (filter) {
       filter.closest('.filter').hidden = false;
-      const heading = one('#contractors');
+      const status = one('.filter-status');
+      const primary = one('[data-group="primary"]');
       const update = () => {
-        let shown = 0;
-        for (const card of all('#listings [data-services]')) {
-          card.hidden = filter.value !== 'all' && !card.dataset.services.split(' ').includes(filter.value);
-          if (!card.hidden) shown++;
-        }
+        const service = filter.value;
         for (const group of all('[data-group]')) {
-          group.hidden = !all('[data-services]', group).some(card => !card.hidden);
+          let shown = 0;
+          for (const card of all('[data-services]', group)) {
+            card.hidden = service !== 'all' && !card.dataset.services.split(' ').includes(service);
+            if (!card.hidden) shown++;
+          }
+          group.hidden = shown === 0;
+          const counter = group === primary || !primary ? one('#contractors [data-count]') : one('.group-head [data-count]', group);
+          if (counter) counter.textContent = shown;
         }
-        heading.textContent = plural(shown, filter.dataset.noun || 'listing', filter.dataset.nouns);
+        if (status) {
+          const label = filter.options[filter.selectedIndex].text.replace(/\s*\(\d+\)$/, '').toLowerCase();
+          status.hidden = !(service !== 'all' && primary && primary.hidden);
+          status.textContent = status.hidden ? '' : 'None of the ' + primary.dataset.label + ' listings here list ' + label + '.';
+        }
       };
       filter.addEventListener('change', update);
       window.addEventListener('pageshow', update);

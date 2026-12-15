@@ -83,10 +83,9 @@ bodyClass: city
     <p class="lede">
       {%- if n == 0 -%}No listings here yet.
       {%- elif p < 0 -%}{{ n | plural('local ' + noun, 'local ' + nouns) }}.
-      {%- elif n == 1 and p == 1 -%}1 local {{ noun }}. It lists {{ config.primaryService }}.
       {%- elif p == 0 -%}{{ n | plural('local ' + noun, 'local ' + nouns) }} offering {{ config.copy.otherServices }}.
-      {%- elif p == n -%}All {{ n }} local {{ nouns }} list {{ config.primaryService }}.
-      {%- else -%}{{ p }} of {{ n }} local {{ nouns }} list {{ config.primaryService }}. {{ 'The other offers' if n - p == 1 else 'The others offer' }} {{ config.copy.otherServices }}.
+      {%- elif p == n -%}{{ n | plural(noun, nouns) }} {{ 'lists' if n == 1 else 'list' }} {{ config.primaryService }}.
+      {%- else -%}{{ p | plural(noun, nouns) }} {{ 'lists' if p == 1 else 'list' }} {{ config.primaryService }}. Explore {{ (n - p) | plural('additional ' + config.copy.tradeLabelSingular, 'additional ' + config.copy.tradeLabel) }} below.
       {%- endif -%}
     </p>
   </div>
@@ -99,33 +98,41 @@ bodyClass: city
     {% if n == 0 %}
     <p class="empty panel">No listings in {{ city }}, {{ state }} yet. <a href="{{ stateUrl }}">Browse other {{ stateLabel }} cities</a>.</p>
     {% else %}
-    <div class="section-head">
-      <h2 id="contractors" aria-live="polite">{{ n | plural(noun, nouns) }}</h2>
-      {% if n > 1 and meta.services.length > 1 %}
-      <label class="filter" hidden>{{ icon('sliders') | safe }}<span class="sr-only">Filter by service</span>
-        <select id="service-filter" data-noun="{{ noun }}" data-nouns="{{ nouns }}"><option value="all">All services</option>{% for s in meta.services %}<option value="{{ s.name | slug }}">{{ s.name }} ({{ s.count }})</option>{% endfor %}</select>
-      </label>
-      {% endif %}
-    </div>
     {% set sorted = cityListings | sort(false, false, 'name') | sort(true, false, 'featured') %}
     {% set matching = sorted | selectattr('primary') %}
     {% set related = sorted | rejectattr('primary') %}
-    {% set vars = { city: city, st: state, state: stateLabel } %}
+    {% set primaryLabel = config.copy.primaryGroupHeading | fill({ city: city, st: state, state: stateLabel }) %}
+    {% set relatedLabel = config.copy.relatedGroupHeading | fill({ city: city, st: state, state: stateLabel }) %}
+    <div class="results-toolbar">
+      {% if matching.length %}
+      <h2 id="contractors">{{ primaryLabel }} (<span data-count>{{ matching.length }}</span>)</h2>
+      {% else %}
+      <h2 id="contractors">{{ config.copy.tradeLabel | capitalize }} (<span data-count>{{ n }}</span>)</h2>
+      {% endif %}
+      {% if n > 1 and meta.services.length > 1 %}
+      <label class="filter" hidden>{{ icon('sliders') | safe }}<span class="sr-only">Filter by service</span>
+        <select id="service-filter"><option value="all">All services</option>{% for s in meta.services %}<option value="{{ s.name | slug }}">{{ s.name }} ({{ s.count }})</option>{% endfor %}</select>
+      </label>
+      {% endif %}
+    </div>
+    <p class="muted small filter-status" role="status" hidden></p>
     {% if matching.length %}
-    <div class="group" data-group>
-      <div class="group-head"><h3>{{ config.copy.primaryGroupHeading | fill(vars) }}</h3>
-      <p class="muted small">{{ 'All ' + n + ' businesses list' if (matching.length == n and n > 1) else ((matching.length | plural('business', 'businesses')) + (' lists' if matching.length == 1 else ' list')) }} this service.</p></div>
-      <div class="cards">{% for listing in matching %}{{ card(listing, 4) | safe }}{% endfor %}</div>
+    <div class="group" data-group="primary" data-label="{{ config.primaryService }}">
+      <div class="cards">{% for listing in matching %}{{ card(listing, 3) | safe }}{% endfor %}</div>
     </div>
     {% endif %}
     {% if related.length %}
-    <div class="group" data-group>
-      <div class="group-head"><h3>{{ (config.copy.relatedGroupHeading | fill(vars)) if matching.length else ((config.copy.tradeLabel | capitalize) + ' in ' + city) }}</h3>
-      <p class="muted small">{{ config.copy.relatedGroupNote if matching.length else config.copy.noPrimaryGroupNote }}</p></div>
-      <div class="cards">{% for listing in related %}{{ card(listing, 4) | safe }}{% endfor %}</div>
+    <div class="group" data-group="related">
+      {% if matching.length %}
+      <div class="group-head"><h2>{{ relatedLabel }} (<span data-count>{{ related.length }}</span>)</h2>
+      <p class="muted small">{{ config.copy.relatedGroupNote }}</p></div>
+      {% else %}
+      <p class="muted small group-note">{{ config.copy.noPrimaryGroupNote }}</p>
+      {% endif %}
+      <div class="cards">{% for listing in related %}{{ card(listing, 3) | safe }}{% endfor %}</div>
     </div>
     {% endif %}
-    <p class="muted small sort-note">Matching services appear first. Paid placements are labeled Featured. Standard listings are alphabetical within each group. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
+    <p class="muted small sort-note">{% if matching.length and related.length %}Businesses that list {{ config.primaryService }} are shown first. {% endif %}Paid placements appear above standard listings in their group and are labeled Featured. Standard listings are alphabetical. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
     {% endif %}
     {% if meta and meta.nearby.length %}
     <h2 class="nearby">{{ 'Nearby cities' if meta.nearbyByDistance else 'Other cities in ' + stateLabel }}</h2>
@@ -134,7 +141,7 @@ bodyClass: city
   </section>
   <aside class="sidebar">
     {{ guide(state) | safe }}
-    {{ pitch('Work in ' + city + '?', 'See how your business could appear above standard listings in ' + city + '. Claiming your standard listing is free.', featureUrl) | safe }}
+    {{ pitch('Marine contractor in ' + city + '?', 'See how your business could appear above standard listings in ' + city + '. Claiming your standard listing is free.', featureUrl) | safe }}
   </aside>
 </div>
 

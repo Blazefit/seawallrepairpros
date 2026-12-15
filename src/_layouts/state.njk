@@ -65,6 +65,9 @@ bodyClass: state
       <button type="button" aria-pressed="true" data-service="all">All services</button>
       {% for s in meta.services %}<button type="button" aria-pressed="false" data-service="{{ s.slug }}">{{ s.name }} <span class="count">{{ s.count }}</span></button>{% endfor %}
     </div>
+    <label class="filter service-select" hidden>{{ icon('sliders') | safe }}<span class="sr-only">Filter cities by service</span>
+      <select id="state-service"><option value="all">All services ({{ stateListings.length }})</option>{% for s in meta.services %}<option value="{{ s.slug }}">{{ s.name }} ({{ s.count }})</option>{% endfor %}</select>
+    </label>
     {% endif %}
     {% else %}
     <p class="lede">No listings in {{ stateLabel }} yet.</p>
@@ -86,22 +89,35 @@ bodyClass: state
     {% endif %}
     {% set topCities = [] %}
     {% for c in (meta.cities | sort(true, false, 'count')).slice(0, 6) %}{% if c.count > 1 and topCities.push(c) %}{% endif %}{% endfor %}
-    {% if meta.cities.length >= 10 and topCities.length >= 3 %}
+    {% set ownerLink %}
+    <aside class="state-owner-link" aria-label="For contractors">
+      <strong>{{ config.copy.stateOwnerTitle | fill({ state: stateLabel }) }}</strong>
+      <p>{{ config.copy.stateOwnerText }}</p>
+      <p class="links"><a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing{{ icon('arrow') | safe }}</a><a href="{{ ('/get-featured/?state=' + state | lower) | url }}" class="textlink">Explore placement{{ icon('arrow') | safe }}</a></p>
+    </aside>
+    {% endset %}
+    {% set showTop = meta.cities.length >= 10 and topCities.length >= 3 %}
+    {% if showTop %}
     <div class="group" id="top-cities">
-      <div class="group-head"><h2>Browse {{ stateLabel }} cities with more listings</h2></div>
+      <div class="group-head"><h2>{{ stateLabel }} cities with the most listings</h2></div>
       <div class="places top-places">{% for c in topCities %}<a href="{{ ('/' + meta.slug + '/' + c.slug + '/') | url }}" class="place top">{{ c.name }}<span>{{ c.count | plural('listing') }}</span></a>{% endfor %}</div>
     </div>
+    {{ ownerLink | safe }}
     {% endif %}
-    <div class="section-head"><h2 id="all-cities">All {{ meta.cities.length }} {{ stateLabel }} {{ 'city' if meta.cities.length == 1 else 'cities' }}</h2><span class="muted" role="status" id="city-count">{{ meta.cities.length | plural('city', 'cities') }}</span></div>
+    <div class="section-head"><h2 id="all-cities">{% if meta.cities.length == 1 %}1 listed {{ stateLabel }} city{% else %}All {{ meta.cities.length }} listed {{ stateLabel }} cities{% endif %}</h2><span class="muted" role="status" id="city-count">{{ meta.cities.length | plural('city', 'cities') }}</span></div>
     {% set letters = [] %}
     {% for c in meta.cities %}{% set first = c.name | first | upper %}{% if first not in letters and letters.push(first) %}{% endif %}{% endfor %}
     {% if meta.cities.length >= 20 %}
     <nav class="alpha" aria-label="Jump to cities by letter">{% for l in letters %}<a href="#letter-{{ l }}">{{ l }}</a>{% endfor %}</nav>
+    <label class="filter letter-select" hidden><span>Jump to</span>
+      <select id="letter-jump"><option value="">Letter</option>{% for l in letters %}<option value="letter-{{ l }}">{{ l }}</option>{% endfor %}</select>
+    </label>
     {% endif %}
     {% set seen = [] %}
     <div class="places city-directory">{% for c in meta.cities %}{% set first = c.name | first | upper %}<a href="{{ ('/' + meta.slug + '/' + c.slug + '/') | url }}" class="place" data-town="{{ c.name }}" data-count="{{ c.count }}" data-counts='{{ c.serviceCounts | dump }}'{% if first not in seen and seen.push(first) %} id="letter-{{ first }}"{% endif %}>{{ c.name }}<span>{{ c.count }}</span></a>{% endfor %}</div>
     <p class="empty panel" hidden>No matching city. Try a different spelling, or press Search to check company names and ZIP codes.</p>
     <p class="small muted">Counts include related services. Check each listing for the specific work you need. <a href="{{ '/about/#sources' | url }}">View sources</a>.</p>
+    {% if not showTop %}{{ ownerLink | safe }}{% endif %}
 
     {% if stateListings.length <= 12 %}
     <h2 class="nearby">{{ config.copy.contractorPlural | capitalize }} in {{ stateLabel }}</h2>
@@ -118,7 +134,7 @@ bodyClass: state
   </section>
   <aside class="sidebar">
     {{ guide(state) | safe }}
-    {{ pitch('Work in ' + stateLabel + '?', 'See how your business could appear above standard listings in the cities you serve. Claiming your standard listing is free.', '/get-featured/?state=' + state.toLowerCase()) | safe }}
+    {{ pitch('Marine contractor in ' + stateLabel + '?', 'See how your business could appear above standard listings in the cities you serve. Claiming your standard listing is free.', '/get-featured/?state=' + state.toLowerCase()) | safe }}
   </aside>
 </div>
 
