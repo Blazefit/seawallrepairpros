@@ -25,13 +25,14 @@ Edit `site.config.json`:
 | `siteName` / `brand` / `serviceName` / `servicePlural` | Brand name, two-tone logo text and copy |
 | `niche` / `serviceTypes` | Niche label used in titles and the get-featured form |
 | `primaryService` | Service counted in state and city intros ("3 of 5 list seawall repair") |
-| `services` | Display names in order. `match` is the lowercase value in `listings.json`; `art` (1–6) picks the illustration on the home page |
+| `services` | Display names in order. `match` is the lowercase value in `listings.json`; `art` (1–6) picks the illustration on the home page; `footer: true` adds a footer link |
 | `licenseLookups` | Per-state license search link shown in the hiring checklist and on profiles |
 | `stateLicenseData` | Optional URL fragment for counting listings whose license links to state records |
-| `copy` | All niche text: hero, headings (`{state}`, `{st}`, `{city}` placeholders), checklist, FAQ, sources note |
+| `copy` | All niche text: hero, search, headings (`{state}`, `{st}`, `{city}` placeholders), city group headings, checklist, profile questions, home sales banner, get-featured offer (`sales*`) and FAQ (`featuredFaq`), footer `disclosure` (`{site}` placeholder) |
+| `sources` | Maps each listing `source` value to a public `label` (and optional `url`) for the sources list on the home and About pages and the Source row on profiles |
 | `domain` + `basePath` | Canonical URL, sitemap, robots, form thank-you redirects |
 | `contactEmail` | Address shown on forms, the footer and correction links |
-| `forms` | Web3Forms `endpoint`, public `accessKey`, `fromName` and email `subjects` for the featured and claim forms |
+| `forms` | Web3Forms `endpoint`, public `accessKey`, `fromName` and email `subjects` for the featured, claim and new-listing forms |
 | `colors` | Overrides for the CSS variables in `src/css/style.css` (`ink`, `action`, `highlight`, `tint`, ...) |
 | `isDemo` | When `true`, shows the demo banner (keep `false` for this site) |
 
@@ -73,7 +74,17 @@ To revert to the GitHub Pages project path temporarily:
 
 Put real businesses in `listings.json` (JSON array). The build only generates state, city, and listing pages when listings exist.
 
-Each listing should include `services` (comma-separated string), `source`, and `last_verified` so listing pages can show services offered, attribution, and verification date. Optional fields: `license` (e.g. FL DBPR license number) and `license_source_url` (link to the license record). Street `address`, `lat`, and `lng` may be empty for service-area businesses; listing pages show city/state only in that case.
+Each listing should include `services` (comma-separated string), `source`, and `last_verified` so listing pages can show services offered, attribution, and verification date. Optional fields: `license` (e.g. FL DBPR license number) and `license_source_url` (link to the license record).
+
+Optional fields for businesses that provide them (sections stay hidden when empty; never fill them with stand-ins):
+
+| Field | Shown |
+| --- | --- |
+| `logo` | Image URL, used on featured cards and the profile header |
+| `photo` / `photo_alt` | Project photo on featured cards |
+| `photos` | Array of `{ "src", "alt" }` for the profile's Project photos section |
+| `hours` | Text in Business details |
+| `service_areas` | Array of place names under Services | Street `address`, `lat`, and `lng` may be empty for service-area businesses; listing pages show city/state only in that case.
 
 Example shape:
 
@@ -103,7 +114,11 @@ Example shape:
 
 ## Forms
 
-Claim listing and Get Featured forms post to [Web3Forms](https://web3forms.com/) using `forms` in `site.config.json`. Submissions go to the email address registered for `accessKey` (a public key, safe to commit). The hidden fields come from the `formMeta` macro in `src/_includes/panels.njk`: `access_key`, `subject` (claims append the listing name), `from_name`, `redirect` (built with `domain` + `basePath`, e.g. `/thank-you/?type=claim`) and the `botcheck` honeypot.
+The claim dialog (on every profile, also opened by `/listing/<id>/#claim`), the Get Featured form and the Add your business form on `/claim-listing/` post to [Web3Forms](https://web3forms.com/) using `forms` in `site.config.json`. Submissions go to the email address registered for `accessKey` (a public key, safe to commit). The hidden fields come from the `formMeta` macro in `src/_includes/panels.njk`: `access_key`, `subject` (claims append the listing name), `from_name`, `redirect` (built with `domain` + `basePath`, e.g. `/thank-you/?type=claim&listing=<id>`) and the `botcheck` honeypot.
+
+`src/js/site.js` validates the fields, then sends them to the Web3Forms JSON API. On success it opens the redirect URL; on a rejected submission it shows the error and keeps what was typed. If the API answers with anything other than JSON (for example a bot check page), or the request fails, the form falls back to a normal browser POST, which Web3Forms redirects to the thank-you page. Without JavaScript the forms post normally.
+
+The Get Featured page reads `?listing=<id>`, `?city=<slug>&state=<st>` or `?state=<st>` to personalize the headline, coverage table, form and listing preview; city, state and profile pages link to it that way. The thank-you page reads `?type=` (`claim`, `featured`, `listing`) and, for claims, `?listing=`.
 
 ## Deploy
 
@@ -132,7 +147,8 @@ git push origin main
     ├── _data/         listings data loader, state names
     ├── assets/        fonts, logo, hero image, service art
     ├── css/style.css  design tokens and components
-    ├── js/            site.js (shared), search.js (/?q=), listing.js (claim dialog)
+    ├── js/            site.js (shared, forms), search.js (/?q=), listing.js (claim dialog),
+    │                  featured.js (get-featured), claim.js (/claim-listing/ search)
     └── pages/
 ```
 
