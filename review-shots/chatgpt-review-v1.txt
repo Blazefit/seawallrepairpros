@@ -1,0 +1,2079 @@
+# Seawall Repair Pros — Design & conversion audit
+
+I've reviewed all 10 screenshots, including the desktop and mobile layouts, contractor profiles, claim process and paid placement page.
+
+My honest assessment is that **you've built a professional-looking directory, but you haven't quite built a compelling advertising product yet.**
+
+If I were a homeowner in Fort Myers, I would comfortably use this website. If I owned a marine construction company in Fort Myers, I would probably claim my listing, but I wouldn't yet have a compelling reason to pay for placement.
+
+That's the gap to close.
+
+## 1. Overall scores
+
+| Category | Score | Target |
+|---|---:|---:|
+| **Overall website quality** | **7.7/10** | **9.3** |
+| **Contractor appeal and sales** | **5.4/10** | **9.2** |
+| Branding and visual identity | 8.6 | 9.5 |
+| Homepage design | 8.2 | 9.5 |
+| Mobile design | 7.6 | 9.3 |
+| Navigation | 7.5 | 9.2 |
+| Homeowner usability | 7.8 | 9.5 |
+| Trust and credibility | 7.9 | 9.5 |
+| State directory | 6.8 | 9.1 |
+| City directory | 7.2 | 9.5 |
+| Contractor profiles | 6.9 | 9.4 |
+| Contractor acquisition | 5.8 | 9.3 |
+| Featured placement presentation | 5.2 | 9.5 |
+| Featured placement form | 4.5 | 9.5 |
+| Perceived advertising value | 4.0 | 9.2 |
+| Claim process | 7.1 | 9.4 |
+
+These are deliberately critical design and conversion scores based on the screenshots. I haven't tested the live forms, search functionality, performance, accessibility implementation or actual conversion analytics. The proposed scores are design targets, not guaranteed business outcomes.
+
+---
+
+# 2. What I would absolutely keep
+
+I would **not** start another complete redesign.
+
+You have a good foundation.
+
+- **The logo.** Distinctive, appropriate and professional.
+- **The navy, teal and yellow color palette.** Excellent fit for marine construction.
+- **The homepage photograph.** Immediately establishes the industry.
+- **The illustrated service icons.** One of the strongest elements on the website.
+- **The subtle nautical wave patterns.** Gives the internal pages an identity.
+- **The direct phone numbers.** A genuine selling point for both audiences.
+- **The transparent listing sources.** Particularly valuable for a new directory.
+- **The lack of fabricated social proof.** Keep it that way.
+- **The clear distinction between paid placement and organic listings.**
+
+The website already looks more credible than many niche lead-generation directories.
+
+The remaining work is primarily about hierarchy, perceived value, functionality and monetization.
+
+---
+
+# 3. The five biggest problems
+
+| Priority | Problem | Business impact |
+|---|---|---|
+| 1 | Contractors cannot see enough visual difference between free and paid listings. | Critical |
+| 2 | You're requesting 10 required fields before providing pricing. | Critical |
+| 3 | The directory provides little evidence of advertising value. | Critical |
+| 4 | Contractor acquisition opportunities are buried throughout mobile pages. | Very high |
+| 5 | The actual directory results lack differentiation and relevant ordering. | Very high |
+
+The first three directly affect your ability to generate revenue.
+
+I would address them before spending another minute adjusting the homepage photograph or logo.
+
+---
+
+# 4. Every recommended change, ordered by impact
+
+## Priority 1 — Make featured listings genuinely desirable
+
+**Page:** Get Featured, city results, state results and search results  
+**Impact:** 10/10
+
+This is the biggest weakness in the entire website.
+
+Your current featured preview is arguably **less attractive than your existing free listings.**
+
+The organic listings already have:
+
+- A business name.
+- Initials.
+- Service tags.
+- A prominent green phone button.
+- A profile button.
+- A website link.
+
+The featured preview has a yellow line, a badge and substantially less information.
+
+Why would a contractor pay for that?
+
+### Build a premium listing component
+
+The featured version should offer meaningful visual and functional advantages.
+
+| Feature | Standard | Featured |
+|---|:---:|:---:|
+| Business name | ✓ | ✓ |
+| Direct phone number | ✓ | ✓ |
+| Website link | ✓ | ✓ |
+| Services | ✓ | ✓ |
+| Business profile | ✓ | ✓ |
+| Placement above standard results | — | ✓ |
+| Highlighted card | — | ✓ |
+| Business logo | — | ✓ |
+| Project photograph | — | ✓ |
+| Business introduction | — | ✓ |
+| Service area highlights | — | ✓ |
+| Prominent contact controls | — | ✓ |
+| Placement performance reporting | — | Once implemented |
+
+These are proposed features to build before advertising them.
+
+### Featured card design
+
+Use a white card, gold border, generous spacing, real contractor-provided imagery and a clearly disclosed paid placement badge.
+
+```html
+<article class="contractor-card contractor-card--featured">
+
+  <div class="featured-label">
+    Featured · Paid placement
+  </div>
+
+  <div class="featured-content">
+
+    <img
+      class="featured-project"
+      src="{{project_photo}}"
+      alt="{{project_photo_description}}"
+    >
+
+    <div class="featured-details">
+
+      <h3>{{business_name}}</h3>
+
+      <p class="location">{{city}}, {{state}}</p>
+
+      <p class="business-intro">
+        {{approved_business_description}}
+      </p>
+
+      <div class="service-tags">
+        {{services}}
+      </div>
+
+      <div class="contractor-actions">
+        <a href="tel:{{phone_e164}}" class="btn-call">
+          Call {{phone_display}}
+        </a>
+
+        <a href="{{profile_url}}" class="btn-secondary">
+          View profile
+        </a>
+
+        <a href="{{website_url}}">Website</a>
+      </div>
+
+    </div>
+  </div>
+</article>
+```
+
+```css
+.contractor-card--featured {
+  position: relative;
+  background: linear-gradient(135deg, #fffaf0, #fff 55%);
+  border: 2px solid #efb83e;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 28px rgb(9 47 65 / 9%);
+}
+
+.featured-label {
+  display: inline-flex;
+  align-items: center;
+  background: #ffdc83;
+  color: #382700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 750;
+  margin-bottom: 18px;
+}
+
+.featured-content {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.featured-project {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.featured-details h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+@media (max-width: 700px) {
+  .contractor-card--featured {
+    padding: 18px;
+  }
+
+  .featured-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .featured-project {
+    aspect-ratio: 16 / 9;
+  }
+}
+```
+
+If no photograph is supplied, use the text-only layout without an empty image container.
+
+**Do not put a fake featured contractor into live results.** Until you have a paying customer, demonstrate this component exclusively in an explicitly labeled preview.
+
+---
+
+## Priority 2 — Reduce the featured application from 11 fields to four
+
+**Page:** Get Featured  
+**Impact:** 10/10
+
+The current form is excessive.
+
+You are asking someone to provide:
+
+- Business name
+- Contact name
+- Email
+- Phone
+- Street address
+- City
+- State
+- ZIP code
+- Website
+- Services
+- Business description
+
+Ten of those are required.
+
+And the contractor still doesn't know the price.
+
+You're making someone complete most of the onboarding process just to inquire about advertising.
+
+### Replace the entire form
+
+**Heading**
+
+> Get pricing for your city
+
+**Supporting text**
+
+> Tell us where you work. We'll email you placement options, availability and pricing. No payment or commitment required.
+
+```html
+<form method="post" action="/api/featured-inquiry">
+
+  <label for="business">Business name</label>
+  <input
+    id="business"
+    name="business"
+    autocomplete="organization"
+    required
+  >
+
+  <label for="market">City and state</label>
+  <input
+    id="market"
+    name="market"
+    placeholder="Fort Myers, FL"
+    required
+  >
+
+  <label for="email">Business email</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    autocomplete="email"
+    required
+  >
+
+  <label for="phone">Phone (optional)</label>
+  <input
+    type="tel"
+    id="phone"
+    name="phone"
+    autocomplete="tel"
+  >
+
+  <button type="submit" class="btn-primary">
+    Request pricing &amp; availability
+  </button>
+
+  <p class="form-reassurance">
+    No payment required. We'll contact you about your
+    placement request.
+  </p>
+
+</form>
+```
+
+Collect the remaining information once the contractor expresses interest in purchasing.
+
+### Form styling
+
+```css
+.featured-form {
+  background: #fff;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 15%);
+}
+
+.featured-form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid #aebfc4;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.featured-form label {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  margin: 18px 0 7px;
+}
+
+.featured-form button {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 24px;
+  font-size: 17px;
+  font-weight: 750;
+}
+```
+
+This also eliminates most of the excessive vertical height on your mobile sales page.
+
+---
+
+## Priority 3 — Rewrite the entire contractor sales pitch
+
+**Page:** Get Featured  
+**Impact:** 10/10
+
+Current headline:
+
+> Show up first in your city.
+
+It's concise, but it could describe almost any advertising platform.
+
+It also implies an absolute first position that becomes problematic when multiple contractors purchase placement.
+
+### Replace the hero copy
+
+**Eyebrow**
+
+> ADVERTISE YOUR MARINE CONSTRUCTION BUSINESS
+
+**Headline**
+
+> Get seen by homeowners looking for seawall contractors.
+
+**Supporting copy**
+
+> Put your business above standard listings when homeowners search for marine contractors in your area. They can call you directly or visit your website.
+
+**Benefits**
+
+- Appear above standard listings in eligible local searches.
+- Showcase your projects, services and service area.
+- Receive calls directly at your business number.
+- Give homeowners a direct link to your website.
+
+**Primary button**
+
+> Get pricing for my city
+
+**Secondary link**
+
+> Preview a featured listing
+
+**Reassurance**
+
+> No payment required to inquire.
+
+Only publish the project showcase and other proposed benefits after they're supported.
+
+This sells a specific advertising opportunity to a specific buyer.
+
+---
+
+## Priority 4 — Add a side-by-side comparison
+
+**Page:** Get Featured  
+**Impact:** 9.8/10
+
+Immediately following the hero, show contractors exactly what they gain.
+
+### New section
+
+**Headline**
+
+> What changes when you get featured?
+
+**Supporting copy**
+
+> Every contractor can have a standard listing. Featured placement gives your business more visibility and more room to showcase your work.
+
+Display the standard and featured versions of the **same example business** side by side.
+
+Use these placeholders:
+
+- Your business name
+- Your city, state
+- Your company logo
+- Your project photo
+- Your business description
+- Your phone number
+
+Label the entire section:
+
+> Example layouts only. No businesses shown here have purchased placement.
+
+```css
+.placement-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 28px;
+  max-width: 1120px;
+  margin: 40px auto;
+}
+
+.placement-comparison h3 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+  .placement-comparison {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+```
+
+Use the actual production listing components in both previews. That ensures the advertised product matches what contractors eventually receive.
+
+---
+
+## Priority 5 — Show real advertising value
+
+**Page:** Get Featured and contractor reporting  
+**Impact:** 9.8/10
+
+This is the biggest long-term business opportunity.
+
+A contractor considering advertising will eventually ask:
+
+> How many people actually search for seawall repair in my area?
+
+Your website currently answers how many businesses are listed. It doesn't answer how many prospective customers see them.
+
+Those are very different things.
+
+### What to display immediately
+
+Add a factual coverage section.
+
+**Headline**
+
+> See your local market
+
+**Example using the supplied Fort Myers data**
+
+| Directory coverage | Current data |
+|---|---:|
+| Fort Myers contractor listings | 5 |
+| Fort Myers listings offering seawall repair | 3 |
+| Florida contractor listings | 104 |
+| Florida cities represented | 62 |
+
+Below it:
+
+> These figures describe directory coverage. They do not represent visitor traffic or customer inquiries.
+
+**Button**
+
+> View Fort Myers results
+
+Generate these numbers dynamically from the database.
+
+### What to start measuring immediately
+
+| Event | What it measures |
+|---|---|
+| `city_view` | Visits to a city directory |
+| `service_search` | Searches by service and location |
+| `listing_impression` | A listing actually entering the viewport |
+| `profile_view` | Contractor profile visits |
+| `phone_click` | Clicks on a telephone link |
+| `website_click` | Outbound contractor website clicks |
+| `claim_started` | Contractors beginning a claim |
+| `claim_submitted` | Successful claim submissions |
+| `featured_inquiry` | Successful advertising inquiries |
+
+Once sufficient genuine data exists, display reporting for a clearly defined date range.
+
+Do not equate phone clicks with completed calls, website clicks with leads or impressions with unique homeowners.
+
+Eventually, this data could become your strongest sales tool.
+
+---
+
+## Priority 6 — Fix the ordering of city results
+
+**Page:** Fort Myers and all city pages  
+**Impact:** 9.7/10
+
+This is a significant usability problem.
+
+Your page is titled:
+
+> Seawall repair in Fort Myers, FL
+
+But the current results appear in this order:
+
+| Position | Contractor | Lists seawall repair |
+|---|---|:---:|
+| 1 | Crocker Marine Services | Yes |
+| 2 | EZ Docks Paradise Coast | No |
+| 3 | Groundworks | No |
+| 4 | Stokes Marine, Inc. | Yes |
+| 5 | WB Williamson Bros. | Yes |
+
+A homeowner looking for seawall repair should never have to scroll past two unrelated listings before reaching the remaining relevant businesses.
+
+### Replace the current structure
+
+**Section one**
+
+> Seawall repair contractors in Fort Myers  
+> 3 businesses list this service.
+
+1. Crocker Marine Services
+2. Stokes Marine, Inc.
+3. WB Williamson Bros.
+
+**Section two**
+
+> Other marine contractors in Fort Myers  
+> These businesses list related services. Contact them to confirm whether they handle seawall repairs.
+
+1. EZ Docks Paradise Coast
+2. Groundworks
+
+### Sorting logic
+
+```javascript
+const matches = contractors.filter(contractor =>
+  contractor.services.includes("seawall-repair")
+);
+
+const related = contractors.filter(contractor =>
+  !contractor.services.includes("seawall-repair")
+);
+
+function sortListings(listings) {
+  return [...listings].sort((a, b) =>
+    Number(b.hasActivePlacement) -
+    Number(a.hasActivePlacement) ||
+    a.name.localeCompare(b.name)
+  );
+}
+
+const primaryResults = sortListings(matches);
+const relatedResults = sortListings(related);
+```
+
+`hasActivePlacement` must be calculated for the current market and service, using an active paid agreement.
+
+A paid dock builder should never outrank a relevant seawall repair contractor solely because they paid.
+
+### Replace the sorting disclosure
+
+> Matching services appear first. Paid placements are labeled Featured. Standard listings are alphabetical within each group.
+
+---
+
+## Priority 7 — Put the contractor opportunity near the top of city pages
+
+**Page:** City pages, especially mobile  
+**Impact:** 9.5/10
+
+On desktop, the advertising opportunity is reasonably visible.
+
+On mobile, it appears after the entire contractor list, nearby cities and hiring advice.
+
+That is a substantial missed commercial opportunity.
+
+### Add a compact contextual banner
+
+Place it immediately above the contractor results, underneath the city introduction.
+
+> **Work in Fort Myers?**  
+> See how your business could appear above standard listings.  
+> **Preview featured placement →**
+
+```html
+<aside class="local-contractor-promo">
+  <div>
+    <strong>Work in {{city}}?</strong>
+    <p>
+      See how your business could appear above
+      standard listings.
+    </p>
+  </div>
+
+  <a href="{{featured_url}}">
+    Preview featured placement →
+  </a>
+</aside>
+```
+
+```css
+.local-contractor-promo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #fff9e9;
+  border: 1px solid #efdb9f;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.local-contractor-promo p {
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.local-contractor-promo a {
+  font-weight: 700;
+  color: #093044;
+}
+
+@media (max-width: 700px) {
+  .local-contractor-promo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+  }
+}
+```
+
+Don't make this visually larger than the actual contractor results. Homeowners are still the primary audience.
+
+---
+
+## Priority 8 — Personalize the entire contractor acquisition journey
+
+**Page:** All contractor CTAs  
+**Impact:** 9.5/10
+
+When someone clicks Get Featured from Fort Myers, the destination should already know they're interested in Fort Myers.
+
+When someone clicks from Crocker Marine Services, the destination should already know the business.
+
+### Example URLs
+
+```text
+/get-featured?city=fort-myers&state=fl
+
+/get-featured?listing=crocker-marine-services
+
+/get-featured?state=fl&service=seawall-repair
+```
+
+Use these as proposed routes or adapt them to the existing routing system.
+
+### Dynamic headline
+
+> Get your business featured in Fort Myers.
+
+### Dynamic supporting copy
+
+> Fort Myers currently has 5 contractor listings, including 3 that list seawall repair.
+
+### Dynamic CTA
+
+> Request Fort Myers pricing
+
+### Existing listing experience
+
+> **Crocker Marine Services**  
+> Fort Myers, FL  
+> Is this the business you want to feature?
+
+Offer:
+
+- Continue with this listing
+- Choose another business
+
+Prefill publicly available listing information. Require verification before allowing edits or publishing paid content.
+
+This makes the experience feel significantly more sophisticated without requiring fabricated activity.
+
+---
+
+## Priority 9 — Move the claim opportunity up on mobile
+
+**Page:** Individual contractor profiles  
+**Impact:** 9.4/10
+
+The desktop claim card is well positioned.
+
+The mobile version is buried underneath services, contact details, license information, source information, status, reporting and competitor navigation.
+
+A contractor visiting their own profile should immediately understand that they can manage it.
+
+### Add directly beneath the contact buttons
+
+> Own this business? **Claim your free listing →**
+
+```html
+<p class="claim-inline">
+  Own this business?
+  <button type="button" data-open-claim>
+    Claim your free listing →
+  </button>
+</p>
+```
+
+```css
+.claim-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 15px;
+  color: #455e68;
+}
+
+.claim-inline button {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font: inherit;
+  font-weight: 700;
+  color: #006e68;
+  text-decoration: underline;
+  cursor: pointer;
+}
+```
+
+Keep the full claim card farther down, but put it before the link to competing businesses.
+
+Use “free” only if claiming and correcting the standard listing are genuinely free.
+
+---
+
+## Priority 10 — Improve the perceived quality of organic contractor cards
+
+**Page:** City and search results  
+**Impact:** 9.3/10
+
+Your cards are clean, but they all look almost identical.
+
+The repeated mint initials, white backgrounds and uniform gray tags make the directory feel somewhat database-generated.
+
+### Changes
+
+- Increase the visual hierarchy of the business name.
+- Make the company name clickable.
+- Use genuine business logos where authorized and available.
+- Retain initials as a fallback.
+- Highlight the service matching the visitor's search.
+- Reduce the visual prominence of unrelated services.
+- Move full street addresses to profiles on mobile.
+- Bring website and profile buttons together.
+- Make the primary contact action unmistakable.
+
+### CSS
+
+```css
+.contractor-card {
+  background: #fff;
+  border: 1px solid #dbe5e6;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 3px 10px rgb(9 47 65 / 4%);
+}
+
+.contractor-card h3 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+}
+
+.contractor-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #e2f5f1;
+  color: #075e5b;
+  flex-shrink: 0;
+}
+
+.service-tag {
+  background: #f1f5f6;
+  color: #405a64;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.service-tag.is-match {
+  background: #d7f3eb;
+  color: #005e55;
+  font-weight: 750;
+}
+
+@media (hover: hover) {
+  .contractor-card:hover {
+    border-color: #8ebdb9;
+    box-shadow: 0 6px 20px rgb(9 47 65 / 8%);
+  }
+}
+```
+
+---
+
+## Priority 11 — Reduce mobile contractor card height
+
+**Page:** City and search results  
+**Impact:** 9.2/10
+
+Your mobile cards currently give the phone number, profile button and website link their own rows.
+
+That creates unnecessarily long results pages.
+
+### New mobile arrangement
+
+- Business name and initials.
+- City and state.
+- Matching services.
+- Full-width phone button.
+- View profile and Website side by side.
+
+```css
+@media (max-width: 600px) {
+  .contractor-card {
+    padding: 18px;
+  }
+
+  .contractor-card h3 {
+    font-size: 19px;
+  }
+
+  .contractor-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .contractor-actions .btn-call {
+    grid-column: 1 / -1;
+    min-height: 48px;
+  }
+
+  .contractor-actions .btn-secondary,
+  .contractor-actions .btn-website {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    border: 1px solid #c8d7da;
+    border-radius: 8px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .contractor-card .street-address {
+    display: none;
+  }
+}
+```
+
+Retain the complete address on the individual contractor profile.
+
+---
+
+## Priority 12 — Make the contractor profiles worth claiming
+
+**Page:** Individual business profiles  
+**Impact:** 9.2/10
+
+Currently, the business profile contains relatively little beyond the information already displayed in the city directory.
+
+You need to give contractors a reason to care about owning their page.
+
+### Recommended profile structure
+
+| Section | Content |
+|---|---|
+| Business identity | Name, logo, city, contact buttons |
+| About the business | Contractor-approved introduction |
+| Services | Actual documented services |
+| Areas served | Confirmed service locations |
+| Project gallery | Contractor-supplied photographs |
+| Business details | Address, website, phone, hours when available |
+| License information | Published numbers and official links |
+| Listing information | Sources, last checked, claim status |
+| Other local contractors | Relevant alternatives |
+
+Do not automatically populate descriptions, operating history, project galleries or service areas with unverified information.
+
+Hide empty sections.
+
+### Replace generic service advice
+
+The current Crocker Marine profile says:
+
+> For a repair estimate, ask whether the crew can inspect your wall and quote repair and replacement separately.
+
+Useful advice, but its placement makes the page feel templated.
+
+Move it into a separate homeowner guidance block.
+
+**Heading**
+
+> Questions to ask Crocker Marine Services
+
+- Do you handle the type of seawall on my property?
+- Do you offer repair and replacement estimates?
+- Who handles permits and inspections?
+
+That makes the page more useful while remaining honest about what is known.
+
+---
+
+## Priority 13 — Fix negative framing around unclaimed listings
+
+**Page:** Contractor profiles  
+**Impact:** 9.0/10
+
+Your current profile includes:
+
+- UNCLAIMED LISTING
+- No license number on file.
+- Unclaimed. The business has not confirmed these details.
+- Business website (found via web search).
+
+Individually, these are defensible. Collectively, they can make a legitimate business feel suspicious.
+
+Remember that every single business currently falls into this category.
+
+### Exact replacements
+
+| Current copy | Replacement |
+|---|---|
+| UNCLAIMED LISTING | FOR BUSINESS OWNERS |
+| Is this your business? | Manage your business listing |
+| Claim This Listing | Claim your free listing |
+| Business website (found via web search) | Contractor website |
+| No license number on file. | License number unavailable in our listing. |
+| Unclaimed. The business has not confirmed these details. | This listing was compiled from public sources and has not been confirmed by the business. |
+| Report incorrect details | Suggest a correction |
+
+Keep the unclaimed status visible in listing information.
+
+Never imply that a claimed listing means the business is licensed, endorsed or independently vetted.
+
+---
+
+## Priority 14 — Improve the claim modal
+
+**Page:** Claim This Listing dialog  
+**Impact:** 8.9/10
+
+The modal looks professional. The opportunity here is reducing uncertainty and friction.
+
+### New copy
+
+**Heading**
+
+> Claim your free listing
+
+**Description**
+
+> Request access to manage Crocker Marine Services. We'll review your connection to the business before approving changes.
+
+**Fields**
+
+- Your name
+- Business email
+- Phone (optional)
+- Your role (optional)
+
+**Button**
+
+> Request listing access
+
+**Reassurance**
+
+> Claiming your standard listing is free. Paid placement is optional.
+
+Replace:
+
+> Sent to listings@seawallrepairpros.com.
+
+With:
+
+> Questions? Email our directory team.
+
+### Mobile modal CSS
+
+```css
+.claim-dialog {
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.claim-dialog::backdrop {
+  background: rgb(5 29 41 / 65%);
+}
+
+.claim-dialog input,
+.claim-dialog select,
+.claim-dialog textarea {
+  font-size: 16px;
+}
+
+.claim-dialog .close {
+  width: 44px;
+  height: 44px;
+}
+```
+
+Use a native `<dialog>` with `showModal()`, keyboard dismissal and focus restoration.
+
+---
+
+## Priority 15 — Create a post-claim advertising opportunity
+
+**Page:** Claim confirmation  
+**Impact:** 8.9/10
+
+Someone who has just claimed a listing is one of your most qualified prospective customers.
+
+Do not let that interaction end with a generic thank-you message.
+
+### Confirmation copy
+
+> **We've received your claim.**
+>
+> We'll review your connection to {{business_name}} and contact you by email.
+
+Then display a separate promotional panel:
+
+> **Interested in more visibility in {{city}}?**
+>
+> Preview how your business could appear above standard listings when homeowners search your area.
+
+**Primary button**
+
+> Preview my featured listing
+
+**Secondary link**
+
+> Return to my business profile
+
+Do not require a purchase to complete a claim.
+
+---
+
+## Priority 16 — Improve the homepage search experience
+
+**Page:** Homepage  
+**Impact:** 8.8/10
+
+Your hero is visually strong.
+
+The weakest element is the actual search interaction, particularly on mobile.
+
+The mobile icon-only search button is considerably less noticeable than the desktop version.
+
+### Replace the placeholder
+
+Current:
+
+> City, state, ZIP or company
+
+Recommended:
+
+> Enter a city, ZIP code or business
+
+Keep state search supported if available.
+
+### Desktop CSS
+
+```css
+.hero-search {
+  display: flex;
+  align-items: center;
+  width: min(100%, 650px);
+  background: #fff;
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 16%);
+}
+
+.hero-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  font-size: 17px;
+  padding: 14px 12px;
+}
+
+.hero-search button {
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: 16px;
+  font-weight: 750;
+}
+```
+
+### Mobile CSS
+
+```css
+@media (max-width: 540px) {
+  .hero-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .hero-search input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .hero-search button {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+```
+
+Mobile button:
+
+> Search contractors
+
+Add autocomplete based on actual directory locations and business names.
+
+For an unsupported location, explicitly explain that coverage is unavailable and show genuinely nearby locations where possible.
+
+---
+
+## Priority 17 — Replace the homepage statistics strip
+
+**Page:** Homepage  
+**Impact:** 8.7/10
+
+The current strip contains:
+
+- 201 listings in 21 states
+- 49 license numbers and 7 state record links
+- Contact contractors directly
+
+The license figures demonstrate transparency, but putting them in your most prominent trust section draws attention to incomplete coverage.
+
+Move them into the detailed sourcing section.
+
+### Replacement
+
+| Icon | Heading | Supporting text |
+|---|---|---|
+| Map | 201 contractor listings | Across 151 cities and 21 states |
+| Phone | Contact businesses directly | Call or visit their websites |
+| Search | Free to search | No account or referral form required |
+
+Render every count from the current directory database.
+
+```css
+.trust-strip {
+  background: #f0f9f7;
+  padding: 28px 0;
+  border-bottom: 1px solid #dcecea;
+}
+
+.trust-strip h3 {
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.trust-strip p {
+  font-size: 15px;
+  color: #49636c;
+  margin: 0;
+}
+```
+
+---
+
+## Priority 18 — Move location discovery higher on the homepage
+
+**Page:** Homepage  
+**Impact:** 8.6/10
+
+Currently, visitors encounter:
+
+1. Hero
+2. Statistics
+3. Services
+4. How it works
+5. States
+6. Sources
+7. Contractor promotion
+8. Footer
+
+For a location-based directory, geography deserves more prominence.
+
+### Recommended order
+
+1. Hero and search
+2. Trust strip
+3. Browse by service
+4. Browse by state
+5. Contractor opportunity
+6. How it works and FAQ
+7. Listing sources
+8. Footer
+
+Florida represents approximately **52% of your current directory**.
+
+Give Florida its own subtle highlighted treatment within the state section.
+
+> **Florida**  
+> 104 contractors across 62 cities  
+> Browse Florida contractors →
+
+Don't use a giant state map or add another large photograph. Your existing geographic links are more useful.
+
+---
+
+## Priority 19 — Redesign the Florida state directory
+
+**Page:** Florida and other state pages  
+**Impact:** 8.6/10
+
+The Florida mobile page is currently your weakest homeowner-facing page.
+
+It is essentially a long two-column list of 62 cities.
+
+Functional, but not particularly engaging or navigable.
+
+### Change the heading
+
+Current:
+
+> Florida seawall contractors
+
+Recommended:
+
+> Seawall repair and marine contractors in Florida
+
+### Add service filtering
+
+Immediately after search:
+
+```html
+<nav class="service-filters" aria-label="Filter by service">
+  <button aria-pressed="true">All services</button>
+  <button aria-pressed="false">Seawall repair</button>
+  <button aria-pressed="false">Construction</button>
+  <button aria-pressed="false">Dock work</button>
+  <button aria-pressed="false">Riprap</button>
+</nav>
+```
+
+```css
+.service-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+
+.service-filters button {
+  min-height: 44px;
+  padding: 10px 15px;
+  background: #fff;
+  color: #093044;
+  border: 1px solid #bdcfce;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.service-filters button[aria-pressed="true"] {
+  background: #076e68;
+  color: #fff;
+  border-color: #076e68;
+}
+```
+
+Update city counts when applying a service filter.
+
+### Add a highlighted city section
+
+**Heading**
+
+> Browse Florida cities with more listings
+
+Use actual database counts.
+
+| City | Listings |
+|---|---:|
+| Jacksonville | 7 |
+| Cape Coral | 6 |
+| Fort Myers | 5 |
+| Stuart | 4 |
+| Miami | 3 |
+| Melbourne | 3 |
+
+Then show:
+
+> All 62 Florida cities
+
+Add an alphabetical jump menu and a live city filter.
+
+Also review location normalization. The screenshots include abbreviated city names and entries such as Washington and South Gulfport that deserve a data-quality check before promoting those locations.
+
+---
+
+## Priority 20 — Improve the internal page headers
+
+**Page:** City, state and contractor profiles  
+**Impact:** 8.4/10
+
+The pale wave banners are attractive, but some have more vertical space than necessary.
+
+On city pages, the user wants results as quickly as possible.
+
+### CSS
+
+```css
+.directory-hero {
+  background-color: #f1faf8;
+  padding-block: 32px 40px;
+}
+
+.directory-hero h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 18px 0 12px;
+  text-wrap: balance;
+}
+
+.directory-hero p {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 65ch;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .directory-hero {
+    padding-block: 20px 26px;
+  }
+
+  .directory-hero h1 {
+    font-size: 34px;
+    margin-block: 14px 10px;
+  }
+
+  .directory-hero p {
+    font-size: 16px;
+  }
+}
+```
+
+Keep the wave artwork subtle and behind the text.
+
+---
+
+## Priority 21 — Rewrite the homepage contractor banner
+
+**Page:** Homepage  
+**Impact:** 8.4/10
+
+Current:
+
+> Want your business seen first?
+
+It feels like a generic footer promotion.
+
+### Replace it with
+
+**Eyebrow**
+
+> FOR MARINE CONTRACTORS
+
+**Headline**
+
+> Get your business in front of homeowners searching your area.
+
+**Body**
+
+> Claim your existing listing for free or explore paid placement above standard results in the cities you serve.
+
+**Primary CTA**
+
+> Explore featured placement
+
+**Secondary CTA**
+
+> Find my free listing
+
+Increase the visual importance of this section moderately.
+
+```css
+.contractor-banner {
+  background-color: #082e40;
+  padding: 64px 0;
+}
+
+.contractor-banner h2 {
+  max-width: 680px;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.contractor-banner p {
+  max-width: 600px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d9e8ec;
+}
+
+.contractor-banner .btn-primary {
+  min-height: 52px;
+  padding-inline: 24px;
+}
+```
+
+---
+
+## Priority 22 — Improve navigation for contractors
+
+**Page:** Global header  
+**Impact:** 8.3/10
+
+The header currently has a Get featured button but no obvious claim pathway.
+
+### Desktop navigation
+
+| Current | Recommended |
+|---|---|
+| Find contractors | Find contractors |
+| Florida directory | Browse states |
+| How it works | How it works |
+| — | Claim listing |
+| Get featured | Get featured |
+
+Keep Florida accessible through Browse states and featured homepage navigation.
+
+### Mobile navigation
+
+Keep the existing logo, Get featured button and hamburger.
+
+Inside the hamburger:
+
+- Find contractors
+- Browse by service
+- Browse by state
+- How it works
+- Claim my listing
+- Get featured
+- About the directory
+- Contact
+
+Make the two contractor links visually distinct from the homeowner links.
+
+---
+
+## Priority 23 — Add a dedicated free listing search page
+
+**Page:** New `/claim-listing` page  
+**Impact:** 8.2/10
+
+Contractors should have a dedicated entry point that doesn't require navigating the homeowner directory.
+
+### Page copy
+
+> # Find your business listing
+>
+> Search for your company to review your public information, request corrections or claim your free listing.
+
+**Search field**
+
+> Enter your business name
+
+**Button**
+
+> Find my listing
+
+If found:
+
+> Is this your business?
+
+- Claim this listing
+- View public profile
+
+If not found:
+
+> Can't find your company?
+>
+> Request a standard listing in our directory.
+
+Add a standard listing submission route if one doesn't already exist.
+
+This gives you another legitimate method of growing the directory and building relationships with contractors.
+
+---
+
+## Priority 24 — Improve the contractor FAQ
+
+**Page:** Get Featured  
+**Impact:** 8.2/10
+
+Your current FAQ covers the basics but avoids several of the important purchasing objections.
+
+### Replace or expand it with these questions
+
+**How much does featured placement cost?**
+
+> Request pricing for your city and we'll email you the current options before you make a decision. Submitting a request does not create a purchase.
+
+**Where will my business appear?**
+
+> Featured businesses appear above standard listings on eligible directory pages and matching searches covered by their placement agreement.
+
+**Can homeowners contact me directly?**
+
+> Yes. Homeowners can call your listed business number or visit your website directly.
+
+**Do you guarantee calls or jobs?**
+
+> No. Featured placement provides additional visibility within the directory. Calls, inquiries and booked projects are not guaranteed.
+
+**Can another contractor be featured in my city?**
+
+> We'll explain the available placement positions and how businesses are ordered before you purchase.
+
+**Can I update my existing listing without paying?**
+
+> Yes. You can request access to correct your standard listing without purchasing featured placement.
+
+**How will I know whether my placement is working?**
+
+Publish the actual reporting capabilities and limitations once implemented.
+
+I would also establish actual cancellation terms, billing periods and placement limits before accepting payment. Display those clearly once decided.
+
+---
+
+## Priority 25 — Simplify and strengthen the sourcing section
+
+**Page:** Homepage, About and profile pages  
+**Impact:** 8.0/10
+
+You have genuinely useful sources, but the homepage currently buries them in a dense paragraph.
+
+### Replace with
+
+> ## Where our listings come from
+>
+> We compile business information from publicly available industry and contractor sources.
+
+- Contractor websites
+- Florida Marine Contractors Association directory
+- U.S. Army Corps of Engineers dock builders list
+
+> Each profile identifies its source and the date its information was last checked. Inclusion does not imply endorsement by these organizations.
+
+**License information**
+
+> 49 listings include a published license number. Seven link to Florida state licensing records. A published number alone does not establish an active license.
+
+Make each relevant source a direct link.
+
+Do not display association or government logos as implied endorsements.
+
+---
+
+## Priority 26 — Add missing institutional credibility
+
+**Page:** Footer and supporting pages  
+**Impact:** 8.0/10
+
+The footer looks clean, but slightly unfinished for a company requesting advertising inquiries and personal contact information.
+
+### Recommended footer
+
+| Find contractors | For contractors | About |
+|---|---|---|
+| Browse states | Claim a listing | About us |
+| Florida directory | Add a business | Listing sources |
+| Seawall repair | Get featured | How rankings work |
+| Marine construction | Advertising FAQ | Contact |
+| Dock work | Suggest a correction | Privacy policy |
+| | | Terms of use |
+
+Add a straightforward footer disclosure:
+
+> Seawall Repair Pros is an independent contractor directory. Featured listings are paid placements. We do not perform construction work or guarantee contractor qualifications.
+
+Use accurate business ownership and contact information on the About page.
+
+An actual person or company behind the directory helps contractors understand whom they are purchasing advertising from.
+
+---
+
+## Priority 27 — Introduce a consistent typography and spacing system
+
+**Page:** Global  
+**Impact:** 7.9/10
+
+The website has a good visual language, but some secondary content and labels look small, particularly on mobile.
+
+I would standardize the existing design rather than introduce a different font.
+
+### Recommended design tokens
+
+```css
+:root {
+  --navy: #092f41;
+  --navy-dark: #062532;
+  --teal: #006e68;
+  --teal-hover: #005b56;
+  --mint: #eff9f7;
+  --mint-strong: #dcf4ef;
+  --gold: #ffcb54;
+  --gold-hover: #f4b936;
+
+  --text: #102f3d;
+  --text-secondary: #455f6a;
+  --border: #d9e5e6;
+  --background: #ffffff;
+
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+
+  --container: 1184px;
+  --gutter: clamp(20px, 5vw, 48px);
+
+  --section-space: clamp(48px, 6vw, 88px);
+}
+```
+
+### Typography
+
+```css
+body {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(36px, 4.8vw, 68px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+h3 {
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.25;
+}
+
+small,
+.metadata {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.container {
+  width: min(
+    var(--container),
+    calc(100% - 2 * var(--gutter))
+  );
+  margin-inline: auto;
+}
+```
+
+Override heading colors on dark sections so they remain white.
+
+---
+
+## Priority 28 — Make button colors communicate purpose
+
+**Page:** Global  
+**Impact:** 7.8/10
+
+Your colors are good. Make their use more systematic.
+
+| Color | Purpose |
+|---|---|
+| Gold | Primary search and paid placement |
+| Teal | Contact a contractor |
+| Navy | Claim listing and secondary navigation |
+| White outline | View profile or website |
+| Mint | Informational highlights |
+
+```css
+.btn-primary,
+.btn-call,
+.btn-secondary,
+.btn-claim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.btn-primary {
+  background: #ffcb54;
+  color: #092f41;
+}
+
+.btn-primary:hover {
+  background: #f4b936;
+}
+
+.btn-call {
+  background: #006e68;
+  color: #fff;
+}
+
+.btn-claim {
+  background: #092f41;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 1px solid #b9cbce;
+  color: #092f41;
+}
+```
+
+---
+
+## Priority 29 — Build proper form success and error states
+
+**Page:** Claim, featured inquiry and business submission forms  
+**Impact:** 7.8/10
+
+These states aren't visible in the screenshots, so I would verify them before launch.
+
+### Required states
+
+| State | Exact copy |
+|---|---|
+| Submitting | Sending your request… |
+| Successful inquiry | Your pricing request has been received. |
+| Successful claim | Your listing claim has been received. |
+| Invalid email | Enter a valid email address. |
+| Missing location | Enter the city and state you want to advertise in. |
+| Submission failure | We couldn't send your request. Please try again or email listings@seawallrepairpros.com. |
+
+```html
+<div
+  id="form-status"
+  role="status"
+  aria-live="polite">
+</div>
+```
+
+Preserve completed fields when a submission fails.
+
+Only display success after the server has accepted the submission. Prevent duplicate requests during processing.
+
+---
+
+## Priority 30 — Finish accessibility and mobile interaction details
+
+**Page:** Global  
+**Impact:** 7.7/10
+
+Verify the following across all templates.
+
+```css
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 3px solid #167db1;
+  outline-offset: 4px;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+button,
+[role="button"] {
+  min-height: 44px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.form-error {
+  color: #a22929;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+```
+
+Additional checks:
+
+- Give icon-only search buttons accessible names.
+- Ensure keyboard navigation works throughout the directory.
+- Give filters descriptive labels.
+- Use genuine buttons for actions and anchors for navigation.
+- Use appropriate telephone links.
+- Avoid horizontal overflow at 320px.
+- Test long contractor names and email addresses.
+- Check the modal with the mobile keyboard open.
+- Ensure paid placement is identifiable without relying solely on color.
+- Verify text contrast against the hero photograph at every breakpoint.
+
+---
+
+# 5. Recommended final page architecture
+
+## Homepage
+
+| Order | Section |
+|---:|---|
+| 1 | Global navigation |
+| 2 | Hero photograph, headline and search |
+| 3 | Coverage and direct-contact benefits |
+| 4 | Six service categories |
+| 5 | Browse by state with highlighted Florida coverage |
+| 6 | Contractor acquisition banner |
+| 7 | Homeowner guidance and FAQ |
+| 8 | Transparent directory sources |
+| 9 | Expanded footer |
+
+## City page
+
+| Order | Section |
+|---:|---|
+| 1 | Breadcrumbs |
+| 2 | City headline and accurate service counts |
+| 3 | Compact contractor advertising invitation |
+| 4 | Service filtering |
+| 5 | Relevant paid placements when purchased |
+| 6 | Matching standard listings |
+| 7 | Related marine contractors |
+| 8 | Nearby cities |
+| 9 | Hiring guidance |
+| 10 | Footer |
+
+## Contractor profile
+
+| Order | Section |
+|---:|---|
+| 1 | Business name and location |
+| 2 | Call and website buttons |
+| 3 | Inline claim link |
+| 4 | Business introduction when available |
+| 5 | Services and confirmed service areas |
+| 6 | Project photographs when available |
+| 7 | Business and license details |
+| 8 | Source and listing status |
+| 9 | Claim and advertising opportunity |
+| 10 | Alternative local contractors |
+
+## Get Featured page
+
+| Order | Section |
+|---:|---|
+| 1 | Benefit-driven hero |
+| 2 | Short pricing inquiry form |
+| 3 | Standard versus featured visual comparison |
+| 4 | Local market coverage |
+| 5 | Placement locations and benefits |
+| 6 | Genuine performance data when available |
+| 7 | Pricing and process explanation |
+| 8 | Contractor FAQ |
+| 9 | Final pricing CTA |
+
+---
+
+# 6. What I would specifically avoid
+
+There are several things that could make this website look superficially more successful while damaging its credibility.
+
+| Avoid | Use instead |
+|---|---|
+| Fake five-star ratings | Documented business information |
+| Fake contractor testimonials | Real testimonials when earned |
+| Fake featured businesses | Clearly labeled interactive previews |
+| Fake recent inquiries | Actual measured activity |
+| “Trusted by 201 contractors” | “201 contractor listings” |
+| “Verified professionals” | Specific source and verification information |
+| “Only two spots remaining” | Actual inventory availability |
+| Invented monthly prices | Request pricing for your city |
+| “Thousands of homeowners” | Measured audience data |
+| Government endorsement badges | Direct attribution to public sources |
+| Generic AI-written company biographies | Approved business descriptions |
+| Countdown timers | Clear purchasing terms |
+| Pop-ups immediately after loading | Contextual contractor invitations |
+
+You can create an exceptionally professional advertising product without using any of these tactics.
+
+---
+
+# 7. Implementation roadmap
+
+If this were my business, I would implement the changes in this order.
+
+### Phase 1 — Revenue conversion
+
+| Task | Priority |
+|---|---|
+| Premium featured listing component | Critical |
+| Standard versus featured comparison | Critical |
+| Three-required-field pricing inquiry | Critical |
+| Rewrite sales page | Critical |
+| Market-specific contractor CTAs | Critical |
+| Contextual claim links | Critical |
+| Conversion event tracking | Critical |
+
+### Phase 2 — Directory quality
+
+| Task | Priority |
+|---|---|
+| Relevant results before related services | High |
+| Compact mobile contractor cards | High |
+| Improved contractor profiles | High |
+| State filtering and navigation | High |
+| Search and autocomplete improvements | High |
+| Free listing search page | High |
+| Expanded credibility and sourcing pages | High |
+
+### Phase 3 — Premium product development
+
+| Task | Priority |
+|---|---|
+| Contractor logo uploads | High |
+| Contractor project galleries | High |
+| Approved business descriptions | High |
+| Performance reporting | High |
+| Actual placement inventory management | High |
+| Documented billing and cancellation terms | High |
+| Genuine customer case studies | When available |
+
+### Phase 4 — Final polish
+
+- Typography consistency.
+- Mobile spacing.
+- Button consistency.
+- Interaction states.
+- Accessibility testing.
+- Performance testing.
+- Cross-browser testing.
+
+---
+
+# 8. Projected scores after implementation
+
+| Category | Current | Phase 1 | Phase 2 | Fully developed |
+|---|---:|---:|---:|---:|
+| Overall website quality | 7.7 | 8.2 | 9.0 | **9.4** |
+| Contractor appeal | 5.4 | 7.8 | 8.5 | **9.3** |
+| Homepage | 8.2 | 8.4 | 9.2 | **9.5** |
+| City directory | 7.2 | 7.9 | 9.2 | **9.5** |
+| Contractor profiles | 6.9 | 7.6 | 8.8 | **9.4** |
+| Featured placement page | 5.2 | 8.6 | 9.0 | **9.5** |
+| Advertising value presentation | 4.0 | 7.4 | 8.1 | **9.2** |
+
+These are projected design assessments. Actual advertising performance will depend on traffic, market demand, pricing and results.
+
+---
+
+# 9. My recommendation as a business owner
+
+Jason, I think you're closer to having a commercially viable website than the contractor score might suggest.
+
+The website already has the visual foundation. The remaining challenge is making a contractor look at their existing listing, look at the featured alternative and immediately understand why they might want to upgrade.
+
+**The most important thing I would build next is an interactive featured listing preview using the contractor's own existing business information.**
+
+Imagine a contractor receiving a link to their profile, clicking **Preview my featured listing**, and seeing their own company presented in a premium card above the standard Fort Myers results, with a clearly labeled preview and the option to request pricing.
+
+That gives them something tangible to evaluate before they receive a sales pitch.
+
+I would build that functionality once and make it reusable across your other niche directory projects, including Dock Repair Pros and any future local-service directories.
+
+That's where I would concentrate the development budget.
