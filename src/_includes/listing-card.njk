@@ -1,0 +1,31 @@
+{% from "icons.njk" import icon %}
+{#- preview renders inert copies for the get-featured page. data-preview hooks inside [data-mine] cards let featured.js show the visitor's own business. -#}
+{% macro card(listing, headingLevel = 3, match = '', preview = false) -%}
+{% set profile = ('/listing/' + listing.id + '/') | url %}
+{% set matchName = (match or config.primaryService or '') | lower %}
+{% set showPhoto = listing.featured and listing.photo %}
+{% set tag = 'span' if preview else 'a' %}
+<article class="card{% if listing.featured %} is-featured{% endif %}{% if showPhoto %} has-photo{% endif %}" data-services="{% for s in listing.serviceList %}{{ s | slug }} {% endfor %}"{% if listing.primary %} data-primary{% endif %}{% if listing.mine %} data-mine{% endif %}{% if not preview %} data-listing="{{ listing.id }}"{% endif %}>
+  {% if showPhoto %}<img class="card-photo" src="{{ listing.photo }}" alt="{{ listing.photo_alt or ('Project by ' + listing.name) }}" loading="lazy" width="800" height="400"{% if preview %} data-preview="photo"{% endif %}>{% endif %}
+  <div class="card-body">
+    {% if listing.featured %}<p class="paid">Featured · Paid placement</p>{% endif %}
+    <div class="id-block">
+      {% if listing.featured and listing.logo %}<img class="mono logo" src="{{ listing.logo }}" alt="" width="56" height="56" loading="lazy">
+      {%- else %}<span class="mono" aria-hidden="true"{% if preview %} data-preview="initials"{% endif %}>{{ listing.initials or (listing.name | initials) }}</span>{% if preview and listing.featured %}<img class="mono logo" alt="" width="56" height="56" data-preview="logo" hidden>{% endif %}{% endif %}
+      <div>
+        <h{{ headingLevel }} class="card-title">{% if preview %}<span data-preview="name">{{ listing.name }}</span>{% else %}<a href="{{ profile }}">{{ listing.name }}</a>{% endif %}</h{{ headingLevel }}>
+        <p class="address">{{ icon('pin') | safe }}<span>{% if listing.address and not preview %}<span class="street">{{ listing.address }}, </span>{% endif %}<span data-preview="location">{{ listing.city }}, {{ listing.state }}</span>{% if listing.zip and not preview %} {{ listing.zip }}{% endif %}</span></p>
+      </div>
+    </div>
+    {% if listing.featured and listing.description %}<p class="card-intro" data-preview="intro">{{ listing.description | truncate(220) }}</p>{% endif %}
+    {% if listing.serviceList.length %}
+    <ul class="tags" aria-label="Listed services" data-preview="services">{% for s in listing.serviceList %}<li{% if matchName and (s | lower) == matchName %} class="is-match"{% endif %}>{{ s }}</li>{% endfor %}</ul>
+    {% endif %}
+    <div class="card-actions">
+      {% if listing.phone %}<{{ tag }}{% if not preview %} href="{{ listing.phone | tel }}" aria-label="Call {{ listing.name }} at {{ listing.phone }}" data-track="phone"{% endif %} class="btn action call">{{ icon('phone') | safe }}<span>Call <span data-preview="phone">{{ listing.phone }}</span></span></{{ tag }}>{% endif %}
+      <{{ tag }}{% if not preview %} href="{{ profile }}" aria-label="View profile for {{ listing.name }}" data-track="profile"{% endif %} class="btn outline">View profile</{{ tag }}>
+      {% if listing.website %}<{{ tag }}{% if not preview %} href="{{ listing.website }}" target="_blank" rel="noopener" aria-label="Website for {{ listing.name }}" data-track="website"{% endif %} class="btn outline" data-preview="website">{{ icon('globe') | safe }}Website</{{ tag }}>{% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}

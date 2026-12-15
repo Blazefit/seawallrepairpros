@@ -1,9 +1,17 @@
 ---
 layout: base.njk
+bodyClass: city
 ---
-
+{% from "icons.njk" import icon %}
+{% from "listing-card.njk" import card with context %}
+{% from "panels.njk" import guide, pitch, promo with context %}
 {% set key = state + '|' + city %}
 {% set cityListings = listingsData.listingsByCity[key] or [] %}
+{% set meta = listingsData.cityMeta[key] %}
+{% set stateLabel = state | stateName %}
+{% set stateUrl = ('/' + state.toLowerCase() + '/') | url %}
+{% set noun = config.copy.contractorNoun %}
+{% set nouns = config.copy.contractorPlural %}
 
 <script type="application/ld+json">
 {
@@ -66,61 +74,75 @@ layout: base.njk
 }
 </script>
 
-<section class="page-header">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ '/' | url }}">Home</a> /
-      <a href="{{ ('/' + state.toLowerCase() + '/') | url }}">{{ state }}</a> /
-      <span aria-current="page">{{ city }}</span>
-    </nav>
-    <h1>Seawall Repair in {{ city }}, {{ state }}</h1>
-    <p>{{ cityListings.length }} local {{ config.serviceName }}{% if cityListings.length != 1 %}s{% endif %}</p>
+{% set n = cityListings.length %}
+{% set p = meta.primaryCount if (meta and config.primaryService) else -1 %}
+<section class="intro pattern">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span><a href="{{ stateUrl }}">{{ stateLabel }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ city }}</span></nav>
+    <h1>{{ config.copy.cityHeading | fill({ city: city, st: state, state: stateLabel }) }}</h1>
+    <p class="lede">
+      {%- if n == 0 -%}No listings here yet.
+      {%- elif p < 0 -%}{{ n | plural('local ' + noun, 'local ' + nouns) }}.
+      {%- elif p == 0 -%}{{ n | plural('local ' + noun, 'local ' + nouns) }} offering {{ config.copy.otherServices }}.
+      {%- elif p == n -%}{{ n | plural(noun, nouns) }} {{ 'lists' if n == 1 else 'list' }} {{ config.primaryService }}.
+      {%- else -%}{{ p | plural(noun, nouns) }} {{ 'lists' if p == 1 else 'list' }} {{ config.primaryService }}. Explore {{ (n - p) | plural('additional ' + config.copy.tradeLabelSingular, 'additional ' + config.copy.tradeLabel) }} below.
+      {%- endif -%}
+    </p>
   </div>
 </section>
 
-<section class="content-section">
-  <div class="container">
-    <div class="city-intro">
-      <p>Looking for <strong>seawall repair near me</strong> in {{ city }}, {{ state }}? Use the listings below to compare local seawall repair companies. Ask each provider about licensing, permits, warranty, and whether the job is repair, cap work, or replacement. Seawall repair cost depends on the site; request a written estimate rather than relying on general figures.</p>
-    </div>
-
-    {% if cityListings.length == 0 %}
-    <p class="empty-state">No listings in {{ city }}, {{ state }} yet. <a href="{{ '/get-featured/' | url }}">Suggest a company</a> or browse other cities from the state page.</p>
+{% set featureUrl = '/get-featured/?city=' + (city | slug) + '&state=' + state.toLowerCase() %}
+<div class="wrap block two-col">
+  <section id="listings" aria-labelledby="contractors">
+    {{ promo(city, featureUrl) | safe }}
+    {% if n == 0 %}
+    <p class="empty panel">No listings in {{ city }}, {{ state }} yet. <a href="{{ stateUrl }}">Browse other {{ stateLabel }} cities</a>.</p>
     {% else %}
-    <div class="listings-list">
-      {% for listing in cityListings | sort(attribute='featured', reverse=true) %}
-      <article class="listing-item">
-        <div class="listing-item-header">
-          <h3><a href="{{ ('/listing/' + listing.id + '/') | url }}">{{ listing.name }}</a></h3>
-          {% if listing.featured %}
-          <span class="featured-badge">Featured</span>
-          {% endif %}
-        </div>
-        <p class="listing-address">{% if listing.address %}{{ listing.address }}, {% endif %}{{ listing.city }}, {{ listing.state }}{% if listing.zip %} {{ listing.zip }}{% endif %}</p>
-        {% if listing.services %}
-        <p class="listing-services"><strong>Services:</strong> {{ listing.services }}</p>
-        {% endif %}
-        {% if listing.phone %}
-        <p class="listing-phone"><strong>Phone:</strong> <a href="tel:{{ listing.phone }}">{{ listing.phone }}</a></p>
-        {% endif %}
-        {% if listing.website %}
-        <p class="listing-website"><strong>Website:</strong> <a href="{{ listing.website }}" target="_blank" rel="noopener">Visit Website</a></p>
-        {% endif %}
-        {% if listing.description %}
-        <p class="listing-description">{{ listing.description }}</p>
-        {% endif %}
-        <div class="listing-actions">
-          <a href="{{ ('/listing/' + listing.id + '/') | url }}" class="btn btn-primary">View Full Details</a>
-        </div>
-      </article>
-      {% endfor %}
+    {% set sorted = cityListings | sort(false, false, 'name') | sort(true, false, 'featured') %}
+    {% set matching = sorted | selectattr('primary') %}
+    {% set related = sorted | rejectattr('primary') %}
+    {% set primaryLabel = config.copy.primaryGroupHeading | fill({ city: city, st: state, state: stateLabel }) %}
+    {% set relatedLabel = config.copy.relatedGroupHeading | fill({ city: city, st: state, state: stateLabel }) %}
+    <div class="results-toolbar">
+      {% if matching.length %}
+      <h2 id="contractors">{{ primaryLabel }} (<span data-count>{{ matching.length }}</span>)</h2>
+      {% else %}
+      <h2 id="contractors">{{ config.copy.tradeLabel | capitalize }} (<span data-count>{{ n }}</span>)</h2>
+      {% endif %}
+      {% if n > 1 and meta.services.length > 1 %}
+      <label class="filter" hidden>{{ icon('sliders') | safe }}<span class="sr-only">Filter by service</span>
+        <select id="service-filter"><option value="all">All services</option>{% for s in meta.services %}<option value="{{ s.name | slug }}">{{ s.name }} ({{ s.count }})</option>{% endfor %}</select>
+      </label>
+      {% endif %}
+    </div>
+    <p class="muted small filter-status" role="status" hidden></p>
+    {% if matching.length %}
+    <div class="group" data-group="primary" data-label="{{ config.primaryService }}">
+      <div class="cards">{% for listing in matching %}{{ card(listing, 3) | safe }}{% endfor %}</div>
     </div>
     {% endif %}
-
-    <div class="cta-box">
-      <h2>Not finding what you need?</h2>
-      <p>Help us improve our directory by suggesting a seawall repair company or claiming your listing.</p>
-      <a href="{{ '/get-featured/' | url }}" class="btn btn-secondary">Get Featured</a>
+    {% if related.length %}
+    <div class="group" data-group="related">
+      {% if matching.length %}
+      <div class="group-head"><h2>{{ relatedLabel }} (<span data-count>{{ related.length }}</span>)</h2>
+      <p class="muted small">{{ config.copy.relatedGroupNote }}</p></div>
+      {% else %}
+      <p class="muted small group-note">{{ config.copy.noPrimaryGroupNote }}</p>
+      {% endif %}
+      <div class="cards">{% for listing in related %}{{ card(listing, 3) | safe }}{% endfor %}</div>
     </div>
-  </div>
-</section>
+    {% endif %}
+    <p class="muted small sort-note">{% if matching.length and related.length %}Businesses that list {{ config.primaryService }} are shown first. {% endif %}Paid placements appear above standard listings in their group and are labeled Featured. Standard listings are alphabetical. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
+    {% endif %}
+    {% if meta and meta.nearby.length %}
+    <h2 class="nearby">{{ 'Nearby cities' if meta.nearbyByDistance else 'Other cities in ' + stateLabel }}</h2>
+    <div class="places">{% for c in meta.nearby %}<a href="{{ ('/' + state.toLowerCase() + '/' + c.slug + '/') | url }}" class="place">{{ c.name }}<span>{{ c.count }}</span></a>{% endfor %}</div>
+    {% endif %}
+  </section>
+  <aside class="sidebar">
+    {{ guide(state) | safe }}
+    {{ pitch('Marine contractor in ' + city + '?', 'See how your business could appear above standard listings in ' + city + '. Claiming your standard listing is free.', featureUrl) | safe }}
+  </aside>
+</div>
+
+<nav class="dock" aria-label="Quick actions" data-watch=".intro, .results-toolbar">{% if n > 1 and meta.services.length > 1 %}<a href="#listings" class="btn dark">{{ icon('sliders') | safe }}Filter services</a>{% else %}<a href="#listings" class="btn dark">{{ icon('search') | safe }}See {{ noun if n == 1 else nouns }}</a>{% endif %}<a href="{{ stateUrl }}" class="btn outline">Change city</a></nav>

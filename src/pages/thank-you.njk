@@ -3,35 +3,35 @@ layout: base.njk
 title: Thank You
 description: Thank you for your submission
 permalink: /thank-you/index.html
+bodyClass: thanks
 ---
-
-<section class="page-header">
-  <div class="container">
-    <h1>Thank You!</h1>
+{% from "icons.njk" import icon %}
+<section class="intro pattern">
+  <div class="wrap narrow">
+    <span class="done-mark">{{ icon('circle-check') | safe }}</span>
+    <h1 data-type="default">We’ve received your request</h1>
+    <h1 data-type="claim" hidden>We’ve received your claim.</h1>
+    <h1 data-type="featured" hidden>Your pricing request has been received.</h1>
+    <h1 data-type="listing" hidden>Your listing request has been received.</h1>
+    <p class="lede" data-type="default">Thank you for reaching out. We’ll review your submission and reply by email within 1–2 business days.</p>
+    <p class="lede" data-type="claim" hidden>We’ll review your connection to <strong data-thanks-name>the business</strong> and contact you by email within 1–2 business days.</p>
+    <p class="lede" data-type="featured" hidden>We’ll reply by email with placement options, availability and pricing for your city within 1–2 business days. Nothing has been charged.</p>
+    <p class="lede" data-type="listing" hidden>We’ll check the details and reply by email within 1–2 business days. Standard listings are free.</p>
   </div>
 </section>
-
-<section class="content-section">
-  <div class="container">
-    <div class="content-wrapper centered">
-      <div class="success-message">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
-        <h2>We've received your submission</h2>
-      </div>
-
-      <p class="lead">Thank you for reaching out. We'll review your submission and get back to you within 1-2 business days.</p>
-
-      <div class="thank-you-actions">
-        <a href="{{ '/' | url }}" class="btn btn-primary">Return to Homepage</a>
-        <a href="{{ '/about/' | url }}" class="btn btn-secondary">Learn More About Us</a>
-      </div>
-
-      {% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %}
-      <p class="text-muted">If you have any urgent questions, please email us at <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a></p>
-      {% endif %}
-    </div>
+<section class="wrap block narrow">
+  <div class="panel upsell pitch pattern" data-type="claim" hidden>
+    <p class="kicker">Optional</p>
+    <h2>Interested in more visibility in <span data-thanks-city>your city</span>?</h2>
+    <p>Preview how your business could appear above standard listings when homeowners search your area.</p>
+    <div class="actions"><a href="{{ '/get-featured/' | url }}" class="btn highlight" data-thanks-feature>{{ icon('briefcase') | safe }}Preview my featured listing</a><a href="{{ '/' | url }}" class="textlink" data-thanks-profile hidden>Return to my business profile</a></div>
+    <p class="small">You don’t need to buy anything to complete your claim.</p>
   </div>
+  <div class="actions" data-type="default featured listing">
+    <a href="{{ '/' | url }}" class="btn dark">{{ icon('search') | safe }}Back to the directory</a>
+    <a href="{{ '/get-featured/' | url }}" class="textlink" data-type="listing" hidden>How featured placement works</a>
+  </div>
+  {% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %}
+  <p class="small muted thanks-note">Questions in the meantime? Email <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a>.</p>
+  {% endif %}
 </section>

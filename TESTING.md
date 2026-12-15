@@ -22,5 +22,5 @@ Temporarily replace `listings.json` with a few real-shaped objects (include `lic
 
 - State and city pages are generated only for cities/states present in the data
 - Listing pages show services, Source, Last verified, and License when present
-- Form `_next` URLs include the configured base path
+- Form `redirect` URLs include the configured base path
 - Restore `listings.json` to `[]` before committing

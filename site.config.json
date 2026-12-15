@@ -1,5 +1,6 @@
 {
   "siteName": "Seawall Repair Pros",
+  "brand": { "name": "Seawall Repair", "accent": "Pros" },
   "serviceName": "seawall repair company",
   "servicePlural": "seawall repair companies",
   "niche": "seawall repair",
@@ -7,8 +8,17 @@
   "basePath": "",
   "description": "Find local seawall repair companies near you. Browse listings for seawall repair, construction, cap repair, riprap, bulkheads, and marine construction along coastal communities.",
   "contactEmail": "listings@seawallrepairpros.com",
-  "formSubmitProvider": "formsubmit",
-  "formSubmitUrl": "https://formsubmit.co/",
+  "forms": {
+    "provider": "web3forms",
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "719c7f75-b1b1-4771-a58f-59326b61bd06",
+    "fromName": "seawallrepairpros.com",
+    "subjects": {
+      "featured": "seawallrepairpros.com: new featured request",
+      "claim": "seawallrepairpros.com: listing claim",
+      "listing": "seawallrepairpros.com: new listing request"
+    }
+  },
   "serviceTypes": [
     "Seawall repair",
     "Seawall construction / replacement",
@@ -18,15 +28,123 @@
     "Marine construction (general)",
     "Dock work"
   ],
+  "primaryService": "seawall repair",
+  "services": [
+    { "name": "Seawall repair", "match": "seawall repair", "art": 1, "footer": true },
+    { "name": "Seawall construction", "match": "seawall construction", "art": 2 },
+    { "name": "Seawall cap repair", "match": "seawall cap repair", "art": 3 },
+    { "name": "Riprap", "match": "riprap", "art": 4 },
+    { "name": "Bulkheads", "match": "bulkheads", "art": 5 },
+    { "name": "Marine construction", "match": "marine construction", "footer": true },
+    { "name": "Dock work", "match": "dock work", "art": 6, "footer": true }
+  ],
+  "sources": {
+    "Business website (found via web search)": { "label": "Contractor websites", "profileLabel": "Contractor website" },
+    "FMCA directory": { "label": "Florida Marine Contractors Association directory", "url": "https://myfmca.org/directory/contractors/" },
+    "USACE dock builders list": { "label": "U.S. Army Corps of Engineers dock builders list" }
+  },
+  "licenseLookups": {
+    "FL": { "label": "Florida license search", "url": "https://www.myfloridalicense.com/portalsearches/VerifyLicensee?mode=0" }
+  },
+  "stateLicenseData": { "match": "myfloridalicense.com", "label": "Florida state licensing data" },
+  "copy": {
+    "heroKicker": "Free contractor directory",
+    "heroTitle": "Find seawall repair",
+    "heroAccent": "near you.",
+    "heroLede": "Compare local marine contractors by service and call them directly. No sign-up required.",
+    "searchPlaceholder": "Enter a city, ZIP code or business",
+    "searchButton": "Search contractors",
+    "contractorNoun": "contractor",
+    "contractorPlural": "contractors",
+    "tradeLabel": "marine contractors",
+    "tradeLabelSingular": "marine contractor",
+    "stateOwnerTitle": "Marine contractor in {state}?",
+    "stateOwnerText": "Find your listing or explore paid placement in the cities you serve.",
+    "previewIntro": "Showcase your seawall repairs, waterfront construction projects and the communities your business serves.",
+    "previewName": "Your Company Name",
+    "previewInitials": "YC",
+    "previewNote": "Illustrative advertising preview. Photograph shown for demonstration purposes.",
+    "advertiseBenefits": [
+      { "icon": "search", "title": "Reach a specialized audience", "text": "Your business appears alongside searches for seawall repair and marine construction services." },
+      { "icon": "phone", "title": "Keep customer relationships direct", "text": "Homeowners can call your business or visit your website without submitting a referral form." },
+      { "icon": "image", "title": "Showcase your work", "text": "Use your own project photograph, logo and introduction to distinguish your business." },
+      { "icon": "pin", "title": "Choose your market", "text": "Request placement in the eligible locations where your business operates." }
+    ],
+    "pricingSteps": [
+      { "title": "Request your options", "text": "Tell us which city you want to advertise in." },
+      { "title": "Review your placement", "text": "We’ll email you availability, pricing and placement details." },
+      { "title": "Decide whether to proceed", "text": "Review the offer before committing to anything." }
+    ],
+    "stateHeading": "Seawall repair and marine contractors in {state}",
+    "cityHeading": "Seawall repair in {city}, {st}",
+    "primaryGroupHeading": "Seawall repair contractors",
+    "relatedGroupHeading": "Other marine contractors",
+    "relatedGroupNote": "These businesses list related services. Contact them to confirm whether they handle seawall repairs.",
+    "noPrimaryGroupNote": "None of these businesses list seawall repair. Contact them to confirm whether they handle seawall repairs.",
+    "otherServices": "related marine services",
+    "servicesPlaceholder": "e.g. Seawall repair, cap repair, riprap, dock work",
+    "footerTagline": "A free directory of seawall and marine contractors.",
+    "disclosure": "{site} is an independent contractor directory. Featured listings are paid placements. We do not perform construction work or guarantee contractor qualifications.",
+    "sourcesIntro": "We compile business information from publicly available industry and contractor sources.",
+    "profileQuestions": [
+      "Do you handle the type of seawall on my property?",
+      "Do you offer separate repair and replacement estimates?",
+      "Who handles permits and inspections?"
+    ],
+    "salesKicker": "Advertise your marine construction business",
+    "salesTitle": "Get found by local waterfront homeowners.",
+    "salesLede": "Feature your marine construction business above standard listings when homeowners search for contractors in your area.",
+    "salesBenefits": [
+      "Stand out above standard listings.",
+      "Showcase your logo, projects and services.",
+      "Receive calls and website visits directly."
+    ],
+    "bannerKicker": "For marine contractors",
+    "bannerTitle": "Get your business in front of homeowners searching your area.",
+    "bannerText": "Claim your existing listing for free or explore paid placement above standard results in the cities you serve.",
+    "hireChecklist": [
+      "Ask if the crew handles your type of wall and serves your address.",
+      "Request a license number and proof of insurance.",
+      "Get a written scope covering permits, materials and warranties."
+    ],
+    "faq": [
+      { "q": "What should I ask when I call?", "a": "Describe the damage and ask if the crew handles that kind of repair in your neighborhood. Ask about site visits, water access and who handles permits." },
+      { "q": "How do I compare estimates?", "a": "Request a written scope that separates repair, cap work and full replacement. Compare materials, access costs, cleanup and warranty terms for the same scope." },
+      { "q": "How can I check a license?", "a": "Ask for the contractor’s license number and the name it was issued under. In Florida, use the <a href=\"https://www.myfloridalicense.com/portalsearches/VerifyLicensee?mode=0\">Florida license search</a> to look up the current record. Elsewhere, contact your state or county licensing office." },
+      { "q": "Does paying for placement affect listings?", "a": "A paid placement is labeled Featured. It changes visibility only. A contractor’s credentials and the quality of their work are separate questions." }
+    ],
+    "featuredFaq": [
+      { "q": "How much does featured placement cost?", "a": "Request pricing for your city and we’ll email you the current options before you make a decision. Submitting a request does not create a purchase." },
+      { "q": "Where will my business appear?", "a": "Above standard listings within the relevant service group on eligible city pages, in a labeled Featured section on eligible state pages, and above standard results when your business matches a site search. Your placement agreement lists the pages included. Every placement is labeled Featured." },
+      { "q": "Can homeowners contact me directly?", "a": "Yes. Homeowners can call your listed business number or visit your website directly. We don’t sit between you and the homeowner." },
+      { "q": "Do you guarantee calls or jobs?", "a": "No. Featured placement provides additional visibility within the directory. Calls, inquiries and booked projects are not guaranteed." },
+      { "q": "Can another contractor be featured in my city?", "a": "We’ll explain the available placement positions and how businesses are ordered before you purchase." },
+      { "q": "Can I update my existing listing without paying?", "a": "Yes. You can request access to correct your standard listing without purchasing featured placement. Claiming is free. <a href=\"/claim-listing/\">Find your listing</a>." },
+      { "q": "How long does featured placement last?", "a": "Your placement agreement will specify the start date, duration and renewal terms before you purchase." },
+      { "q": "What information can I include?", "a": "Featured listings support your business logo, a project photograph, a short introduction, listed services and direct contact information. Submitted information is reviewed before publication." },
+      { "q": "How can I measure results?", "a": "Featured contractors get a placement report covering listing views, profile visits, phone clicks and website clicks for each reporting period. Clicks show interest. They don’t confirm that a call connected or a project was booked." }
+    ]
+  },
   "colors": {
-    "primary": "#1a3a4a",
-    "primaryDark": "#122a36",
-    "secondary": "#2f6f7a",
-    "text": "#1a1a1a",
-    "textLight": "#5a6570",
-    "background": "#ffffff",
-    "backgroundAlt": "#f2f5f7",
-    "border": "#d4dde3"
+    "ink": "#092f42",
+    "night": "#062635",
+    "body": "#294958",
+    "muted": "#506974",
+    "action": "#006e67",
+    "action-dark": "#005954",
+    "accent-soft": "#8ee5d9",
+    "action-tint": "#e1f6f2",
+    "tint": "#f2f8f8",
+    "paper": "#fff",
+    "highlight": "#ffca53",
+    "highlight-hover": "#ffda7e",
+    "edge": "#d7e4e6",
+    "line": "#aec4c9"
+  },
+  "marketActivity": {
+    "enabled": false,
+    "reportingPeriod": "",
+    "markets": {}
   },
   "isDemo": false
 }

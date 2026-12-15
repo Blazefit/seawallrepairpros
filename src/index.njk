@@ -3,120 +3,110 @@ layout: base.njk
 title: Seawall Repair Near Me
 description: Find seawall repair companies near you. Search local contractors for seawall repair, construction, cap repair, riprap, bulkheads, and marine construction.
 permalink: /index.html
+bodyClass: home
 ---
-
+{% from "icons.njk" import icon %}
+{% from "panels.njk" import searchForm, sources with context %}
+{% set stats = listingsData.stats %}
+{% set topState = listingsData.topState %}
 <section class="hero">
-  <div class="container">
-    <h1>Seawall Repair Near Me</h1>
-    <p class="hero-subtitle">{{ config.description }}</p>
-
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search by name, city, state, or ZIP code..." aria-label="Search">
-      <button type="button" id="searchBtn" aria-label="Search">Search</button>
-    </div>
-
-    <div id="searchResults" class="search-results" style="display: none;"></div>
-  </div>
-</section>
-
-<section class="intro-section">
-  <div class="container">
-    <div class="intro-grid">
-      <div>
-        <h2>Find a seawall repair company</h2>
-        <p>Search this directory for seawall repair near you by city or ZIP. Listings focus on {{ config.niche }}, plus related work such as cap repair, riprap, bulkheads, and dock work when a company offers those services. Common searches include Cape Coral, Tampa, and Fort Lauderdale.</p>
-      </div>
-      <div>
-        <h2>About seawall repair cost</h2>
-        <p>Seawall repair cost varies by wall length, material, water access, and whether work is patch repair, cap work, or full replacement. Ask for a written scope and warranty. We do not publish prices here because quotes differ by job and site conditions.</p>
-      </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker overline">{{ config.copy.heroKicker }}</p>
+      <h1>{{ config.copy.heroTitle }}<br><span class="accent">{{ config.copy.heroAccent }}</span></h1>
+      <p class="lede">{{ config.copy.heroLede }}</p>
+      {{ searchForm('search', 'Search by city, state, ZIP code, company or service', config.copy.searchPlaceholder, true, config.copy.searchButton) | safe }}
+      {% if listingsData.topCities.length %}
+      <div class="try"><span>Browse cities</span>{% for c in listingsData.topCities %}<a href="{{ ('/' + c.state.toLowerCase() + '/' + c.slug + '/') | url }}">{{ c.name }}</a>{% endfor %}</div>
+      {% endif %}
+      <noscript><p>Search requires JavaScript. <a href="#states">Browse by state</a> instead.</p></noscript>
     </div>
   </div>
 </section>
 
-{% if config.serviceTypes and config.serviceTypes.length %}
-<section class="services-section">
-  <div class="container">
-    <h2>Common service types</h2>
-    <p class="section-lead">Companies in this niche often offer some or all of the following. Each listing shows the services we know about for that business.</p>
-    <ul class="service-type-list">
-      {% for service in config.serviceTypes %}
-      <li>{{ service }}</li>
-      {% endfor %}
-    </ul>
+<section class="wrap block results" aria-labelledby="result-title" data-primary="{{ config.primaryService }}" hidden>
+  <div class="section-head"><h2 id="result-title" tabindex="-1">Search results</h2><a href="{{ '/' | url }}" class="textlink">Clear search</a></div>
+  <p class="muted" id="result-count" role="status"></p>
+  <div id="result-links" class="result-links" hidden></div>
+  <div id="matches" class="cards"></div>
+  <button class="btn outline" id="more" type="button" hidden>Show more results</button>
+  <p class="other-states">Not finding your area? <a href="#states">Browse all {{ stats.states }} states</a>.</p>
+  <template id="hit">
+    <article class="card"><div class="card-body"><p class="paid" data-featured hidden>Featured · Paid placement</p>
+      <div class="id-block"><span class="mono" aria-hidden="true" data-initials></span><div><h3 class="card-title"><a data-name></a></h3>
+      <p class="address">{{ icon('pin') | safe }}<span data-address></span></p></div></div>
+      <p class="card-intro" data-intro hidden></p>
+      <ul class="tags" aria-label="Listed services"></ul>
+      <div class="card-actions"><a class="btn action call" data-phone data-track="phone">{{ icon('phone') | safe }}<span></span></a><a class="btn outline" data-profile data-track="profile">View profile</a><a class="btn outline" data-website data-track="website" target="_blank" rel="noopener">{{ icon('globe') | safe }}Website</a></div>
+    </div></article>
+  </template>
+</section>
+
+{% if stats.listings > 0 %}
+<section class="trust" aria-label="Directory facts">
+  <div class="wrap">
+    <div class="benefit"><span class="symbol">{{ icon('map') | safe }}</span><div><strong>{{ stats.listings | plural('contractor listing') }}</strong><p>Across {{ stats.cities | plural('city', 'cities') }} and {{ stats.states | plural('state') }}</p></div></div>
+    <div class="benefit"><span class="symbol">{{ icon('phone') | safe }}</span><div><strong>Contact businesses directly</strong><p>Call or visit their websites</p></div></div>
+    <div class="benefit"><span class="symbol">{{ icon('search') | safe }}</span><div><strong>Free to search</strong><p>No account or referral form required</p></div></div>
   </div>
 </section>
 {% endif %}
 
-<section class="featured-section">
-  <div class="container">
-    <h2>Featured {{ config.servicePlural }}</h2>
-    {% set featuredListings = listingsData.listings | selectattr('featured') | list %}
-    {% if featuredListings.length > 0 %}
-    <div class="listings-grid">
-      {% for listing in featuredListings %}
-        <article class="listing-card">
-          <div class="listing-header">
-            <h3><a href="{{ ('/listing/' + listing.id + '/') | url }}">{{ listing.name }}</a></h3>
-            <span class="featured-badge">Featured</span>
-          </div>
-          <p class="listing-location">{{ listing.city }}, {{ listing.state }} {{ listing.zip }}</p>
-          {% if listing.services %}
-          <p class="listing-services">{{ listing.services }}</p>
-          {% endif %}
-          {% if listing.phone %}
-          <p class="listing-phone"><strong>Phone:</strong> {{ listing.phone }}</p>
-          {% endif %}
-          <a href="{{ ('/listing/' + listing.id + '/') | url }}" class="btn btn-primary">View Details</a>
-        </article>
+{% set artServices = config.services | selectattr('art') %}
+{% if artServices.length %}
+<section class="block wrap discovery home-services" id="services">
+  <div class="section-head"><h2>Browse by service</h2>{% if topState %}<a href="{{ ('/' + topState.slug + '/') | url }}" class="textlink">Browse {{ topState.name }} cities</a>{% endif %}</div>
+  <div class="services">{% for s in artServices %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" class="service"><span class="illustration art-{{ s.art }}" aria-hidden="true"></span><span>{{ s.name }}</span></a>{% endfor %}</div>
+  <p class="small muted">Services reflect the published sources for each listing. {% for s in config.services | rejectattr('art') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}">See all {{ s.name | lower }} listings</a> or {% endfor %}<a href="#states">choose a state</a>.</p>
+</section>
+{% endif %}
+
+<section class="block wrap home-states" id="states">
+  <div class="section-head"><h2>Browse by state</h2>{% if stats.listings > 0 %}<span class="muted">{{ stats.listings | plural('listing') }} across {{ stats.states | plural('state') }}</span>{% endif %}</div>
+  {% if stats.listings == 0 %}
+  <p class="empty panel">Listings are being added. Check back soon, or <a href="{{ '/claim-listing/#add' | url }}">ask to add your company</a>.</p>
+  {% else %}
+  {% if topState and stats.states > 1 %}
+  <div class="state-feature">
+    <div class="state-feature-text"><span class="symbol">{{ icon('map') | safe }}</span>
+    <div><strong>{{ topState.name }}</strong><span>{{ topState.count | plural('contractor listing') }} across {{ topState.cities.length | plural('city', 'cities') }}</span></div></div>
+    <div class="state-feature-links">
+      <a href="{{ ('/' + topState.slug + '/') | url }}" class="textlink">Browse {{ topState.name }} contractors{{ icon('arrow') | safe }}</a>
+      <p>{% for c in (topState.cities | sort(true, false, 'count')).slice(0, 3) %}<a href="{{ ('/' + topState.slug + '/' + c.slug + '/') | url }}">{{ c.name }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}</p>
+    </div>
+  </div>
+  {% endif %}
+  <div class="places">{% for st in listingsData.statesSorted %}<a href="{{ ('/' + st.slug + '/') | url }}" class="place{% if topState and st.code == topState.code %} top{% endif %}" data-code="{{ st.code }}">{{ st.name }}<span>{{ st.count }}</span></a>{% endfor %}</div>
+  {% endif %}
+</section>
+
+<section class="sell pattern"><div class="wrap flex">
+  <div><p class="kicker">{{ config.copy.bannerKicker }}</p><h2>{{ config.copy.bannerTitle }}</h2>
+  <p>{{ config.copy.bannerText }}</p></div>
+  <div class="actions"><a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Explore featured placement</a><a href="{{ '/claim-listing/' | url }}" class="btn ghost">Find my listing</a></div>
+</div></section>
+
+<section class="soft discovery" id="how">
+  <div class="wrap block split">
+    <div><p class="kicker">For homeowners</p><h2>How it works</h2>
+    <p class="description">Search for a contractor, check the services listed and call the business to discuss your property.</p>
+    <a href="#search" class="btn highlight">{{ icon('search') | safe }}Find a contractor</a></div>
+    <div>
+      {% for item in config.copy.faq %}
+      <details class="question"><summary>{{ item.q }}</summary><p>{{ item.a | safe }}</p></details>
       {% endfor %}
     </div>
-    {% elif listingsData.listings.length == 0 %}
-    <p class="empty-state">Listings are being added. Use Get Featured to request inclusion, or check back soon for seawall repair companies in your area.</p>
-    {% else %}
-    <p class="empty-state">No featured listings right now. Browse by state below or search for a seawall repair company near you.</p>
-    {% endif %}
   </div>
 </section>
 
-<section class="know-section">
-  <div class="container">
-    <h2>What to know before hiring</h2>
-    <ul class="know-list">
-      <li>Ask whether the company is <strong>licensed</strong> for marine or contractor work in your state, and request the license number.</li>
-      <li>Confirm which <strong>permits</strong> are required for your site (local, county, or coastal) and who pulls them.</li>
-      <li>Request a written scope covering materials, access from land or water, and any warranty on labor and materials.</li>
-      <li>Clarify whether the bid is repair, cap work, riprap, or full seawall replacement—scopes differ widely.</li>
-    </ul>
+{% if stats.listings > 0 %}
+<section class="block wrap" id="sources">
+  <div class="sources-block">
+    <div><p class="kicker">{{ icon('license') | safe }}Transparency</p><h2>Where our listings come from</h2></div>
+    <div class="prose">{{ sources(stats) | safe }}</div>
   </div>
 </section>
+{% endif %}
 
-<section class="browse-section">
-  <div class="container">
-    <h2>Browse by State</h2>
-    {% if listingsData.listings.length == 0 %}
-    <p class="empty-state">No state pages yet. When listings are published, you will be able to browse seawall repair companies by state and city.</p>
-    {% else %}
-    <div class="state-grid">
-      {% for state, stateListings in listingsData.listingsByState %}
-      <a href="{{ ('/' + state.toLowerCase() + '/') | url }}" class="state-card">
-        <h3>{{ state }}</h3>
-        <p>{{ stateListings.length }} listing{% if stateListings.length != 1 %}s{% endif %}</p>
-      </a>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </div>
-</section>
-
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-box">
-      <h2>List Your Seawall Repair Business</h2>
-      <p>Get featured in our directory and reach property owners searching for seawall repair near them.</p>
-      <a href="{{ '/get-featured/' | url }}" class="btn btn-secondary">Get Featured Today</a>
-    </div>
-  </div>
-</section>
-
-<script src="{{ '/js/search.js' | url }}"></script>
+<nav class="dock" aria-label="Quick actions" data-watch=".search-box"><a href="#search" class="btn highlight">{{ icon('search') | safe }}Find contractors</a><a href="{{ '/get-featured/' | url }}" class="btn outline">Get featured</a></nav>
+<script src="{{ '/js/search.js' | url }}" defer></script>

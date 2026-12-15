@@ -7,6 +7,7 @@ const { execSync } = require('child_process');
 console.log('Building directory site...\n');
 
 const config = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
+const stateNames = require('./src/_data/stateNames.js');
 const listings = JSON.parse(fs.readFileSync('listings.json', 'utf8'));
 
 if (!Array.isArray(listings)) {
@@ -51,7 +52,7 @@ function capitalize(str) {
 }
 
 function removeGeneratedPages() {
-  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk']);
+  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md']);
 
   fs.readdirSync(pagesDir, { withFileTypes: true }).forEach(entry => {
     if (keep.has(entry.name)) return;
@@ -83,9 +84,155 @@ const services = listingServices.length > 0
 
 console.log(`Processing ${listings.length} listings across ${Object.keys(listingsByState).length} states`);
 
+const copy = config.copy || {};
+const contractorNoun = copy.contractorNoun || 'listing';
+const contractorPlural = copy.contractorPlural || 'listings';
+const primaryService = String(config.primaryService || '').toLowerCase();
+const configuredServices = config.services || [];
+
+function plural(n, noun, pluralNoun) {
+  return `${n} ${n === 1 ? noun : (pluralNoun || noun + 's')}`;
+}
+
+function titleCase(str) {
+  return String(str || '').replace(/\b[a-z]/g, c => c.toUpperCase());
+}
+
+function stateName(code) {
+  return stateNames[code] || code;
+}
+
+// Canonical display names in config order, so filters and tags read the same everywhere.
+function serviceList(listing) {
+  const raw = (Array.isArray(listing.services) ? listing.services : String(listing.services || '').split(','))
+    .map(s => String(s || '').trim().toLowerCase())
+    .filter(Boolean);
+  const known = configuredServices.filter(s => raw.includes(String(s.match || s.name).toLowerCase())).map(s => s.name);
+  const knownMatches = configuredServices.map(s => String(s.match || s.name).toLowerCase());
+  const extra = raw.filter(s => !knownMatches.includes(s)).map(capitalize);
+  return [...known, ...extra];
+}
+
+function offersPrimary(listing) {
+  return !!primaryService && listing.serviceList.some(s => s.toLowerCase() === primaryService);
+}
+
+const sourceConfig = config.sources || {};
+
+listings.forEach(listing => {
+  listing.serviceList = serviceList(listing);
+  listing.stateName = stateName(listing.state);
+  listing.citySlug = sanitizeForFilename(listing.city);
+  listing.primary = offersPrimary(listing);
+  if (listing.source) {
+    const info = sourceConfig[listing.source] || {};
+    listing.sourceLabel = info.profileLabel || info.label || listing.source;
+  }
+});
+
+function distanceKm(a, b) {
+  const rad = d => d * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+
+const cityMeta = {};
+Object.entries(listingsByCity).forEach(([key, cityListings]) => {
+  const [state, city] = key.split('|');
+  const located = cityListings.filter(l => typeof l.lat === 'number' && typeof l.lng === 'number');
+  cityMeta[key] = {
+    state,
+    city,
+    slug: sanitizeForFilename(city),
+    count: cityListings.length,
+    primaryCount: cityListings.filter(offersPrimary).length,
+    services: configuredServices
+      .map(s => ({ name: s.name, count: cityListings.filter(l => l.serviceList.includes(s.name)).length }))
+      .filter(s => s.count > 0),
+    geo: located.length
+      ? { lat: located.reduce((t, l) => t + l.lat, 0) / located.length, lng: located.reduce((t, l) => t + l.lng, 0) / located.length }
+      : null
+  };
+});
+
+Object.values(cityMeta).forEach(meta => {
+  const others = Object.values(cityMeta).filter(m => m.state === meta.state && m.city !== meta.city);
+  const located = meta.geo ? others.filter(m => m.geo) : [];
+  meta.nearbyByDistance = located.length > 0;
+  const picked = meta.nearbyByDistance
+    ? located.sort((a, b) => distanceKm(meta.geo, a.geo) - distanceKm(meta.geo, b.geo))
+    : others.sort((a, b) => b.count - a.count || a.city.localeCompare(b.city));
+  meta.nearby = picked.slice(0, 6).map(m => ({ name: m.city, slug: m.slug, count: m.count }));
+});
+
+const stateMeta = {};
+Object.entries(listingsByState).forEach(([state, stateListings]) => {
+  const cities = [...new Set(stateListings.map(l => l.city))].sort();
+  stateMeta[state] = {
+    code: state,
+    name: stateName(state),
+    slug: state.toLowerCase(),
+    count: stateListings.length,
+    primaryCount: stateListings.filter(offersPrimary).length,
+    services: configuredServices
+      .map(s => ({ name: s.name, slug: sanitizeForFilename(s.name), count: stateListings.filter(l => l.serviceList.includes(s.name)).length }))
+      .filter(s => s.count > 0),
+    cities: cities.map(city => {
+      const meta = cityMeta[`${state}|${city}`];
+      return {
+        name: city,
+        slug: sanitizeForFilename(city),
+        count: meta.count,
+        serviceCounts: Object.fromEntries(meta.services.map(s => [sanitizeForFilename(s.name), s.count]))
+      };
+    })
+  };
+});
+
+const statesSorted = Object.values(stateMeta).sort((a, b) => a.name.localeCompare(b.name));
+const topState = [...statesSorted].sort((a, b) => b.count - a.count)[0] || null;
+const topCities = Object.values(cityMeta)
+  .sort((a, b) => b.count - a.count || a.city.localeCompare(b.city))
+  .slice(0, 3)
+  .map(m => ({ name: m.city, state: m.state, slug: m.slug, count: m.count }));
+
+const sourceCounts = {};
+listings.forEach(l => {
+  if (l.source) sourceCounts[l.source] = (sourceCounts[l.source] || 0) + 1;
+});
+const sourceList = Object.entries(sourceCounts)
+  .sort((a, b) => b[1] - a[1])
+  .map(([name, count]) => {
+    const info = sourceConfig[name] || {};
+    const sample = listings.find(l => l.source === name && l.source_url);
+    const isWebsite = info.profileLabel && !info.url;
+    return { name, label: info.label || name, url: info.url || (!isWebsite && sample ? sample.source_url : ''), count };
+  });
+const licenseDataMatch = config.stateLicenseData && config.stateLicenseData.match;
+const lastUpdated = listings.map(l => l.last_verified).filter(Boolean).sort().pop() || '';
+
+const stats = {
+  listings: listings.length,
+  states: Object.keys(listingsByState).length,
+  cities: Object.keys(listingsByCity).length,
+  licensed: listings.filter(l => l.license).length,
+  stateLicenseLinks: licenseDataMatch
+    ? listings.filter(l => l.license && String(l.license_source_url || '').includes(licenseDataMatch)).length
+    : 0,
+  featured: listings.filter(l => l.featured).length,
+  lastUpdated,
+  sources: sourceCounts,
+  sourceList
+};
+
 fs.writeFileSync(
   path.join(srcDir, 'listings-data.json'),
-  JSON.stringify({ listings, listingsByState, listingsByCity, services, config }, null, 2)
+  JSON.stringify({
+    listings, listingsByState, listingsByCity, services, config,
+    stats, stateMeta, statesSorted, cityMeta, topState, topCities
+  }, null, 2)
 );
 
 const searchIndex = listings.map(l => ({
@@ -93,8 +240,14 @@ const searchIndex = listings.map(l => ({
   name: l.name,
   city: l.city,
   state: l.state,
+  stateName: l.stateName,
+  citySlug: l.citySlug,
   zip: l.zip || '',
-  services: Array.isArray(l.services) ? l.services.join(', ') : (l.services || ''),
+  phone: l.phone || '',
+  website: l.website || '',
+  services: l.serviceList.join(', '),
+  primary: l.primary,
+  description: l.description ? String(l.description).slice(0, 240) : '',
   featured: !!l.featured
 }));
 
@@ -115,8 +268,8 @@ Object.keys(listingsByState).forEach(state => {
 layout: state.njk
 state: ${yamlQuote(state)}
 cities: ${JSON.stringify(citiesInState)}
-title: ${yamlQuote(`${capitalize(config.servicePlural)} in ${state}`)}
-description: ${yamlQuote(`Find trusted ${config.servicePlural} in ${state}. Browse our directory of ${stateListings.length} ${config.serviceName} companies.`)}
+title: ${yamlQuote(`${stateName(state)} ${titleCase(config.servicePlural)} by City`)}
+description: ${yamlQuote(`Browse ${plural(stateListings.length, 'listing')} in ${plural(citiesInState.length, `${stateName(state)} city`, `${stateName(state)} cities`)}. Compare ${config.servicePlural} by service and call them directly.`)}
 permalink: /${stateSlug}/index.html
 ---`;
 
@@ -128,13 +281,21 @@ permalink: /${stateSlug}/index.html
     const citySlug = sanitizeForFilename(city);
     const cityDir = path.join(stateDir, citySlug);
     fs.mkdirSync(cityDir, { recursive: true });
+    const primaryCount = cityMeta[key].primaryCount;
+    let primaryNote = '';
+    if (primaryService && primaryCount > 0) {
+      if (cityListings.length === 1) primaryNote = ` It lists ${primaryService}.`;
+      else if (primaryCount === cityListings.length) primaryNote = ` All list ${primaryService}.`;
+      else if (primaryCount === 1) primaryNote = ` One lists ${primaryService}.`;
+      else primaryNote = ` ${primaryCount} list ${primaryService}.`;
+    }
 
     const cityPageContent = `---
 layout: city.njk
 state: ${yamlQuote(state)}
 city: ${yamlQuote(city)}
-title: ${yamlQuote(`Seawall repair ${city} ${state} | ${config.servicePlural}`)}
-description: ${yamlQuote(`Looking for seawall repair near me in ${city}, ${state}? Compare local seawall repair companies and services. ${cityListings.length} listing${cityListings.length === 1 ? '' : 's'} available.`)}
+title: ${yamlQuote(`${titleCase(config.niche)} in ${city}, ${state}`)}
+description: ${yamlQuote(`Compare ${plural(cityListings.length, `${city} ${contractorNoun}`, `${city} ${contractorPlural}`)} by service.${primaryNote} View business details, call directly and check license information.`)}
 permalink: /${stateSlug}/${citySlug}/index.html
 ---`;
 
@@ -147,11 +308,16 @@ if (listings.length > 0) {
   fs.mkdirSync(listingPagesDir, { recursive: true });
 
   listings.forEach(listing => {
-    const desc = (listing.description || `${listing.name} in ${listing.city}, ${listing.state}`).substring(0, 155);
+    const fallback = [
+      `${listing.name} in ${listing.city}, ${listing.state}.`,
+      listing.serviceList.length ? `Listed services: ${listing.serviceList.join(', ').toLowerCase()}.` : '',
+      listing.phone ? `Call ${listing.phone}.` : ''
+    ].filter(Boolean).join(' ');
+    const desc = (listing.description || fallback).substring(0, 155);
     const listingPageContent = `---
 layout: listing.njk
 listingId: ${yamlQuote(listing.id)}
-title: ${yamlQuote(`${listing.name} - ${listing.city}, ${listing.state}`)}
+title: ${yamlQuote(`${listing.name} in ${listing.city}, ${listing.state}`)}
 description: ${yamlQuote(desc)}
 permalink: /listing/${listing.id}/index.html
 ---`;
@@ -172,6 +338,9 @@ try {
     '/',
     '/about/',
     '/get-featured/',
+    '/claim-listing/',
+    '/privacy/',
+    '/terms/',
     ...Object.keys(listingsByState).map(state => `/${state.toLowerCase()}/`),
     ...Object.keys(listingsByCity).map(key => {
       const [state, city] = key.split('|');

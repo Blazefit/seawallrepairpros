@@ -1,8 +1,13 @@
 ---
 layout: base.njk
+bodyClass: state
 ---
-
+{% from "icons.njk" import icon %}
+{% from "listing-card.njk" import card with context %}
+{% from "panels.njk" import guide, pitch, searchForm with context %}
 {% set stateListings = listingsData.listingsByState[state] or [] %}
+{% set meta = listingsData.stateMeta[state] %}
+{% set stateLabel = state | stateName %}
 
 <script type="application/ld+json">
 {
@@ -47,57 +52,90 @@ layout: base.njk
 }
 </script>
 
-<section class="page-header">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ '/' | url }}">Home</a> / <span aria-current="page">{{ state }}</span>
-    </nav>
-    <h1>{{ config.servicePlural | capitalize }} in {{ state }}</h1>
-    <p>{{ stateListings.length }} {{ config.serviceName }}{% if stateListings.length != 1 %}s{% endif %} in {{ state }}</p>
-  </div>
-</section>
-
-<section class="content-section">
-  <div class="container">
-    {% if stateListings.length == 0 %}
-    <p class="empty-state">No listings in {{ state }} yet. <a href="{{ '/get-featured/' | url }}">Get featured</a> to add a seawall repair company.</p>
+<section class="intro pattern">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ stateLabel }}</span></nav>
+    <h1>{{ config.copy.stateHeading | fill({ state: stateLabel, st: state }) }}</h1>
+    {% if stateListings.length %}
+    <p class="lede">{{ stateListings.length | plural(config.copy.contractorNoun, config.copy.contractorPlural) }} in {{ meta.cities.length | plural('city', 'cities') }}.
+      {%- if config.primaryService and meta.primaryCount %} {{ meta.primaryCount | plural('listing') }} {{ 'includes' if meta.primaryCount == 1 else 'include' }} {{ config.primaryService }}.{% endif %}</p>
+    {{ searchForm('city-search', 'Filter cities or find a contractor by ZIP code', 'Enter a city or ZIP code') | safe }}
+    {% if meta.services.length > 1 %}
+    <div class="service-filters" role="group" aria-label="Filter cities by service" hidden>
+      <button type="button" aria-pressed="true" data-service="all">All services</button>
+      {% for s in meta.services %}<button type="button" aria-pressed="false" data-service="{{ s.slug }}">{{ s.name }} <span class="count">{{ s.count }}</span></button>{% endfor %}
+    </div>
+    <label class="filter service-select" hidden>{{ icon('sliders') | safe }}<span class="sr-only">Filter cities by service</span>
+      <select id="state-service"><option value="all">All services ({{ stateListings.length }})</option>{% for s in meta.services %}<option value="{{ s.slug }}">{{ s.name }} ({{ s.count }})</option>{% endfor %}</select>
+    </label>
+    {% endif %}
     {% else %}
-    <h2>Cities in {{ state }}</h2>
-    <div class="city-list">
-      {% for city in cities %}
-      {% set citySlug = city | lower | replace(' ', '-') | replace('.', '') | replace(',', '') %}
-      <a href="{{ ('/' + state.toLowerCase() + '/' + citySlug + '/') | url }}" class="city-link">
-        {{ city }}
-        {% set key = state + '|' + city %}
-        ({{ listingsData.listingsByCity[key].length }})
-      </a>
-      {% endfor %}
-    </div>
-
-    <h2>All Listings in {{ state }}</h2>
-    <div class="listings-list">
-      {% for listing in stateListings | sort(attribute='featured', reverse=true) %}
-      <article class="listing-item">
-        <div class="listing-item-header">
-          <h3><a href="{{ ('/listing/' + listing.id + '/') | url }}">{{ listing.name }}</a></h3>
-          {% if listing.featured %}
-          <span class="featured-badge">Featured</span>
-          {% endif %}
-        </div>
-        <p class="listing-location">{{ listing.city }}, {{ listing.state }} {{ listing.zip }}</p>
-        {% if listing.services %}
-        <p class="listing-services">{{ listing.services }}</p>
-        {% endif %}
-        {% if listing.phone %}
-        <p class="listing-phone"><strong>Phone:</strong> {{ listing.phone }}</p>
-        {% endif %}
-        {% if listing.description %}
-        <p class="listing-excerpt">{{ listing.description | truncate(150) }}</p>
-        {% endif %}
-        <a href="{{ ('/listing/' + listing.id + '/') | url }}" class="btn btn-sm">View Details</a>
-      </article>
-      {% endfor %}
-    </div>
+    <p class="lede">No listings in {{ stateLabel }} yet.</p>
     {% endif %}
   </div>
 </section>
+
+<div class="wrap block two-col">
+  <section>
+    {% if stateListings.length == 0 %}
+    <p class="empty panel">No listings in {{ stateLabel }} yet. <a href="{{ '/get-featured/' | url }}">Ask to add a company</a> or <a href="{{ '/#states' | url }}">browse other states</a>.</p>
+    {% else %}
+    {% set featuredHere = stateListings | selectattr('featured') | sort(false, false, 'name') %}
+    {% if featuredHere.length and stateListings.length > 12 %}
+    <div class="group">
+      <div class="group-head"><h2>Featured in {{ stateLabel }}</h2><p class="muted small">Paid placements, labeled Featured.</p></div>
+      <div class="cards">{% for listing in featuredHere %}{{ card(listing) | safe }}{% endfor %}</div>
+    </div>
+    {% endif %}
+    {% set topCities = [] %}
+    {% for c in (meta.cities | sort(true, false, 'count')).slice(0, 6) %}{% if c.count > 1 and topCities.push(c) %}{% endif %}{% endfor %}
+    {% set ownerLink %}
+    <aside class="state-owner-link" aria-label="For contractors">
+      <strong>{{ config.copy.stateOwnerTitle | fill({ state: stateLabel }) }}</strong>
+      <p>{{ config.copy.stateOwnerText }}</p>
+      <p class="links"><a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing{{ icon('arrow') | safe }}</a><a href="{{ ('/get-featured/?state=' + state | lower) | url }}" class="textlink">Explore placement{{ icon('arrow') | safe }}</a></p>
+    </aside>
+    {% endset %}
+    {% set showTop = meta.cities.length >= 10 and topCities.length >= 3 %}
+    {% if showTop %}
+    <div class="group" id="top-cities">
+      <div class="group-head"><h2>{{ stateLabel }} cities with the most listings</h2></div>
+      <div class="places top-places">{% for c in topCities %}<a href="{{ ('/' + meta.slug + '/' + c.slug + '/') | url }}" class="place top">{{ c.name }}<span>{{ c.count | plural('listing') }}</span></a>{% endfor %}</div>
+    </div>
+    {{ ownerLink | safe }}
+    {% endif %}
+    <div class="section-head"><h2 id="all-cities">{% if meta.cities.length == 1 %}1 listed {{ stateLabel }} city{% else %}All {{ meta.cities.length }} listed {{ stateLabel }} cities{% endif %}</h2><span class="sr-only" role="status" id="city-count">{{ meta.cities.length | plural('city', 'cities') }}</span></div>
+    {% set letters = [] %}
+    {% for c in meta.cities %}{% set first = c.name | first | upper %}{% if first not in letters and letters.push(first) %}{% endif %}{% endfor %}
+    {% if meta.cities.length >= 20 %}
+    <nav class="alpha" aria-label="Jump to cities by letter">{% for l in letters %}<a href="#letter-{{ l }}">{{ l }}</a>{% endfor %}</nav>
+    <label class="filter letter-select" hidden><span>Jump to</span>
+      <select id="letter-jump"><option value="">Letter</option>{% for l in letters %}<option value="letter-{{ l }}">{{ l }}</option>{% endfor %}</select>
+    </label>
+    {% endif %}
+    {% set seen = [] %}
+    <div class="places city-directory">{% for c in meta.cities %}{% set first = c.name | first | upper %}<a href="{{ ('/' + meta.slug + '/' + c.slug + '/') | url }}" class="place" data-town="{{ c.name }}" data-count="{{ c.count }}" data-counts='{{ c.serviceCounts | dump }}'{% if first not in seen and seen.push(first) %} id="letter-{{ first }}"{% endif %}>{{ c.name }}<span>{{ c.count }}</span></a>{% endfor %}</div>
+    <p class="empty panel" hidden>No matching city. Try a different spelling, or press Search to check company names and ZIP codes.</p>
+    <p class="small muted">Counts include related services. Check each listing for the specific work you need. <a href="{{ '/about/#sources' | url }}">View sources</a>.</p>
+    {% if not showTop %}{{ ownerLink | safe }}{% endif %}
+
+    {% if stateListings.length <= 12 %}
+    <h2 class="nearby">{{ config.copy.contractorPlural | capitalize }} in {{ stateLabel }}</h2>
+    {% set sorted = stateListings | sort(false, false, 'name') %}
+    <div class="cards">
+      {% set standard = sorted | rejectattr('featured') %}
+      {% for listing in (sorted | selectattr('featured')).concat(standard | selectattr('primary'), standard | rejectattr('primary')) %}
+      {{ card(listing) | safe }}
+      {% endfor %}
+    </div>
+    <p class="muted small sort-note">Featured placements first, then businesses that list {{ config.primaryService }}, then related services. Alphabetical within each group.</p>
+    {% endif %}
+    {% endif %}
+  </section>
+  <aside class="sidebar">
+    {{ guide(state) | safe }}
+    {{ pitch('Marine contractor in ' + stateLabel + '?', 'See how your business could appear above standard listings in the cities you serve. Claiming your standard listing is free.', '/get-featured/?state=' + state.toLowerCase()) | safe }}
+  </aside>
+</div>
+
+<nav class="dock" aria-label="Quick actions" data-watch=".search-box"><a href="#city-search" class="btn dark">{{ icon('search') | safe }}Find a city</a><a href="{{ '/get-featured/' | url }}" class="btn outline">Get featured</a></nav>

@@ -1,25 +1,25 @@
+{% from "icons.njk" import icon %}
+{%- set topState = listingsData.topState -%}
+{%- set topCity = listingsData.topCities[0] if listingsData.topCities and listingsData.topCities.length else null -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ title }} | {{ config.siteName }}</title>
   <meta name="description" content="{{ description or config.description }}">
   <link rel="canonical" href="{{ page.url | absoluteUrl }}">
   <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/dm-700.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+  {% if config.colors %}
   <style>
     :root {
-      --primary: {{ config.colors.primary }};
-      --primary-dark: {{ config.colors.primaryDark }};
-      --secondary: {{ config.colors.secondary }};
-      --text: {{ config.colors.text }};
-      --text-light: {{ config.colors.textLight }};
-      --background: {{ config.colors.background }};
-      --background-alt: {{ config.colors.backgroundAlt }};
-      --border: {{ config.colors.border }};
+      {% for key, value in config.colors %}--{{ key }}: {{ value }};
+      {% endfor %}
     }
   </style>
+  {% endif %}
 
   {% if schema %}
   <script type="application/ld+json">
@@ -43,56 +43,68 @@
     }
   }
   </script>
+  <script src="{{ '/js/site.js' | url }}" defer></script>
 </head>
-<body data-base-path="{{ config.basePath or '' }}">
-  <header class="site-header">
-    <div class="container">
-      <nav class="nav">
-        <a href="{{ '/' | url }}" class="logo">{{ config.siteName }}</a>
-        {% if config.isDemo %}
-        <span class="demo-badge">Demo Site</span>
-        {% endif %}
-        <ul class="nav-links">
-          <li><a href="{{ '/' | url }}">Home</a></li>
-          <li><a href="{{ '/about/' | url }}">About</a></li>
-          <li><a href="{{ '/get-featured/' | url }}" class="cta-link">Get Featured</a></li>
-        </ul>
+<body class="{{ bodyClass or 'page' }}" data-base-path="{{ config.basePath or '' }}" data-contact="{{ config.contactEmail }}">
+<a href="#main" class="skip">Skip to content</a>
+{% if config.isDemo %}<p class="demo-badge">Demo site</p>{% endif %}
+<header class="masthead">
+  <div class="wrap bar">
+    <a href="{{ '/' | url }}" class="brand"><span class="mark" aria-hidden="true"></span><span>{{ config.brand.name }} <b>{{ config.brand.accent }}</b></span></a>
+    <nav aria-label="Main" class="desktop-links">
+      <a href="{{ '/#search' | url }}">Find contractors</a>
+      <a href="{{ '/#states' | url }}">Browse states</a>
+      <a href="{{ '/#how' | url }}">How it works</a>
+      <a href="{{ '/claim-listing/' | url }}" class="for-pros">Claim listing</a>
+    </nav>
+    <a href="{{ '#request' if bodyClass == 'featured' else ('/get-featured/' | url) }}" class="btn highlight head-cta">{{ icon('briefcase') | safe }}Get featured</a>
+    <details class="mobile-nav"><summary aria-label="Navigation menu">{{ icon('menu') | safe }}{{ icon('close') | safe }}</summary>
+      <nav aria-label="Mobile">
+        <a href="{{ '/#search' | url }}">Find contractors</a>
+        <a href="{{ '/#services' | url }}">Browse by service</a>
+        <a href="{{ '/#states' | url }}">Browse by state</a>
+        <a href="{{ '/#how' | url }}">How it works</a>
+        <div class="pro-links"><p class="kicker">For contractors</p>
+          <a href="{{ '/claim-listing/' | url }}">{{ icon('user') | safe }}Claim my listing</a>
+          <a href="{{ '/get-featured/' | url }}">{{ icon('briefcase') | safe }}Get featured</a>
+        </div>
+        <a href="{{ '/about/' | url }}">About the directory</a>
+        <a href="mailto:{{ config.contactEmail }}">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+{{ content | safe }}
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div><a href="{{ '/' | url }}" class="brand"><span class="mark" aria-hidden="true"></span><span>{{ config.brand.name }} <b>{{ config.brand.accent }}</b></span></a><p>{{ config.copy.footerTagline }}</p></div>
+      <nav aria-label="Find contractors"><strong>Find contractors</strong>
+        <a href="{{ '/#states' | url }}">Browse states</a>
+        {% if topState %}<a href="{{ ('/' + topState.slug + '/') | url }}">{{ topState.name }} directory</a>{% endif %}
+        {% for s in config.services | selectattr('footer') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}">{{ s.name }}</a>{% endfor %}
+      </nav>
+      <nav aria-label="For contractors"><strong>For contractors</strong>
+        <a href="{{ '/claim-listing/' | url }}">Claim a listing</a>
+        <a href="{{ '/claim-listing/#add' | url }}">Add a business</a>
+        <a href="{{ '/get-featured/' | url }}">Get featured</a>
+        <a href="{{ '/get-featured/#faq' | url }}">Advertising FAQ</a>
+        <a href="mailto:{{ config.contactEmail }}?subject=Listing%20correction">Suggest a correction</a>
+      </nav>
+      <nav aria-label="About"><strong>About</strong>
+        <a href="{{ '/about/' | url }}">About us</a>
+        <a href="{{ '/about/#sources' | url }}">Listing sources</a>
+        <a href="{{ '/about/#ranking' | url }}">How rankings work</a>
+        <a href="mailto:{{ config.contactEmail }}">Contact</a>
+        <a href="{{ '/privacy/' | url }}">Privacy policy</a>
+        <a href="{{ '/terms/' | url }}">Terms of use</a>
       </nav>
     </div>
-  </header>
-
-  <main>
-    {{ content | safe }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>{{ config.siteName }}</h3>
-          <p>Find trusted {{ config.servicePlural }} across the United States.</p>
-        </div>
-        <div class="footer-section">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="{{ '/' | url }}">Home</a></li>
-            <li><a href="{{ '/about/' | url }}">About</a></li>
-            <li><a href="{{ '/get-featured/' | url }}">Get Featured</a></li>
-          </ul>
-        </div>
-        {% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %}
-        <div class="footer-section">
-          <h3>Contact</h3>
-          <p>Email: <a href="mailto:{{ config.contactEmail }}">{{ config.contactEmail }}</a></p>
-        </div>
-        {% endif %}
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; {% year %} {{ config.siteName }}. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  {% block scripts %}{% endblock %}
+    <p class="disclosure small">{{ config.copy.disclosure | replace('{site}', config.siteName) }}</p>
+    <div class="fineprint"><span>&copy; {% year %} {{ config.siteName }}</span>{% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %}<a href="mailto:{{ config.contactEmail }}">{{ icon('mail') | safe }}{{ config.contactEmail }}</a>{% endif %}</div>
+  </div>
+</footer>
 </body>
 </html>
