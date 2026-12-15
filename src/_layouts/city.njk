@@ -98,7 +98,8 @@ bodyClass: city
     {% if n == 0 %}
     <p class="empty panel">No listings in {{ city }}, {{ state }} yet. <a href="{{ stateUrl }}">Browse other {{ stateLabel }} cities</a>.</p>
     {% else %}
-    {% set sorted = cityListings | sort(false, false, 'name') | sort(true, false, 'featured') %}
+    {% set featuredHere = cityListings | selectattr('featured') | sort(false, false, 'name') %}
+    {% set sorted = cityListings | rejectattr('featured') | sort(false, false, 'name') %}
     {% set matching = sorted | selectattr('primary') %}
     {% set related = sorted | rejectattr('primary') %}
     {% set primaryLabel = config.copy.primaryGroupHeading | fill({ city: city, st: state, state: stateLabel }) %}
@@ -116,6 +117,11 @@ bodyClass: city
       {% endif %}
     </div>
     <p class="muted small filter-status" role="status" hidden></p>
+    {% if featuredHere.length %}
+    <div class="group" data-group="featured">
+      <div class="cards">{% for listing in featuredHere %}{{ card(listing, 3) | safe }}{% endfor %}</div>
+    </div>
+    {% endif %}
     {% if matching.length %}
     <div class="group" data-group="primary" data-label="{{ config.primaryService }}">
       <div class="cards">{% for listing in matching %}{{ card(listing, 3) | safe }}{% endfor %}</div>
@@ -132,7 +138,7 @@ bodyClass: city
       <div class="cards">{% for listing in related %}{{ card(listing, 3) | safe }}{% endfor %}</div>
     </div>
     {% endif %}
-    <p class="muted small sort-note">{% if matching.length and related.length %}Businesses that list {{ config.primaryService }} are shown first. {% endif %}Paid placements appear above standard listings in their group and are labeled Featured. Standard listings are alphabetical. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
+    <p class="muted small sort-note">{% if featuredHere.length %}Featured listings are pinned to the top of this page and labeled Featured. {% endif %}{% if matching.length and related.length %}Businesses that list {{ config.primaryService }} are shown next. {% endif %}Standard listings are alphabetical. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
     {% endif %}
     {% if meta and meta.nearby.length %}
     <h2 class="nearby">{{ 'Nearby cities' if meta.nearbyByDistance else 'Other cities in ' + stateLabel }}</h2>

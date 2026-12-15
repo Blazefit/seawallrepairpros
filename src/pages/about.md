@@ -25,8 +25,8 @@ templateEngineOverride: njk
     <h2 id="sources">Where our listings come from</h2>
     {{ sources(stats) | safe }}
     <h2 id="ranking">How listings are ordered</h2>
-    <p>On city pages, businesses that list {{ config.primaryService }} appear first. Businesses that list only related services follow in a separate group. Within each group, paid placements appear above standard listings and are labeled Featured. Standard listings are alphabetical. On state pages with many listings, paid placements appear in a separate section labeled Featured. In site search, a featured business that matches the search appears above standard results.</p>
-    <p>Featured placement changes visibility only. It doesn’t move a business that doesn’t list {{ config.primaryService }} above one that does, and it says nothing about credentials or the quality of a contractor’s work.</p>
+    <p>On city pages, featured listings are pinned to the top and labeled Featured. Below them, businesses that list {{ config.primaryService }} appear first, then businesses that list only related services. Standard listings are alphabetical. On state pages with many listings, paid placements appear in a separate section labeled Featured. In site search, featured listings are ordered ahead of standard listings in the same group.</p>
+    <p>Featured placement changes visibility only. It says nothing about credentials or the quality of the work.</p>
     <h2>For business owners</h2>
     <p>If you operate a {{ config.serviceName }}, you can <a href="{{ '/claim-listing/' | url }}">claim your listing</a> for free to correct contact details and services, or <a href="{{ '/get-featured/' | url }}">request featured placement</a> above standard listings.</p>
     <h2>Contact</h2>
