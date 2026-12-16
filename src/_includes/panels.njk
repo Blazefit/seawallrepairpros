@@ -59,7 +59,7 @@
 <input type="hidden" name="subject" value="{{ config.forms.subjects[type] }}{% if detail %} — {{ detail }}{% endif %}">
 <input type="hidden" name="from_name" value="{{ config.forms.fromName }}">
 <input type="hidden" name="redirect" value="{{ ('/thank-you/?type=' + type + query) | absoluteUrl }}">
-<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+<input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 {%- endmacro %}
 
 {% macro formFoot() -%}
