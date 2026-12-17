@@ -57,6 +57,7 @@ bodyClass: home
     <article class="card"><div class="card-body"><p class="paid" data-featured hidden>Featured · Paid placement</p>
       <div class="id-block"><span class="mono" aria-hidden="true" data-initials></span><div><h3 class="card-title"><a data-name></a></h3>
       <p class="address">{{ icon('pin') | safe }}<span data-address></span></p></div></div>
+      <ul class="tags" data-license hidden aria-label="Florida license"><li>FL license verified</li></ul>
       <p class="card-intro" data-intro hidden></p>
       <ul class="tags" aria-label="Listed services"></ul>
       <div class="card-actions"><a class="btn action call" data-phone data-track="phone">{{ icon('phone') | safe }}<span></span></a><a class="btn outline" data-profile data-track="profile">View profile</a><a class="btn outline" data-website data-track="website" target="_blank" rel="noopener">{{ icon('globe') | safe }}Website</a></div>
@@ -125,7 +126,9 @@ bodyClass: home
 <section class="block wrap" id="sources">
   <div class="sources-block">
     <div><p class="kicker">{{ icon('license') | safe }}Transparency</p><h2>Where our listings come from</h2></div>
-    <div class="prose">{{ sources(stats) | safe }}</div>
+    <div class="prose">{{ sources(stats) | safe }}
+      <p><a href="{{ '/cape-coral-seawall-permits/' | url }}">Cape Coral marine permit leaderboard</a></p>
+    </div>
   </div>
 </section>
 {% endif %}

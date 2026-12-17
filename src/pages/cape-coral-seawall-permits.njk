@@ -1,0 +1,97 @@
+---
+layout: base.njk
+title: Cape Coral marine permit leaderboard
+description: Companies ranked by Cape Coral Marine Improvement permits issued in the past 365 days, from the city's public permit tables.
+permalink: /cape-coral-seawall-permits/index.html
+bodyClass: page
+---
+{% from "icons.njk" import icon %}
+{% set board = capeCoralPermits %}
+{% set rows = board.contractors.slice(0, 25) %}
+{% set issuedFrom = board.issuedFrom | longDate %}
+{% set issuedThrough = board.issuedThrough | longDate %}
+{% set latest = board.latestIssuedDate | longDate %}
+{% set edited = board.cityDataLastEdit.buildingPermits | longDate %}
+{% set fetched = board.fetched | longDate %}
+{% set permitsUrl = board.sources[1].url %}
+{% set contractorUrl = board.sources[0].url %}
+{% set portal = 'https://energovweb.capecoral.gov/EnerGovProd/SelfService#/search' %}
+{% set rankNote = "ranking is from public city permit records; it can't be bought" %}
+{% set countAnswer = 'It counts City of Cape Coral permits with permit type ' + board.permitType + ' and an issue date from ' + issuedFrom + ' through ' + issuedThrough + '. ' + board.totalPermits + ' permits with a company name are included, across ' + board.contractors.length + ' companies. ' + board.omittedVoid + ' voided permits in that range are not counted. ' + board.omittedNoCompany + ' permits have no company name and are not ranked. The latest issue time in this count is ' + latest + '.' %}
+{% set checkAnswer = 'Look up a company or address in the City of Cape Coral EnerGov Citizen Self Service search at ' + portal + '.' %}
+{% set whenAnswer = 'The Building Permits table was last edited by the city on ' + edited + '. This snapshot was fetched on ' + fetched + '. Counts come from ' + permitsUrl + '. Contractor records were also read from ' + contractorUrl + '.' %}
+{% set faqs = [
+  { q: 'What does this leaderboard count?', a: countAnswer },
+  { q: 'Can a contractor pay for a higher rank?', a: rankNote },
+  { q: 'How do I check a contractor’s permits?', a: checkAnswer },
+  { q: 'When was this data fetched?', a: whenAnswer }
+] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in faqs %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | dump | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.a | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+<section class="intro pattern">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span><a href="{{ '/fl/cape-coral/' | url }}">Cape Coral</a><span aria-hidden="true">/</span><span aria-current="page">Marine permits</span></nav>
+    <h1>Cape Coral marine permit leaderboard</h1>
+    <p class="lede">{{ countAnswer }}</p>
+  </div>
+</section>
+<div class="wrap block prose">
+  <p>{{ rankNote }}</p>
+  <p class="small">The number beside each company is its permit count. The city last edited the Building Permits table on {{ edited }}. Fetched {{ fetched }}. Ties in the table are broken alphabetically.</p>
+  <table class="coverage">
+    <caption class="sr-only">Top 25 companies by {{ board.permitType }} permits issued</caption>
+    <thead>
+      <tr><th scope="col">Company</th><th scope="col"><span class="sr-only">Permits</span></th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row">{% if row.listingId %}<a href="{{ ('/listing/' + row.listingId + '/') | url }}">{{ row.company }}</a>{% else %}{{ row.company }}{% endif %}</th>
+        <td>{{ row.count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h2>What this means</h2>
+  <p>The count is how many {{ board.permitType }} permits the city issued in the dates above. It is not a review, a rating, or an endorsement.</p>
+  <h2>How to check a contractor’s permits yourself</h2>
+  <p>{{ checkAnswer }}</p>
+  <p><a href="{{ portal }}" target="_blank" rel="noopener">Open the Cape Coral EnerGov permit search</a></p>
+  <h2>Sources</h2>
+  <ul class="source-list">
+    <li>{{ icon('check') | safe }}<span><a href="{{ permitsUrl }}" target="_blank" rel="noopener">Building Permits table</a> <span class="muted">· issue dates used for this ranking</span></span></li>
+    <li>{{ icon('check') | safe }}<span><a href="{{ contractorUrl }}" target="_blank" rel="noopener">Contractor_By_PType table</a> <span class="muted">· city contractor list, same open-data service</span></span></li>
+  </ul>
+  {% set linked = [] %}
+  {% for row in rows %}{% if row.listingId and linked.push(row) %}{% endif %}{% endfor %}
+  {% if linked.length %}
+  <h2>Badge for listed contractors</h2>
+  <p>Listed contractors in this top 25 can paste this text and link. It names this ranking and the year the count ends.</p>
+  {% for row in linked %}
+  <div class="field">
+    <label for="badge-{{ row.listingId }}">{{ row.listingName or row.company }}</label>
+    <textarea id="badge-{{ row.listingId }}" readonly rows="4">{{ row.listingName or row.company }} — <a href="{{ '/cape-coral-seawall-permits/' | absoluteUrl }}">Top marine permit holder, Cape Coral, 2026, ranked by seawallrepairpros.com</a></textarea>
+  </div>
+  {% endfor %}
+  {% endif %}
+  <h2>Questions</h2>
+  {% for item in faqs %}
+  <details class="question"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+  {% endfor %}
+</div>

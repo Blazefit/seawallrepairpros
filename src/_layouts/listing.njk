@@ -98,7 +98,10 @@ bodyClass: listing
       {% if listing.featured and listing.logo %}<img class="mono logo" src="{{ listing.logo }}" alt="{{ listing.name }} logo" width="84" height="84">
       {%- else %}<span class="mono" aria-hidden="true">{{ listing.name | initials }}</span>{% endif %}
       <div>{% if listing.featured %}<span class="paid">Featured · Paid placement</span>{% endif %}<h1>{{ listing.name }}</h1>
-        <p class="address">{{ icon('pin') | safe }}{{ listing.city }}, {{ listing.stateName }}</p></div>
+        <p class="address">{{ icon('pin') | safe }}{{ listing.city }}, {{ listing.stateName }}</p>
+        {% set lic = licenses[listing.id] if licenses else null %}
+        {% if lic %}<p class="small"><a href="https://www.myfloridalicense.com/wl11.asp" target="_blank" rel="noopener">FL license verified</a>: {{ lic.license_type }} {{ lic.license_number }}, active as of {{ lic.checked | shortDate }}.</p>{% endif %}
+        </div>
     </div>
     {% if listing.phone or listing.website %}
     <div class="actions contact">
@@ -173,7 +176,7 @@ bodyClass: listing
         {% if listing.hours %}<div><dt>Hours</dt><dd>{{ listing.hours }}</dd></div>{% endif %}
         {% if listing.license %}
         <div><dt>License</dt><dd>{% if listing.license_source_url %}<a href="{{ listing.license_source_url }}" target="_blank" rel="noopener">{{ listing.license }}</a>{% else %}{{ listing.license }}{% endif %}{% if lookup %}<br><span class="small muted">Check its current status in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>.</span>{% endif %}</dd></div>
-        {% else %}
+        {% elif not lic %}
         <div><dt>License</dt><dd>We don't have a license number for this business. Ask the contractor for one{% if lookup %} and check it in the <a href="{{ lookup.url }}" target="_blank" rel="noopener">{{ lookup.label }}</a>{% endif %}.</dd></div>
         {% endif %}
       </dl>

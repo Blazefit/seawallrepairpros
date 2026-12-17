@@ -88,6 +88,7 @@ bodyClass: city
       {%- else -%}{{ p | plural(noun, nouns) }} {{ 'lists' if p == 1 else 'list' }} {{ config.primaryService }}. Explore {{ (n - p) | plural('additional ' + config.copy.tradeLabelSingular, 'additional ' + config.copy.tradeLabel) }} below.
       {%- endif -%}
     </p>
+    {% if state == 'FL' and city == 'Cape Coral' %}<p><a href="{{ '/cape-coral-seawall-permits/' | url }}">Marine permit leaderboard for Cape Coral</a></p>{% endif %}
   </div>
 </section>
 

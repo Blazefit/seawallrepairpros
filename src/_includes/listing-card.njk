@@ -15,6 +15,7 @@
       <div>
         <h{{ headingLevel }} class="card-title">{% if preview %}<span data-preview="name">{{ listing.name }}</span>{% else %}<a href="{{ profile }}">{{ listing.name }}</a>{% endif %}</h{{ headingLevel }}>
         <p class="address">{{ icon('pin') | safe }}<span>{% if listing.address and not preview %}<span class="street">{{ listing.address }}, </span>{% endif %}<span data-preview="location">{{ listing.city }}, {{ listing.state }}</span>{% if listing.zip and not preview %} {{ listing.zip }}{% endif %}</span></p>
+        {% if licenses[listing.id] %}<ul class="tags" aria-label="Florida license"><li>FL license verified</li></ul>{% endif %}
       </div>
     </div>
     {% if listing.featured and listing.description %}<p class="card-intro" data-preview="intro">{{ listing.description | truncate(220) }}</p>{% endif %}

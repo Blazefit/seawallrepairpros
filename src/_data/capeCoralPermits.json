@@ -1,0 +1,883 @@
+{
+  "fetched": "2026-12-17",
+  "permitType": "Marine Improvement",
+  "issuedFrom": "2025-12-18",
+  "issuedThrough": "2026-12-17",
+  "earliestIssued": "2025-12-18T00:00:00.000Z",
+  "latestIssued": "2026-12-11T09:31:32.000Z",
+  "earliestIssuedDate": "2025-12-18",
+  "latestIssuedDate": "2026-12-11",
+  "cityDataLastEdit": {
+    "contractorByPType": "2026-12-12",
+    "buildingPermits": "2026-12-12"
+  },
+  "sources": [
+    {
+      "name": "Contractor_By_PType",
+      "url": "https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OpenData_Table/FeatureServer/6"
+    },
+    {
+      "name": "Building Permits",
+      "url": "https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OpenData_Table/FeatureServer/11"
+    }
+  ],
+  "totalPermits": 1767,
+  "omittedVoid": 5,
+  "omittedNoCompany": 58,
+  "contractors": [
+    {
+      "company": "COASTLINE MARCO LLC",
+      "count": 241,
+      "contractor": "RICHARD COWGILL",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "WILLIAMSON AND SONS MARINE CONSTRUCTION INC",
+      "count": 216,
+      "contractor": "WADE WILLIAMSON",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "HONC DOCKS LIFTS INC",
+      "count": 204,
+      "contractor": "DANIEL STOVALL",
+      "listingId": "honc-docks-lifts-cape-coral",
+      "listingName": "Honc Docks & Lifts"
+    },
+    {
+      "company": "WB WILLIAMSON BROS INC",
+      "count": 204,
+      "contractor": "James Williamson Jr",
+      "listingId": "wb-williamson-bros-fort-myers",
+      "listingName": "WB Williamson Bros."
+    },
+    {
+      "company": "WATERWAY CANOPIES",
+      "count": 129,
+      "contractor": "THOMAS WEIDNER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "STOKES MARINE INC",
+      "count": 92,
+      "contractor": "BRENT STOKES",
+      "listingId": "stokes-marine-inc-fort-myers",
+      "listingName": "Stokes Marine, Inc."
+    },
+    {
+      "company": "EQUITY MARINE CONSTRUCTION LLC DBA HICKCOX BROTHERS MARINE",
+      "count": 74,
+      "contractor": "BRENT MOLIENGO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "RUSNELL MARINE CONSTRUCTION INC",
+      "count": 53,
+      "contractor": "ROBERT RUSNELL",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CROCKER MARINE SERVICES INC",
+      "count": 48,
+      "contractor": "CLAYTON CROCKER",
+      "listingId": "crocker-marine-services-fort-myers",
+      "listingName": "Crocker Marine Services"
+    },
+    {
+      "company": "AQUAMARINE CONSTRUCTION INC",
+      "count": 41,
+      "contractor": "RICHARD MOREAU",
+      "listingId": "aquamarine-construction-inc-cape-coral",
+      "listingName": "Aquamarine Construction, Inc."
+    },
+    {
+      "company": "COASTAL MARINE 18 LLC DBA COSTAL MARINE GROUP",
+      "count": 31,
+      "contractor": "LARRY SCHNAPER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "H C CARPENTRY INC DBA HAWLEY CONSTRUCTION",
+      "count": 31,
+      "contractor": "Logan Hawley",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "HOOKER MARINE CONSTRUCTION LLC",
+      "count": 29,
+      "contractor": "JEFFREY SR HOOKER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MAUNEY MARINE CONSTRUCTION LLC",
+      "count": 24,
+      "contractor": "MACK MAUNEY",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "HONC MARINE CONTRACTING",
+      "count": 16,
+      "contractor": "JOHN JR HONC",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "JORDANS CONSTRUCTION SERVICES INC",
+      "count": 14,
+      "contractor": "JERRY JORDAN",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "Phoenix Marine Construction LLC",
+      "count": 14,
+      "contractor": "Nicholaus Leckel",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SUNLIFE BUILDERS LLC",
+      "count": 14,
+      "contractor": "JEFFREY KERSHNER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "FABRI TECH SCREEN ENCLOSURES LLC",
+      "count": 13,
+      "contractor": "DANNY Mitchell",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "JP GENERAL CONSTRUCTION INC",
+      "count": 12,
+      "contractor": "JOAO GOMES UCHOA CAVALCANTI",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "THREE PHOENIX PROPERTIES L L C DBA CAPRISTO CONSTRUCTION",
+      "count": 11,
+      "contractor": "GARY CAPRISTO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "BMI MARINE CONSTRUCTION INC",
+      "count": 10,
+      "contractor": "RAYMOND LEE HOLTON",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "HAWLEY CONSTRUCTION",
+      "count": 10,
+      "contractor": "PIERRE HAWLEY",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "UPPER CLASS CONSTRUCTION CORP",
+      "count": 8,
+      "contractor": "NELSON AGUEDO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SUBMERGED CONSULTANTS LLC",
+      "count": 7,
+      "contractor": "CODY COLLE",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "THE BOAT LIFT PROS OF SW FLORIDA INC",
+      "count": 7,
+      "contractor": "VINCENT FORTE",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "TROPICAL MARINE CONSTRUCTION OF SWFL",
+      "count": 7,
+      "contractor": "DEBRA PAXTON",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "OVERALL MARINE SERVICES LLC",
+      "count": 6,
+      "contractor": "EZIO FABRIZI",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SHORELINE PROPERTY COMPANY LLC",
+      "count": 6,
+      "contractor": "NICK HIGH",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "WEST BAY MARINE LLC DBA WEST BAY CONTRACTING",
+      "count": 6,
+      "contractor": "MARK WESTLAKE",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CALOOSAHATCHEE MARINE CONTRACTING GROUP LLC",
+      "count": 5,
+      "contractor": null,
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "FLORIDA SEALCOAT STRIPING LLC",
+      "count": 5,
+      "contractor": "PRESTON HAYTAC",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "GIGLIOLI CONSTRUCTION LLC",
+      "count": 5,
+      "contractor": "JESUS GIGLIOLI",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "PALM HOMES CORP",
+      "count": 5,
+      "contractor": "LINNET FERRER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "PANTHER CONSTRUCTION LLC",
+      "count": 5,
+      "contractor": "JAY GOLDSCHMITT",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SN CONSTRUCTION LLC",
+      "count": 5,
+      "contractor": "SERGEI KORNIENKO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SWFL DOCKS LIFT LLC",
+      "count": 5,
+      "contractor": "JAROD BIGLER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "TOPSIDE DOCKS DECKS LLC",
+      "count": 5,
+      "contractor": "MICHAEL PADULA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CC Marine Contracting LLC",
+      "count": 4,
+      "contractor": "Madeline Johnston",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "COASTAL CRAFT HOMES LLC",
+      "count": 4,
+      "contractor": "CARLOS PRIETO PEREZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CRUSTY BARNACLES LLC",
+      "count": 4,
+      "contractor": "DARRYL CIFERRI",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "JL FLORIDA CONSTRUCTION INC",
+      "count": 4,
+      "contractor": "CARL AMADOR RODRIGUEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "LEGACY CONTRACTING LLC",
+      "count": 4,
+      "contractor": "BRENT MOLIENGO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MAGNUS GENERAL CONTRACTING INC",
+      "count": 4,
+      "contractor": "OSCAR CRUZ MEDINA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SUNNY COAST BUILDERS INC",
+      "count": 4,
+      "contractor": "ANDY QUESADA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "COASTLINE CONSTRUCTION DEVELOPMENT LLC",
+      "count": 3,
+      "contractor": "DENISE GOMEZ MOSES",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "GILARDI CONSTRUCTION LLC",
+      "count": 3,
+      "contractor": "ANNA GILARDI",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "JHS BUILDERS LLC",
+      "count": 3,
+      "contractor": "KEVIN BELLVILLE",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "KELLY BROTHERS INC",
+      "count": 3,
+      "contractor": "Dane Kelly",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "NAJARRO CONSTRUCTION INC",
+      "count": 3,
+      "contractor": "ALFREDO NAJARRO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "PadPath LLC",
+      "count": 3,
+      "contractor": "Jordan Vichot",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "QUALITY OVER EVERYTHING SEAMLESS GUTTERS AND MORE LLC",
+      "count": 3,
+      "contractor": "JOSHUA MARTIN",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "RUNESTONE CONSTRUCTION GROUP",
+      "count": 3,
+      "contractor": "ALEJANDRO PEREZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SOUTHERN CROSS CONTRACTING SERVICES LLC",
+      "count": 3,
+      "contractor": "ALAN KIBBE",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "TERRA HOME BUILDERS INC",
+      "count": 3,
+      "contractor": "LUIS GOMEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "VELFER CONTRACTORS LLC",
+      "count": 3,
+      "contractor": "XAVIER FERNANDEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "YG CONSTRUCTION INC",
+      "count": 3,
+      "contractor": "YOSVANYS GARCIA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "APA CONSTRUCT GROUP LLC",
+      "count": 2,
+      "contractor": "PEDRO ALFONSO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "BLONDET BUILDER INC",
+      "count": 2,
+      "contractor": "JOHN BLONDET",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "BROWARD DOCK AND SEAWALL INC",
+      "count": 2,
+      "contractor": "CHARLES EVERETT",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "COASTLINE BOATLIFT COVERS",
+      "count": 2,
+      "contractor": "Keegan Weeks",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "COMPLETE RENOVATION CONSTRUCTION CORP",
+      "count": 2,
+      "contractor": "JOSE ESTRELLA JR",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CSF OF SWFL INC",
+      "count": 2,
+      "contractor": "DONTAY FRIGA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "DHS BUILDERS LLC",
+      "count": 2,
+      "contractor": "DANIEL HERRERA DEL SOL",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "DRYWAY GROUP CORP",
+      "count": 2,
+      "contractor": "ROLANDO ECHEVERRIA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "FARFAN CONTRACTORS LLC",
+      "count": 2,
+      "contractor": "DORIS GOMEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "JS CORAL CONSTRUCTION CORP",
+      "count": 2,
+      "contractor": "YOSVANI VAZQUEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "KAM CONSTRUCTION DEVELOPMENT LLC",
+      "count": 2,
+      "contractor": "ABEL BETANCOURT",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "LUX HOMES GROUP CO",
+      "count": 2,
+      "contractor": "WILFREDO NIEVES",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MAJESTIC MARINE SERVICES LLC",
+      "count": 2,
+      "contractor": "SCOTT PUDELSKI",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "RBS SERVICES CORP",
+      "count": 2,
+      "contractor": "RACIER BRAVO-SUAREZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SKYLINE CONTRACTING GROUP LLC",
+      "count": 2,
+      "contractor": "VICTOR FUNDORA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SPRINGS CONSTRUCTION CORP",
+      "count": 2,
+      "contractor": "ALBERT DE LA VEGA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "TOTAL FAMILY MARINE LLC",
+      "count": 2,
+      "contractor": "Shannon Kania",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "VARGAS MARINE LLC",
+      "count": 2,
+      "contractor": "IVAN VARGAS",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "VENUM PROPERTIES LLC",
+      "count": 2,
+      "contractor": null,
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "VY INVESTING LLC",
+      "count": 2,
+      "contractor": null,
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "A PLUS CONSTRUCTION OF SW FL LLC",
+      "count": 1,
+      "contractor": "RAYBERT HERNANDEZ ORTIZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "ALL AROUND QUALITY HOMES INC",
+      "count": 1,
+      "contractor": "CARLOS BENITEZ GONZALEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "BDS ALL PHASE DEVELOPMENT L L C",
+      "count": 1,
+      "contractor": "Dana Bessette",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "BLUESHINE BUILDER LLC",
+      "count": 1,
+      "contractor": "RODNEY MENENDEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "BLYT SERVICES CORP",
+      "count": 1,
+      "contractor": "YOHAN TORRES",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CALUSA CONSTRUCTION INC",
+      "count": 1,
+      "contractor": "AIDAN WEIR",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CAMACK BUILDING MANAGEMENT LLC",
+      "count": 1,
+      "contractor": "ERIC CAMACK MORALES",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CAPE CORAL DOCKS AND BOAT LIFTS LLC",
+      "count": 1,
+      "contractor": "BILLY JO SNOWDEN",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CARIBBEAN BUILDING CORP",
+      "count": 1,
+      "contractor": "RAUL FERNANDEZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CASPRODE LLC",
+      "count": 1,
+      "contractor": "LUIS ESCUDERO VILLALBA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CENTERPOINT DOCK SEAWALL LLC",
+      "count": 1,
+      "contractor": "JACOB YODER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "CONQUEST BUILDERS CORP",
+      "count": 1,
+      "contractor": "ANDREW MARTINS",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "Diaz Russell Construction Company",
+      "count": 1,
+      "contractor": "Nelson Diaz",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "DSI GENERAL CONTRACTORS INC",
+      "count": 1,
+      "contractor": "WILLIAM STEPHAN",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "EAGLES VIEW CONSTRUCTION GROUP LLC",
+      "count": 1,
+      "contractor": "JENIFER CONGLETON",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "EDENS BENTON INC",
+      "count": 1,
+      "contractor": null,
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "EDM HOME DEVELOPERS LLC",
+      "count": 1,
+      "contractor": "ELIZABETH BATISTA-DELGADO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "F F ENGINEERING CONTRACTOR INC",
+      "count": 1,
+      "contractor": "FAUSTO GUERRERO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "FDM BUILDING LLC",
+      "count": 1,
+      "contractor": "LAZARA CRUZ RUIZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "FLORIDA ALLIED CONTRACTOR SVCS INC",
+      "count": 1,
+      "contractor": "RAYMOND DIBBLE",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "GABROSE CONSTRUCTION CORP",
+      "count": 1,
+      "contractor": "ROZILANE LOPES",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "GAT CONSTRUCTION MANAGEMENT INC",
+      "count": 1,
+      "contractor": "GARY THOMAS",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "Hustle Roofing Inc",
+      "count": 1,
+      "contractor": "Lisuan Reyes",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "INSERT CONSTRUCTION LLC",
+      "count": 1,
+      "contractor": "RESNI CRUZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "JML CONTRACTORS LLC",
+      "count": 1,
+      "contractor": "JAVIER GARCIA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "LEGACY CONSTRUCTION GROUP FL LLC",
+      "count": 1,
+      "contractor": null,
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MASTER QUALITY CONSTRUCTION SERVICES LLC",
+      "count": 1,
+      "contractor": "DANIEL BRITO PEREZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MASTER REBUILDER OF FLORIDA INC",
+      "count": 1,
+      "contractor": "JOSE PEREZ",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MAXIMUM SOLUTIONS LLC",
+      "count": 1,
+      "contractor": "ALEX MORIARTY",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MICHAELS HOMES INC",
+      "count": 1,
+      "contractor": "MICHAEL HOGENTOGLER",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MIKE CARROLL SERVICES LLC",
+      "count": 1,
+      "contractor": "MICHAEL CARROLL",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MINIOPOLIS LLC",
+      "count": 1,
+      "contractor": "BRIAN SODRE",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "MULTITECH CORP",
+      "count": 1,
+      "contractor": "LEOPOLDO D'ESPAUX",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "NEW CREEK BUILDERS INC",
+      "count": 1,
+      "contractor": "GABRIELA DONLEY",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "PRO REALTY DEVELOPMENT LLC",
+      "count": 1,
+      "contractor": "ARON JONES",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SANTIVA MARINE RECOVERY LLC",
+      "count": 1,
+      "contractor": "MATTHEW WYKES",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SHORELINE DOCKS LIFTS LLC",
+      "count": 1,
+      "contractor": "NICK HIGH",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SKY QUALITY MULTISERVICES LLC",
+      "count": 1,
+      "contractor": "YUSNAVY BOAN",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SOUTH EAST CONSTRUCTION LLC",
+      "count": 1,
+      "contractor": "LUIS CORIANO",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "STRATOS CONSTRUCTION CORP",
+      "count": 1,
+      "contractor": "MARK DUSSAULT",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "SUNCOAST ALL CONTRACTING LLC",
+      "count": 1,
+      "contractor": "MANUEL NODA OLIVA",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "TECH COMM CONCEPTS USA CORP DBA CBB HABITAT",
+      "count": 1,
+      "contractor": "IVAN BURGOS",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "WHITE STONE DEVELOPMENTS LLC",
+      "count": 1,
+      "contractor": "DAVID COOK",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "WRIGHT CONSTRUCTION GROUP INC",
+      "count": 1,
+      "contractor": "Fred Edman",
+      "listingId": null,
+      "listingName": null
+    },
+    {
+      "company": "YANIEL CINTA LEON LLC",
+      "count": 1,
+      "contractor": "YANIEL CINTA LEON",
+      "listingId": null,
+      "listingName": null
+    }
+  ]
+}

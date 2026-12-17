@@ -1,0 +1,91 @@
+import { test, expect } from '@playwright/test';
+import fs from 'fs';
+
+const licenses = JSON.parse(fs.readFileSync('src/_data/licenses.json', 'utf8'));
+const board = JSON.parse(fs.readFileSync('src/_data/capeCoralPermits.json', 'utf8'));
+const rankNote = "ranking is from public city permit records; it can't be bought";
+
+test.beforeEach(async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+});
+
+async function noOverflow(page) {
+  const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(extra).toBeLessThanOrEqual(1);
+}
+
+test('florida license badge on the profile, cards, and search', async ({ page }) => {
+  const honc = licenses['honc-docks-lifts-cape-coral'];
+
+  await page.goto('/listing/honc-docks-lifts-cape-coral/');
+  const verified = page.locator('a[href="https://www.myfloridalicense.com/wl11.asp"]');
+  await expect(verified).toBeVisible();
+  await expect(verified).toContainText('FL license verified');
+  await expect(page.locator('main')).toContainText(honc.license_type);
+  await expect(page.locator('main')).toContainText(honc.license_number);
+  await expect(page.locator('main')).toContainText('active as of Dec 17, 2026');
+  await expect(page.locator('main')).not.toContainText(/unlicensed/i);
+  await expect(page.locator('main')).not.toContainText("We don't have a license number");
+  await noOverflow(page);
+
+  await page.goto('/fl/cape-coral/');
+  await expect(page.locator('article[data-listing="honc-docks-lifts-cape-coral"]')).toContainText('FL license verified');
+  await expect(page.locator('article[data-listing="cape-coral-seawall-cape-coral"]')).not.toContainText('FL license verified');
+  await noOverflow(page);
+
+  await page.goto('/listing/hayward-construction-group-jacksonville/');
+  await expect(page.locator('main')).not.toContainText('FL license verified');
+  await expect(page.locator('main')).not.toContainText(/unlicensed/i);
+
+  await page.goto('/listing/cape-coral-seawall-cape-coral/');
+  await expect(page.locator('main')).not.toContainText('FL license verified');
+  await expect(page.locator('main')).not.toContainText(/unlicensed/i);
+
+  await page.goto('/about/');
+  await expect(page.locator('#how-we-verify')).toContainText('Florida DBPR public license data');
+  await expect(page.locator('#how-we-verify')).toContainText('December 17, 2026');
+
+  await page.goto('/?q=Honc%20Docks');
+  await expect(page.locator('article[data-listing="honc-docks-lifts-cape-coral"]')).toContainText('FL license verified');
+});
+
+test('cape coral permit leaderboard', async ({ page }) => {
+  await page.goto('/cape-coral-seawall-permits/');
+  await expect(page.locator('h1')).toHaveText('Cape Coral marine permit leaderboard');
+  await expect(page.locator('main')).toContainText(rankNote);
+  await expect(page.locator('main')).toContainText(String(board.totalPermits));
+  await expect(page.locator('main')).toContainText('December 18, 2025');
+  await expect(page.locator('main')).toContainText('December 17, 2026');
+
+  const top = board.contractors.slice(0, 5);
+  const table = page.locator('table.coverage tbody tr');
+  await expect(table).toHaveCount(25);
+  for (let i = 0; i < 5; i++) {
+    await expect(table.nth(i)).toContainText(top[i].company);
+    await expect(table.nth(i).locator('td')).toHaveText(String(top[i].count));
+  }
+  await expect(page.locator(`a[href="/listing/${top[2].listingId}/"]`)).toBeVisible();
+  await expect(page.locator('a[href="https://energovweb.capecoral.gov/EnerGovProd/SelfService#/search"]')).toBeVisible();
+
+  const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faq = schemas.find(script => script.includes('FAQPage'));
+  expect(faq).toBeTruthy();
+  const parsed = JSON.parse(faq);
+  expect(parsed.mainEntity.map(item => item.acceptedAnswer.text)).toContain(rankNote);
+  expect(parsed.mainEntity.map(item => item.acceptedAnswer.text).join(' ')).toContain(String(board.totalPermits));
+
+  const badge = page.locator('#badge-honc-docks-lifts-cape-coral');
+  await expect(badge).toHaveValue(/Honc Docks & Lifts — <a href="https:\/\/seawallrepairpros\.com\/cape-coral-seawall-permits\/">Top marine permit holder, Cape Coral, 2026, ranked by seawallrepairpros.com<\/a>/);
+  await noOverflow(page);
+
+  const sitemap = await page.request.get('/sitemap.xml');
+  expect(await sitemap.text()).toContain('https://seawallrepairpros.com/cape-coral-seawall-permits/');
+
+  await page.goto('/');
+  await expect(page.locator('a[href="/cape-coral-seawall-permits/"]')).toBeVisible();
+  await page.goto('/fl/');
+  await expect(page.locator('a[href="/cape-coral-seawall-permits/"]')).toBeVisible();
+  await page.goto('/fl/cape-coral/');
+  await expect(page.locator('a[href="/cape-coral-seawall-permits/"]')).toBeVisible();
+  await noOverflow(page);
+});
