@@ -52,7 +52,7 @@ function capitalize(str) {
 }
 
 function removeGeneratedPages() {
-  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md']);
+  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md', 'cape-coral-seawall-permits.njk']);
 
   fs.readdirSync(pagesDir, { withFileTypes: true }).forEach(entry => {
     if (keep.has(entry.name)) return;
@@ -235,6 +235,14 @@ fs.writeFileSync(
   }, null, 2)
 );
 
+let verifiedLicenseIds = new Set();
+try {
+  const licenseFile = JSON.parse(fs.readFileSync(path.join(srcDir, '_data', 'licenses.json'), 'utf8'));
+  verifiedLicenseIds = new Set(Object.keys(licenseFile));
+} catch (error) {
+  console.warn('Could not read licenses.json:', error.message);
+}
+
 const searchIndex = listings.map(l => ({
   id: l.id,
   name: l.name,
@@ -248,7 +256,8 @@ const searchIndex = listings.map(l => ({
   services: l.serviceList.join(', '),
   primary: l.primary,
   description: l.description ? String(l.description).slice(0, 240) : '',
-  featured: !!l.featured
+  featured: !!l.featured,
+  licenseVerified: verifiedLicenseIds.has(l.id)
 }));
 
 fs.writeFileSync(
@@ -337,6 +346,7 @@ try {
   const urls = [
     '/',
     '/about/',
+    '/cape-coral-seawall-permits/',
     '/get-featured/',
     '/claim-listing/',
     '/privacy/',

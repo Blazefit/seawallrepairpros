@@ -59,6 +59,7 @@ bodyClass: state
     {% if stateListings.length %}
     <p class="lede">{{ stateListings.length | plural(config.copy.contractorNoun, config.copy.contractorPlural) }} in {{ meta.cities.length | plural('city', 'cities') }}.
       {%- if config.primaryService and meta.primaryCount %} {{ meta.primaryCount | plural('listing') }} {{ 'includes' if meta.primaryCount == 1 else 'include' }} {{ config.primaryService }}.{% endif %}</p>
+    {% if state == 'FL' %}<p><a href="{{ '/cape-coral-seawall-permits/' | url }}">Cape Coral marine permit leaderboard</a></p>{% endif %}
     {{ searchForm('city-search', 'Filter cities or find a contractor by ZIP code', 'Enter a city or ZIP code') | safe }}
     {% if meta.services.length > 1 %}
     <div class="service-filters" role="group" aria-label="Filter cities by service" hidden>

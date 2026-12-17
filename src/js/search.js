@@ -270,6 +270,8 @@
         name.textContent = entry.name;
         one('[data-initials]', item).textContent = initials(entry.name);
         one('.card', item).dataset.listing = entry.id;
+        if (entry.licenseVerified) one('[data-license]', item).hidden = false;
+        else one('[data-license]', item).remove();
         if (entry.featured) {
           one('[data-featured]', item).hidden = false;
           one('.card', item).classList.add('is-featured');
