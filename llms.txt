@@ -1,0 +1,39 @@
+# Seawall Repair Pros
+
+> Seawall Repair Pros is a directory of local seawall repair and marine contractors in the United States, organized by state and city. Each listing shows the business name, location, phone and website where publicly available. Florida listings that match a current Florida DBPR license can show a license badge. Listings are free; businesses can claim or correct their listing.
+
+## Main pages
+
+- [Seawall Repair Pros home](https://seawallrepairpros.com/): search seawall repair companies by city or state
+- [About](https://seawallrepairpros.com/about/): what the directory is and how listings are sourced
+- [Cape Coral marine permit leaderboard](https://seawallrepairpros.com/cape-coral-seawall-permits/): public Cape Coral permit counts by contractor, with sources
+- [Claim a listing](https://seawallrepairpros.com/claim-listing/): for businesses that want to claim or correct their listing
+- [Get featured](https://seawallrepairpros.com/get-featured/): optional featured listing, $99 once for 12 months, no auto-renew
+
+## States
+
+- [Alabama seawall repair companies](https://seawallrepairpros.com/al/): cities in Alabama with listed companies
+- [Arizona seawall repair companies](https://seawallrepairpros.com/az/): cities in Arizona with listed companies
+- [California seawall repair companies](https://seawallrepairpros.com/ca/): cities in California with listed companies
+- [Florida seawall repair companies](https://seawallrepairpros.com/fl/): cities in Florida with listed companies
+- [Georgia seawall repair companies](https://seawallrepairpros.com/ga/): cities in Georgia with listed companies
+- [Louisiana seawall repair companies](https://seawallrepairpros.com/la/): cities in Louisiana with listed companies
+- [Massachusetts seawall repair companies](https://seawallrepairpros.com/ma/): cities in Massachusetts with listed companies
+- [Maryland seawall repair companies](https://seawallrepairpros.com/md/): cities in Maryland with listed companies
+- [Michigan seawall repair companies](https://seawallrepairpros.com/mi/): cities in Michigan with listed companies
+- [Minnesota seawall repair companies](https://seawallrepairpros.com/mn/): cities in Minnesota with listed companies
+- [Missouri seawall repair companies](https://seawallrepairpros.com/mo/): cities in Missouri with listed companies
+- [Mississippi seawall repair companies](https://seawallrepairpros.com/ms/): cities in Mississippi with listed companies
+- [North Carolina seawall repair companies](https://seawallrepairpros.com/nc/): cities in North Carolina with listed companies
+- [New Jersey seawall repair companies](https://seawallrepairpros.com/nj/): cities in New Jersey with listed companies
+- [New York seawall repair companies](https://seawallrepairpros.com/ny/): cities in New York with listed companies
+- [Ohio seawall repair companies](https://seawallrepairpros.com/oh/): cities in Ohio with listed companies
+- [South Carolina seawall repair companies](https://seawallrepairpros.com/sc/): cities in South Carolina with listed companies
+- [Texas seawall repair companies](https://seawallrepairpros.com/tx/): cities in Texas with listed companies
+- [Virginia seawall repair companies](https://seawallrepairpros.com/va/): cities in Virginia with listed companies
+- [Washington seawall repair companies](https://seawallrepairpros.com/wa/): cities in Washington with listed companies
+- [Wisconsin seawall repair companies](https://seawallrepairpros.com/wi/): cities in Wisconsin with listed companies
+
+## All pages
+
+- [Sitemap](https://seawallrepairpros.com/sitemap.xml): every state, city and listing page (151 city pages, 201 listing pages)
