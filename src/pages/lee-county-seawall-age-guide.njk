@@ -1,0 +1,174 @@
+---
+layout: base.njk
+title: How to check your seawall's age in Lee County, FL
+description: Step-by-step guide to finding a Lee County seawall's recorded year and material code on the Property Appraiser Cost Card, plus December 2026 countywide seawall parcel counts.
+permalink: /lee-county-seawall-age-guide/index.html
+bodyClass: page
+---
+{% from "icons.njk" import icon %}
+{% set taxRollUrl = 'https://www.leepa.org/Roll/TaxRoll.aspx' %}
+{% set parcelSearchUrl = 'https://www.leepa.org/' %}
+{% set codesPdfUrl = 'https://www.leepa.org/Docs/Codes/Extra_Feature_Code_List.pdf' %}
+{% set portal = 'https://energovweb.capecoral.gov/EnerGovProd/SelfService#/search' %}
+{% set exampleFolio = '10112083' %}
+{% set exampleParcel = 'https://www.leepa.org/Display/DisplayParcel.aspx?FolioID=' + exampleFolio %}
+{% set exampleCostCard = 'http://fieldcards.leepa.org/CostCard/Folio/' + exampleFolio + '?TaxYear=2026' %}
+{% set ageAnswer = 'Look up the address or Folio ID at the Lee County Property Appraiser parcel search, open the Cost Card on the parcel page, then find the SEAW row in the EXTRA FEATURES table. That row’s YEAR and UNITS columns are the recorded seawall year and linear feet. The free bulk parcel file only flags whether a seawall exists; it does not include the seawall year.' %}
+{% set codesAnswer = 'Lee County Property Appraiser extra-feature codes for seawalls are SEAW C (concrete), SEAW R (riprap), SEAW ST (stone), SEAW WD (wood), and SEAW UN (unknown), from the published Extra Feature Code List.' %}
+{% set yearAnswer = 'The Cost Card YEAR is the year on the appraiser record when LCPA recorded or last valued the feature. It is not always the original construction date, and it often differs from the home’s MinBuiltYear.' %}
+{% set permitAnswer = 'For Cape Coral properties, search the address or contractor in the City of Cape Coral EnerGov portal for Marine Improvement permits to verify recent seawall replacements or major repairs. A public ranking of those permits is on the Cape Coral marine permit leaderboard.' %}
+{% set countAnswer = 'On the December 2026 Lee County tax roll (LCPA2611.txt), 39,304 parcels are flagged SeaWall = Y out of 563,280 total parcels, plus 543 flagged NewSeaWall = Y not yet on the current roll.' %}
+{% set faqs = [
+  { q: 'How do I find my seawall’s age in Lee County?', a: ageAnswer },
+  { q: 'What do SEAW C, SEAW R, SEAW ST, SEAW WD, and SEAW UN mean?', a: codesAnswer },
+  { q: 'Is the Cost Card YEAR the exact year the seawall was built?', a: yearAnswer },
+  { q: 'How do I check recent Cape Coral seawall permits?', a: permitAnswer },
+  { q: 'How many Lee County parcels have a seawall?', a: countAnswer }
+] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ '/' | absoluteUrl }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Florida",
+      "item": "{{ '/fl/' | absoluteUrl }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Lee County seawall age guide",
+      "item": "{{ '/lee-county-seawall-age-guide/' | absoluteUrl }}"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in faqs %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | dump | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.a | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+<section class="intro pattern">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span><a href="{{ '/fl/' | url }}">Florida</a><span aria-hidden="true">/</span><span aria-current="page">Lee County seawall age guide</span></nav>
+    <h1>How to check your seawall's age in Lee County, FL</h1>
+    <p class="lede">{{ countAnswer }} The seawall’s recorded year and material live on each parcel’s public Cost Card, not on the free bulk parcel summary.</p>
+  </div>
+</section>
+<div class="wrap block prose">
+  <h2>Why the free parcel summary isn’t enough</h2>
+  <p>The Lee County Property Appraiser (LCPA) free bulk parcel file (<a href="{{ taxRollUrl }}" target="_blank" rel="noopener">LCPA2611.txt</a>, December 2026 tax roll, 563,280 total parcels) flags whether a parcel has a seawall (<code>SeaWall = Y</code>), a boat dock (<code>BoatDock = Y</code>), or a new seawall not yet on the roll (<code>NewSeaWall = Y</code>), and lists the home’s building year (<code>MinBuiltYear</code>) — not the seawall’s year.</p>
+  <p>A seawall’s recorded year and material code live on each parcel’s public <strong>Cost Card</strong> under the <strong>EXTRA FEATURES</strong> table (columns include <code>CODE</code>, <code>DESCRIPTION</code>, <code>UNITS</code>, and <code>YEAR</code>).</p>
+  <p>The Cost Card <code>YEAR</code> is the year on the appraiser record (when LCPA recorded or last valued the feature), not always the original construction date — and it often differs from the house build year.</p>
+
+  <h2>Step-by-step free lookup</h2>
+  <p><strong>Step 1.</strong> Look up your address or Folio ID at the <a href="{{ parcelSearchUrl }}" target="_blank" rel="noopener">Lee County Property Appraiser Parcel Search</a> to open your parcel page (<code>https://www.leepa.org/Display/DisplayParcel.aspx?FolioID=...</code>).</p>
+  <p><strong>Step 2.</strong> Open the <strong>Cost Card</strong> link on the parcel page (URL pattern: <code>http://fieldcards.leepa.org/CostCard/Folio/{FolioID}?TaxYear=2026</code>).</p>
+  <p><strong>Step 3.</strong> Scroll to the <strong>EXTRA FEATURES</strong> table and look for a <code>SEAW</code> code row and its <strong>YEAR</strong> and <strong>UNITS</strong> (linear feet) columns.</p>
+  <p>Real public example (Folio ID <a href="{{ exampleParcel }}" target="_blank" rel="noopener">{{ exampleFolio }}</a>, 109 SW 50th St, Cape Coral, 2026 tax roll): the home’s <code>MinBuiltYear</code> is <code>2004</code>, while the <a href="{{ exampleCostCard }}" target="_blank" rel="noopener">Cost Card</a> lists <code>SEAW C | SEAWALL - CONCRETE | 88.00 units | YEAR 1964</code> alongside <code>BDOCK C</code> (1964) and <code>BOATLFT</code> / <code>PIER R</code> / <code>BDOCK W</code> (2015). That shows why checking the Cost Card matters instead of assuming the seawall matches the house age.</p>
+  <p><strong>Step 4 (cross-check newer replacements/repairs).</strong> For properties in Cape Coral, search the address or contractor in the <a href="{{ portal }}" target="_blank" rel="noopener">City of Cape Coral EnerGov portal</a> for <strong>Marine Improvement</strong> permits to verify recent seawall replacements or major repairs, and browse our <a href="{{ '/cape-coral-seawall-permits/' | url }}">Cape Coral marine permit leaderboard</a>.</p>
+
+  <h2>Lee County Property Appraiser seawall codes</h2>
+  <p>Source: <a href="{{ codesPdfUrl }}" target="_blank" rel="noopener">Extra Feature Code List (PDF)</a>.</p>
+  <table class="coverage">
+    <caption class="sr-only">Lee County Property Appraiser seawall extra-feature codes</caption>
+    <thead>
+      <tr><th scope="col">Code</th><th scope="col">Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">SEAW C</th><td>Seawall - Concrete</td></tr>
+      <tr><th scope="row">SEAW R</th><td>Seawall - Riprap</td></tr>
+      <tr><th scope="row">SEAW ST</th><td>Seawall - Stone</td></tr>
+      <tr><th scope="row">SEAW WD</th><td>Seawall - Wood</td></tr>
+      <tr><th scope="row">SEAW UN</th><td>Seawall - Unknown</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Lee County seawall parcel counts</h2>
+  <p>December 2026 tax roll, <a href="{{ taxRollUrl }}" target="_blank" rel="noopener">LCPA2611.txt</a>.</p>
+  <ul>
+    <li>Total parcels on roll: <strong>563,280</strong></li>
+    <li>Parcels flagged <code>SeaWall = Y</code>: <strong>39,304</strong> (plus <strong>543</strong> flagged <code>NewSeaWall = Y</code> not yet on the current roll)</li>
+    <li>Parcels flagged <code>BoatDock = Y</code>: <strong>29,776</strong> (<strong>22,977</strong> parcels have both a seawall and a boat dock; <strong>666</strong> flagged <code>NewBoatDock = Y</code>)</li>
+  </ul>
+
+  <h3>Top communities by SeaWall = Y parcels</h3>
+  <table class="coverage">
+    <caption class="sr-only">Top Lee County communities by SeaWall = Y parcels</caption>
+    <thead>
+      <tr><th scope="col">Community</th><th scope="col"><span class="sr-only">Seawall parcels</span></th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><a href="{{ '/fl/cape-coral/' | url }}">Cape Coral</a> <span class="muted">· 68.9% of county seawall parcels</span></th><td>27,066</td></tr>
+      <tr><th scope="row"><a href="{{ '/fl/fort-myers/' | url }}">Fort Myers</a></th><td>3,140</td></tr>
+      <tr><th scope="row">Fort Myers Beach</th><td>2,256</td></tr>
+      <tr><th scope="row">Saint James City</th><td>2,130</td></tr>
+      <tr><th scope="row">Bonita Springs</th><td>1,294</td></tr>
+      <tr><th scope="row"><a href="{{ '/fl/north-fort-myers/' | url }}">North Fort Myers</a></th><td>1,250</td></tr>
+      <tr><th scope="row"><a href="{{ '/fl/matlacha/' | url }}">Matlacha</a></th><td>558</td></tr>
+      <tr><th scope="row">Bokeelia</th><td>490</td></tr>
+      <tr><th scope="row"><a href="{{ '/fl/sanibel/' | url }}">Sanibel</a></th><td>442</td></tr>
+      <tr><th scope="row">Boca Grande</th><td>222</td></tr>
+      <tr><th scope="row">Alva</th><td>145</td></tr>
+      <tr><th scope="row">Matlacha Isles</th><td>124</td></tr>
+    </tbody>
+  </table>
+
+  <h3>By waterbody type (LandIsOn on SeaWall = Y parcels)</h3>
+  <table class="coverage">
+    <caption class="sr-only">Lee County seawall parcels by LandIsOn waterbody type</caption>
+    <thead>
+      <tr><th scope="col">Waterbody</th><th scope="col"><span class="sr-only">Parcels</span></th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Canal <span class="muted">· 87.3%</span></th><td>34,312</td></tr>
+      <tr><th scope="row">Lake</th><td>2,142</td></tr>
+      <tr><th scope="row">River</th><td>1,452</td></tr>
+      <tr><th scope="row">Bay</th><td>862</td></tr>
+      <tr><th scope="row">Creek</th><td>161</td></tr>
+      <tr><th scope="row">Gulf</th><td>58</td></tr>
+      <tr><th scope="row">Golf</th><td>19</td></tr>
+      <tr><th scope="row">Unspecified/blank</th><td>298</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Building year vs seawall year</h2>
+  <p>Across the 39,304 seawall parcels, 4,291 have no building year recorded (vacant/unimproved lots with seawalls), and 14,940 have buildings from the 1980s or earlier (pre-1970: 3,777; 1970s: 5,499; 1980s: 5,664). Because seawalls can be original to canal development or replaced later, always verify on the Cost Card and city permit records.</p>
+
+  <h2>Sources</h2>
+  <ul class="source-list">
+    <li>{{ icon('check') | safe }}<span><a href="{{ taxRollUrl }}" target="_blank" rel="noopener">Lee County Property Appraiser tax roll</a> <span class="muted">· LCPA2611.txt, December 2026</span></span></li>
+    <li>{{ icon('check') | safe }}<span><a href="{{ codesPdfUrl }}" target="_blank" rel="noopener">Extra Feature Code List</a> <span class="muted">· SEAW material codes</span></span></li>
+    <li>{{ icon('check') | safe }}<span><a href="{{ exampleCostCard }}" target="_blank" rel="noopener">Cost Card example, Folio {{ exampleFolio }}</a> <span class="muted">· 109 SW 50th St, Cape Coral</span></span></li>
+    <li>{{ icon('check') | safe }}<span><a href="{{ portal }}" target="_blank" rel="noopener">Cape Coral EnerGov permit search</a> <span class="muted">· Marine Improvement permits</span></span></li>
+  </ul>
+
+  <h2>Related pages</h2>
+  <p><a href="{{ '/cape-coral-seawall-permits/' | url }}">Cape Coral marine permit leaderboard</a> · <a href="{{ '/fl/cape-coral/' | url }}">Cape Coral</a> · <a href="{{ '/fl/fort-myers/' | url }}">Fort Myers</a> · <a href="{{ '/fl/north-fort-myers/' | url }}">North Fort Myers</a> · <a href="{{ '/fl/sanibel/' | url }}">Sanibel</a> · <a href="{{ '/fl/matlacha/' | url }}">Matlacha</a> · <a href="{{ '/fl/' | url }}">Florida</a></p>
+
+  <h2>Questions</h2>
+  {% for item in faqs %}
+  <details class="question"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+  {% endfor %}
+</div>

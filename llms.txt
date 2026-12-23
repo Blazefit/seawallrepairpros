@@ -7,6 +7,7 @@
 - [Seawall Repair Pros home](https://seawallrepairpros.com/): search seawall repair companies by city or state
 - [About](https://seawallrepairpros.com/about/): what the directory is and how listings are sourced
 - [Cape Coral marine permit leaderboard](https://seawallrepairpros.com/cape-coral-seawall-permits/): public Cape Coral permit counts by contractor, with sources
+- [Lee County seawall age guide](https://seawallrepairpros.com/lee-county-seawall-age-guide/): how to find a seawall’s recorded year and material on the Lee County Property Appraiser Cost Card, with December 2026 parcel counts
 - [Claim a listing](https://seawallrepairpros.com/claim-listing/): for businesses that want to claim or correct their listing
 - [Get featured](https://seawallrepairpros.com/get-featured/): optional featured listing, $99 once for 12 months, no auto-renew
 

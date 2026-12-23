@@ -89,3 +89,36 @@ test('cape coral permit leaderboard', async ({ page }) => {
   await expect(page.locator('a[href="/cape-coral-seawall-permits/"]')).toBeVisible();
   await noOverflow(page);
 });
+
+test('lee county seawall age guide', async ({ page }) => {
+  await page.goto('/lee-county-seawall-age-guide/');
+  await expect(page.locator('h1')).toHaveText("How to check your seawall's age in Lee County, FL");
+  await expect(page.locator('main')).toContainText('39,304');
+  await expect(page.locator('main')).toContainText('SEAW C');
+  await expect(page.locator('main')).toContainText('10112083');
+  await expect(page.locator('a[href="/cape-coral-seawall-permits/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/fl/cape-coral/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://www.leepa.org/Roll/TaxRoll.aspx"]').first()).toBeVisible();
+
+  const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faq = schemas.find(script => script.includes('FAQPage'));
+  const crumbs = schemas.find(script => script.includes('BreadcrumbList'));
+  expect(faq).toBeTruthy();
+  expect(crumbs).toBeTruthy();
+  expect(JSON.parse(faq).mainEntity.length).toBeGreaterThanOrEqual(4);
+  expect(JSON.parse(crumbs).itemListElement.map(item => item.name)).toEqual([
+    'Home',
+    'Florida',
+    'Lee County seawall age guide'
+  ]);
+  await noOverflow(page);
+
+  const sitemap = await page.request.get('/sitemap.xml');
+  expect(await sitemap.text()).toContain('https://seawallrepairpros.com/lee-county-seawall-age-guide/');
+
+  await page.goto('/');
+  await expect(page.locator('a[href="/lee-county-seawall-age-guide/"]')).toBeVisible();
+  await page.goto('/cape-coral-seawall-permits/');
+  await expect(page.locator('a[href="/lee-county-seawall-age-guide/"]')).toBeVisible();
+  await noOverflow(page);
+});

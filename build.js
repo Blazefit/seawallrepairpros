@@ -52,7 +52,7 @@ function capitalize(str) {
 }
 
 function removeGeneratedPages() {
-  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md', 'cape-coral-seawall-permits.njk']);
+  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md', 'cape-coral-seawall-permits.njk', 'lee-county-seawall-age-guide.njk']);
 
   fs.readdirSync(pagesDir, { withFileTypes: true }).forEach(entry => {
     if (keep.has(entry.name)) return;
@@ -347,6 +347,7 @@ try {
     '/',
     '/about/',
     '/cape-coral-seawall-permits/',
+    '/lee-county-seawall-age-guide/',
     '/get-featured/',
     '/claim-listing/',
     '/privacy/',
