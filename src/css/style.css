@@ -501,6 +501,7 @@ body:has(input:focus, textarea:focus, dialog[open]) .dock { display: none; }
 .coverage tr:last-child :is(th, td) { border-bottom: 0; }
 .coverage th { font-weight: 400; color: var(--body); min-width: 0; }
 .coverage td { font-size: 1.5rem; font-weight: 700; color: var(--ink); text-align: right; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; width: 1%; }
+.coverage.codes td { font-size: 1rem; font-weight: 400; color: var(--body); text-align: left; letter-spacing: normal; font-variant-numeric: normal; white-space: normal; width: auto; }
 .coverage + p { margin-top: .875rem; }
 #market .btn { margin-top: 1.5rem; }
 .placements { display: grid; gap: 1rem; }
@@ -671,6 +672,7 @@ dialog .field :is(input, textarea, select):focus-visible { border-color: var(--a
   .coverage th, .coverage td { padding: .75rem .875rem; }
   .coverage th { font-size: .9375rem; }
   .coverage td { font-size: 1.25rem; }
+  .coverage.codes td { font-size: .9375rem; }
   .view-toggle { width: 100%; }
   .view-toggle button { padding-inline: .5rem; font-size: .875rem; }
   .sell .actions { margin-top: .5rem; }

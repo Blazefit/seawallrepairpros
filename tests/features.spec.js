@@ -96,6 +96,15 @@ test('lee county seawall age guide', async ({ page }) => {
   await expect(page.locator('main')).toContainText('39,304');
   await expect(page.locator('main')).toContainText('SEAW C');
   await expect(page.locator('main')).toContainText('10112083');
+  const codeCell = page.locator('table.coverage.codes td').first();
+  await expect(codeCell).toHaveText('Seawall - Concrete');
+  await expect(codeCell).toHaveCSS('text-align', 'left');
+  await expect(codeCell).toHaveCSS('font-weight', '400');
+  const codeSize = await codeCell.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  expect(codeSize).toBeLessThan(20);
+  const countCell = page.locator('table.coverage:not(.codes) td').first();
+  await expect(countCell).toHaveCSS('text-align', 'right');
+  await expect(countCell).toHaveCSS('font-weight', '700');
   await expect(page.locator('a[href="/cape-coral-seawall-permits/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/fl/cape-coral/"]').first()).toBeVisible();
   await expect(page.locator('a[href="https://www.leepa.org/Roll/TaxRoll.aspx"]').first()).toBeVisible();
