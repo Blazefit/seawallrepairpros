@@ -644,6 +644,46 @@ dialog .field :is(input, textarea, select):focus-visible { border-color: var(--a
 .owner-upsell h3 { font-size: 1.125rem; }
 .owner-upsell p { margin-top: .5rem; font-size: .96875rem; }
 .owner .owner-upsell .btn { margin-block: 1rem 0; }
+.badge-embed { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.owner .kicker + .badge-embed { margin-top: .75rem; }
+.badge-embed > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-size: .96875rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.badge-embed > summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; font-weight: 400; color: var(--action); }
+.badge-embed[open] > summary::after { content: "−"; }
+.badge-preview {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  overflow-x: auto;
+}
+.badge-preview > a { max-width: 100%; }
+.badge-code {
+  display: block;
+  width: 100%;
+  margin-top: .875rem;
+  padding: .75rem .875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control);
+  background: var(--paper);
+  color: var(--body);
+  font: .8125rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: vertical;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.owner .badge-embed .badge-copy { margin-block: .875rem 0; }
 .gold-outline { background: var(--paper); border: 2px solid var(--gold-edge); color: var(--night); }
 .gold-outline:hover { background: var(--gold-wash); border-color: #d99a12; }
 .service-select { width: 100%; margin-top: 1rem; }
