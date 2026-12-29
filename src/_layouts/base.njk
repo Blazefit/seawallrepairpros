@@ -30,17 +30,46 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "{{ config.siteName }}",
-    "url": "{{ config.domain }}{{ config.basePath }}",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "{{ config.domain }}{{ config.basePath }}/?q={search_term_string}"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{ config.domain }}{{ config.basePath }}/#organization",
+        "name": "{{ config.siteName }}",
+        "url": "{{ config.domain }}{{ config.basePath }}/",
+        "description": "A free directory of seawall and marine contractors compiled from publicly available sources; we don’t publish reviews or ratings.",
+        "logo": "{{ config.domain }}{{ config.basePath }}/favicon.svg",
+        "knowsAbout": [{% for s in config.services %}{{ s.name | dump | safe }}{% if not loop.last %}, {% endif %}{% endfor %}]{% if config.contactEmail and 'PLACEHOLDER' not in config.contactEmail %},
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "{{ config.contactEmail }}",
+          "contactType": "customer service"
+        }{% endif %}
       },
-      "query-input": "required name=search_term_string"
-    }
+      {
+        "@type": "WebSite",
+        "@id": "{{ config.domain }}{{ config.basePath }}/#website",
+        "name": "{{ config.siteName }}",
+        "url": "{{ config.domain }}{{ config.basePath }}/",
+        "publisher": { "@id": "{{ config.domain }}{{ config.basePath }}/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "{{ config.domain }}{{ config.basePath }}/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }{% if bodyClass == 'about' %},
+      {
+        "@type": "AboutPage",
+        "@id": "{{ config.domain }}{{ config.basePath }}/about/#aboutpage",
+        "url": "{{ config.domain }}{{ config.basePath }}/about/",
+        "name": "About {{ config.siteName }}",
+        "isPartOf": { "@id": "{{ config.domain }}{{ config.basePath }}/#website" },
+        "about": { "@id": "{{ config.domain }}{{ config.basePath }}/#organization" },
+        "mainEntity": { "@id": "{{ config.domain }}{{ config.basePath }}/#organization" }
+      }{% endif %}
+    ]
   }
   </script>
   <script src="{{ '/js/site.js' | url }}" defer></script>
