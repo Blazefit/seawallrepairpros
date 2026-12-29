@@ -90,6 +90,80 @@ test('cape coral permit leaderboard', async ({ page }) => {
   await noOverflow(page);
 });
 
+test('organization entity JSON-LD on home and about', async ({ page }) => {
+  const orgId = 'https://seawallrepairpros.com/#organization';
+  const siteId = 'https://seawallrepairpros.com/#website';
+
+  for (const path of ['/', '/about/']) {
+    await page.goto(path);
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const parsed = blocks.map(text => JSON.parse(text));
+    const ids = [];
+    for (const block of parsed) {
+      const nodes = block['@graph'] || [block];
+      for (const node of nodes) {
+        if (node['@id']) ids.push(node['@id']);
+      }
+    }
+    expect(new Set(ids).size).toBe(ids.length);
+
+    const graphBlock = parsed.find(block => Array.isArray(block['@graph']));
+    expect(graphBlock).toBeTruthy();
+    const org = graphBlock['@graph'].find(node => node['@type'] === 'Organization');
+    const site = graphBlock['@graph'].find(node => node['@type'] === 'WebSite');
+    expect(org).toMatchObject({
+      '@id': orgId,
+      name: 'Seawall Repair Pros',
+      url: 'https://seawallrepairpros.com/'
+    });
+    expect(org.logo).toBe('https://seawallrepairpros.com/favicon.svg');
+    expect(org.knowsAbout).toEqual(expect.arrayContaining(['Seawall repair', 'Marine construction']));
+    expect(org.contactPoint.email).toBe('listings@seawallrepairpros.com');
+    expect(site).toMatchObject({
+      '@id': siteId,
+      publisher: { '@id': orgId }
+    });
+    expect(site.potentialAction['@type']).toBe('SearchAction');
+  }
+
+  await page.goto('/about/');
+  const aboutBlocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const aboutGraph = aboutBlocks.map(text => JSON.parse(text)).find(block => Array.isArray(block['@graph']));
+  const aboutPage = aboutGraph['@graph'].find(node => node['@type'] === 'AboutPage');
+  expect(aboutPage).toMatchObject({
+    url: 'https://seawallrepairpros.com/about/',
+    about: { '@id': orgId },
+    mainEntity: { '@id': orgId },
+    isPartOf: { '@id': siteId }
+  });
+});
+
+test('every sitemap listing is linked from its city hub', async ({ page }) => {
+  const listings = JSON.parse(fs.readFileSync('listings.json', 'utf8'));
+  const slug = str => String(str || '').toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[.,']/g, '')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  const targets = [
+    listings.find(l => l.id === 'florida-seawall-solutions-alachua'),
+    listings.find(l => l.id === 'shore-builders-inc-alachua'),
+    listings.find(l => l.id === 'honc-docks-lifts-cape-coral')
+  ];
+  expect(targets.every(Boolean)).toBe(true);
+
+  for (const listing of targets) {
+    const cityPath = `/${listing.state.toLowerCase()}/${slug(listing.city)}/`;
+    await page.goto(cityPath);
+    await expect(page.locator(`a[href="/listing/${listing.id}/"]`).first()).toBeVisible();
+  }
+
+  await page.goto('/fl/');
+  await expect(page.locator('a[href="/fl/alachua/"]')).toBeVisible();
+});
+
 test('lee county seawall age guide', async ({ page }) => {
   await page.goto('/lee-county-seawall-age-guide/');
   await expect(page.locator('h1')).toHaveText("How to check your seawall's age in Lee County, FL");
