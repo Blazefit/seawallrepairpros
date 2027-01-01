@@ -94,7 +94,7 @@ bodyClass: state
     <aside class="state-owner-link" aria-label="For contractors">
       <strong>{{ config.copy.stateOwnerTitle | fill({ state: stateLabel }) }}</strong>
       <p>{{ config.copy.stateOwnerText }}</p>
-      <p class="links"><a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing{{ icon('arrow') | safe }}</a><a href="{{ ('/get-featured/?state=' + state | lower) | url }}" class="textlink">Explore placement{{ icon('arrow') | safe }}</a></p>
+      <p class="links"><a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing{{ icon('arrow') | safe }}</a><a href="{{ ('/get-featured/?state=' + state | lower) | url }}" class="textlink" rel="nofollow">Explore placement{{ icon('arrow') | safe }}</a></p>
     </aside>
     {% endset %}
     {% set showTop = meta.cities.length >= 10 and topCities.length >= 3 %}

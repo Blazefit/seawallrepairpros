@@ -113,7 +113,7 @@
       <nav aria-label="Find contractors"><strong>Find contractors</strong>
         <a href="{{ '/#states' | url }}">Browse states</a>
         {% if topState %}<a href="{{ ('/' + topState.slug + '/') | url }}">{{ topState.name }} directory</a>{% endif %}
-        {% for s in config.services | selectattr('footer') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}">{{ s.name }}</a>{% endfor %}
+        {% for s in config.services | selectattr('footer') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" rel="nofollow">{{ s.name }}</a>{% endfor %}
       </nav>
       <nav aria-label="For contractors"><strong>For contractors</strong>
         <a href="{{ '/claim-listing/' | url }}">Claim a listing</a>

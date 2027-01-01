@@ -373,6 +373,7 @@ ${urls.map(url => `  <url>
 
   const robots = `User-agent: *
 Allow: /
+Disallow: /*?
 
 Sitemap: ${config.domain}${config.basePath || ''}/sitemap.xml`;
 

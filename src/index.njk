@@ -79,8 +79,8 @@ bodyClass: home
 {% if artServices.length %}
 <section class="block wrap discovery home-services" id="services">
   <div class="section-head"><h2>Browse by service</h2>{% if topState %}<a href="{{ ('/' + topState.slug + '/') | url }}" class="textlink">Browse {{ topState.name }} cities</a>{% endif %}</div>
-  <div class="services">{% for s in artServices %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" class="service"><span class="illustration art-{{ s.art }}" aria-hidden="true"></span><span>{{ s.name }}</span></a>{% endfor %}</div>
-  <p class="small muted">Services reflect the published sources for each listing. {% for s in config.services | rejectattr('art') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}">See all {{ s.name | lower }} listings</a> or {% endfor %}<a href="#states">choose a state</a>.</p>
+  <div class="services">{% for s in artServices %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" class="service" rel="nofollow"><span class="illustration art-{{ s.art }}" aria-hidden="true"></span><span>{{ s.name }}</span></a>{% endfor %}</div>
+  <p class="small muted">Services reflect the published sources for each listing. {% for s in config.services | rejectattr('art') %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" rel="nofollow">See all {{ s.name | lower }} listings</a> or {% endfor %}<a href="#states">choose a state</a>.</p>
 </section>
 {% endif %}
 
