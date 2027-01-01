@@ -90,6 +90,21 @@ test('cape coral permit leaderboard', async ({ page }) => {
   await noOverflow(page);
 });
 
+test('robots.txt disallows query strings and keeps sitemap', async ({ page }) => {
+  const robots = await page.request.get('/robots.txt');
+  expect(robots.ok()).toBe(true);
+  const text = await robots.text();
+  expect(text).toContain('User-agent: *');
+  expect(text).toContain('Allow: /');
+  expect(text).toContain('Disallow: /*?');
+  expect(text).toContain('Sitemap: https://seawallrepairpros.com/sitemap.xml');
+
+  const sitemap = await page.request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBe(true);
+  const body = await sitemap.text();
+  expect(body).not.toMatch(/<loc>[^<]*\?[^<]*<\/loc>/);
+});
+
 test('organization entity JSON-LD on home and about', async ({ page }) => {
   const orgId = 'https://seawallrepairpros.com/#organization';
   const siteId = 'https://seawallrepairpros.com/#website';

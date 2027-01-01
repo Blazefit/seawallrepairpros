@@ -20,7 +20,7 @@
 {% macro pitch(title, text, href = '/get-featured/', label = 'Preview featured placement') -%}
 <div class="pitch pattern"><p class="kicker">For contractors</p>
   <h2>{{ title }}</h2><p>{{ text }}</p>
-  <a href="{{ href | url }}" class="btn highlight">{{ icon('briefcase') | safe }}{{ label }}</a>
+  <a href="{{ href | url }}"{% if '?' in href %} rel="nofollow"{% endif %} class="btn highlight">{{ icon('briefcase') | safe }}{{ label }}</a>
   <a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing</a>
 </div>
 {%- endmacro %}
@@ -28,7 +28,7 @@
 {% macro promo(city, href) -%}
 <aside class="promo" aria-label="For contractors">
   <strong>Marine contractor in {{ city }}?</strong>
-  <a href="{{ href | url }}" class="textlink">Preview your featured listing{{ icon('arrow') | safe }}</a>
+  <a href="{{ href | url }}"{% if '?' in href %} rel="nofollow"{% endif %} class="textlink">Preview your featured listing{{ icon('arrow') | safe }}</a>
 </aside>
 {%- endmacro %}
 
