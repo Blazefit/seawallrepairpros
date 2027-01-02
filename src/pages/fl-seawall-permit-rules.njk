@@ -1,0 +1,219 @@
+---
+layout: base.njk
+title: "Florida Seawall Repair & Replacement Permit Rules (F.S. 403.813 & FDEP 62-330.051)"
+description: "Homeowner-focused summary of Florida seawall and riprap ERP exemptions under F.S. 403.813 and Fla. Admin. Code R. 62-330.051(12), plus FDEP fee paths. Not legal advice. Last checked January 2027."
+permalink: /fl/seawall-permit-rules/index.html
+bodyClass: permits
+---
+{% from "icons.njk" import icon %}
+{% from "panels.njk" import pitch with context %}
+{% set data = seawallPermitRules %}
+{% set pageUrl = data.path | absoluteUrl %}
+{% set src = data.sources %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ '/' | absoluteUrl }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Florida",
+      "item": "{{ '/fl/' | absoluteUrl }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Florida Seawall Permit Rules",
+      "item": "{{ pageUrl }}"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ data.title | dump | safe }},
+  "description": {{ data.description | dump | safe }},
+  "url": "{{ pageUrl }}",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "{{ config.siteName }}",
+    "url": "{{ config.domain }}{{ config.basePath }}"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in data.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | dump | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.a | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<section class="intro pattern">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span>
+      <a href="{{ '/fl/' | url }}">Florida</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Seawall Permit Rules</span>
+    </nav>
+    <h1>{{ data.h1 }}</h1>
+    <p class="lede">Homeowner-focused summary of when seawall repair, restoration, or replacement may qualify for an FDEP Environmental Resource Permit exemption under <a href="{{ src.statute.url }}" target="_blank" rel="noopener">F.S. 403.813(1)</a> and <a href="{{ src.rule.url }}" target="_blank" rel="noopener">Fla. Admin. Code R. 62-330.051(12)</a>, with fee paths from FDEP public ERP materials. Last checked {{ data.lastChecked }}.</p>
+  </div>
+</section>
+
+<section class="trust" aria-label="Key limits">
+  <div class="wrap">
+    <div class="benefit"><span class="symbol">{{ icon('clipboard') | safe }}</span><div><strong>18 inches waterward</strong><p>Exempt restoration may stay at the previous location, upland of it, or within 18 in. waterward (F.S. 403.813(1)(e))</p></div></div>
+    <div class="benefit"><span class="symbol">{{ icon('calendar') | safe }}</span><div><strong>150 ft between walls</strong><p>Exempt private seawall/riprap between adjoining existing ends on a uniform line (F.S. 403.813(1)(o))</p></div></div>
+    <div class="benefit"><span class="symbol">{{ icon('license') | safe }}</span><div><strong>Local rules still apply</strong><p>Exemptions do not waive submerged-land authorization or city/county requirements</p></div></div>
+  </div>
+</section>
+
+<div class="wrap block two-col">
+  <div class="prose permit-main">
+    <h2 id="which-path">Which path applies?</h2>
+    <p>Use this table as a starting point only. Size and location limits come from <a href="{{ src.statute.url }}" target="_blank" rel="noopener">F.S. 403.813(1)</a> and <a href="{{ src.rule.url }}" target="_blank" rel="noopener">rule 62-330.051(12)</a>. Fee figures come from FDEP’s <a href="{{ src.erpFeesPresentation.url }}" target="_blank" rel="noopener">August 2023 South District ERP presentation</a> and the <a href="{{ src.submittingErp.url }}" target="_blank" rel="noopener">Submitting an ERP</a> page. Confirm your site with FDEP before you build.</p>
+
+    <div class="table-scroll" role="region" aria-labelledby="which-path" tabindex="0">
+      <table class="data-table">
+        <caption class="sr-only">Florida seawall and shoreline paths by verified conditions and FDEP fee</caption>
+        <thead>
+          <tr>
+            <th scope="col">Path</th>
+            <th scope="col">When it may apply</th>
+            <th scope="col">FDEP fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data.paths %}
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            <td>{{ row.when }}</td>
+            <td>{{ row.fee }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">*Online Self-Certification of exemption is free; FDEP’s presentation notes it is not available in aquatic preserves. Exemption Verification is $100. Fees shown for General Permit and Individual ERP are from the same FDEP fee summary—confirm current amounts with FDEP.</p>
+
+    <h2 id="restore">Restoration and the 18-inch rule (F.S. 403.813(1)(e) &amp; rule 62-330.051(12)(b))</h2>
+    <p><a href="{{ src.statute.url }}" target="_blank" rel="noopener">F.S. 403.813(1)(e)</a> exempts “the restoration of seawalls at their previous locations or upland of, or within 18 inches waterward of, their previous locations.” The statute also states that this exception does not constitute an exception from Chapter 161 permitting requirements.</p>
+    <p><a href="{{ src.rule.mirrorUrl }}" target="_blank" rel="noopener">Rule 62-330.051(12)(b)</a> implements that provision for a seawall or riprap where:</p>
+    <ul>
+      <li>the structure was damaged or destroyed within the last year by a discrete event (storm, flood, accident, or fire), <em>or</em> the restoration/repair involves only minimal backfilling to level land directly associated with the work and is not land reclamation as the primary purpose;</li>
+      <li>restoration is no more than 18 inches waterward of the previous location, measured from the waterward face of the existing seawall to the face of the restored seawall (or waterward slope to waterward slope for riprap); and</li>
+      <li>applicable permits under Chapter 161, F.S., are obtained.</li>
+    </ul>
+    <p>The statute text does not prescribe wall materials. A published <a href="{{ src.vinylVerification.url }}" target="_blank" rel="noopener">FDEP South District verification letter</a> treated installing a vinyl seawall no more than 18 inches waterward of an existing wall as exempt under 403.813(1)(e) and 62-330.051(12)(b) for that project.</p>
+
+    <h2 id="artificial">Artificial waterways and residential canals (F.S. 403.813(1)(i) &amp; rule 62-330.051(12)(a))</h2>
+    <p><a href="{{ src.statute.url }}" target="_blank" rel="noopener">F.S. 403.813(1)(i)</a> covers construction of private docks of 1,000 square feet or less of over-water surface area <em>and seawalls</em> in artificially created waterways when the work will not violate existing water quality standards, impede navigation, or affect flood control. It does not apply to vertical seawalls in estuaries or lagoons unless the proposed construction is within an existing manmade canal where the shoreline is currently occupied in whole or part by vertical seawalls.</p>
+    <p>Rule 62-330.051(12)(a) addresses construction, replacement, and repair of seawalls or riprap in those artificial waterways and within residential canal systems legally in existence, “including only that backfilling needed to level the land behind seawalls or riprap.” FDEP’s August 2023 presentation summarizes this path as unlimited length in an artificial waterway with that backfill limit.</p>
+
+    <h2 id="between">Between existing seawalls (F.S. 403.813(1)(o) &amp; rule 62-330.051(12)(c))</h2>
+    <p><a href="{{ src.statute.url }}" target="_blank" rel="noopener">F.S. 403.813(1)(o)</a> exempts construction of private seawalls in wetlands or other surface waters when the work is between and adjoins at both ends existing seawalls; follows a continuous and uniform seawall construction line with the existing seawalls; is not more than 150 feet in length; and does not violate water quality standards, impede navigation, or affect flood control. In estuaries and lagoons, vertical seawalls are further limited to the circumstances in s. 373.414(5)(b)1.–4. Chapter 161 permitting is not waived.</p>
+    <p>Rule 62-330.051(12)(c) applies the same idea to seawalls or riprap and states that, for this exemption, riprap is subject to the same length and orientation limitations as a seawall.</p>
+
+    <h2 id="caps-riprap">Caps, piles, riprap GP, and living shorelines</h2>
+    <ul>
+      <li><strong>Stabilizing an existing wall:</strong> rule 62-330.051(12)(d) exempts installation of batter piles, king piles, or a seawall cap used exclusively to stabilize and repair seawalls, provided they do not impede navigation.</li>
+      <li><strong>Riprap general permit:</strong> <a href="{{ src.riprapGp.url }}" target="_blank" rel="noopener">rule 62-330.431</a> grants a general permit for certain riprap installations (for example, at the toe of an existing vertical seawall with slope no steeper than 2:1 and horizontal distance from the toe of the seawall no more than 10 feet, or along ≤100 linear feet of an individual private residential shoreline under listed conditions).</li>
+      <li><strong>Living shoreline plantings:</strong> rule 62-330.051(12)(e) exempts native wetland vegetative enhancement plantings on eroding shorelines of 500 linear feet or less under listed limits (including plantings no farther than 10 feet waterward of approximate MHWL/OHWL). See FDEP’s <a href="{{ src.livingShorelineGuide.url }}" target="_blank" rel="noopener">living shoreline exemption homeowner guide</a>.</li>
+    </ul>
+
+    <h2 id="check">How to check before you hire</h2>
+    <div class="pricing-next-steps permit-steps">
+      <ol>
+        <li>
+          <strong>Start with FDEP Self-Certification or verification</strong>
+          <span>Use the <a href="{{ src.depPortal.url }}" target="_blank" rel="noopener">DEP Business Portal</a> for online Self-Certification when available (free per FDEP; not available in aquatic preserves per the presentation) or request Exemption Verification ($100).</span>
+        </li>
+        <li>
+          <strong>Confirm site conditions</strong>
+          <span>Review location context in <a href="{{ src.mapDirect.url }}" target="_blank" rel="noopener">FDEP Map Direct</a> and ask FDEP whether Chapter 161 coastal permits or submerged-lands authorization also apply.</span>
+        </li>
+        <li>
+          <strong>Get the local building permit</strong>
+          <span>F.S. 403.813(1) does not relieve county and municipal requirements. Your city or county building or marine permit is still typically required.</span>
+        </li>
+        <li>
+          <strong>Verify the contractor’s Florida license</strong>
+          <span>Confirm license status in the <a href="{{ src.dbprUrl }}" target="_blank" rel="noopener">Florida DBPR license search</a>, then browse Florida listings on this directory.</span>
+        </li>
+      </ol>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="source-list">
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.statute.url }}" target="_blank" rel="noopener">{{ src.statute.label }}</a> · <a href="{{ src.statute.mirrorUrl }}" target="_blank" rel="noopener">leg.state.fl.us</a></span></li>
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.rule.url }}" target="_blank" rel="noopener">{{ src.rule.label }}</a> · <a href="{{ src.rule.mirrorUrl }}" target="_blank" rel="noopener">Justia mirror (rule text)</a></span></li>
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.riprapGp.url }}" target="_blank" rel="noopener">{{ src.riprapGp.label }}</a></span></li>
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.erpFeesPresentation.url }}" target="_blank" rel="noopener">{{ src.erpFeesPresentation.label }}</a></span></li>
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.submittingErp.url }}" target="_blank" rel="noopener">{{ src.submittingErp.label }}</a> · <a href="{{ src.feeSchedules.url }}" target="_blank" rel="noopener">{{ src.feeSchedules.label }}</a></span></li>
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.livingShorelineGuide.url }}" target="_blank" rel="noopener">{{ src.livingShorelineGuide.label }}</a></span></li>
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.vinylVerification.url }}" target="_blank" rel="noopener">{{ src.vinylVerification.label }}</a></span></li>
+      <li>{{ icon('check') | safe }}<span><a href="{{ src.dbprUrl }}" target="_blank" rel="noopener">Florida DBPR license search</a></span></li>
+    </ul>
+    <p class="small muted">Last checked {{ data.lastChecked }}. This page is not legal advice. Exemption and permit outcomes depend on your exact site and design. Confirm with FDEP and your city or county before you build or hire.</p>
+
+    <h2 id="faq">Questions homeowners ask</h2>
+    {% for item in data.faq %}
+    <details class="question"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+    {% endfor %}
+  </div>
+
+  <aside class="sidebar">
+    <div class="panel guide">
+      <h2>{{ icon('map') | safe }}Related pages</h2>
+      <p>Browse Florida contractors, then use local permit and parcel guides when you are hiring in Southwest Florida.</p>
+      <p><a href="{{ '/fl/' | url }}" class="textlink">Florida directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/cape-coral/' | url }}" class="textlink">Cape Coral directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/jacksonville/' | url }}" class="textlink">Jacksonville directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/fort-myers/' | url }}" class="textlink">Fort Myers directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/miami/' | url }}" class="textlink">Miami directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/cape-coral-seawall-permits/' | url }}" class="textlink">Cape Coral permit leaderboard{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/lee-county-seawall-age-guide/' | url }}" class="textlink">Lee County seawall age guide{{ icon('arrow') | safe }}</a></p>
+    </div>
+    {{ pitch('Marine contractor in Florida?', 'Claim or add your Seawall Repair Pros listing, or preview featured placement in the cities you serve.', '/get-featured/?state=fl', 'Preview featured placement') | safe }}
+  </aside>
+</div>
+
+<section class="sell pattern">
+  <div class="wrap flex">
+    <div>
+      <p class="kicker">Next step</p>
+      <h2>Find Florida seawall contractors</h2>
+      <p>Search the Florida directory, claim or correct a listing, or explore featured placement.</p>
+    </div>
+    <div class="actions">
+      <a href="{{ '/fl/' | url }}" class="btn ghost">Florida directory</a>
+      <a href="{{ '/claim-listing/' | url }}" class="btn ghost">Claim a listing</a>
+      <a href="{{ '/get-featured/' | url }}" class="btn highlight">Get featured</a>
+    </div>
+  </div>
+</section>
+<nav class="dock" aria-label="Quick actions" data-watch=".sell .actions"><a href="{{ '/fl/' | url }}" class="btn action">Florida listings</a><a href="{{ '/get-featured/' | url }}" class="btn outline">Get featured</a></nav>
