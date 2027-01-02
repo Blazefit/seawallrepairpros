@@ -186,7 +186,7 @@ test('florida seawall permit rules page', async ({ page }) => {
   await expect(page.locator('main')).toContainText('62-330.051(12)');
   await expect(page.locator('main')).toContainText('not legal advice');
   await expect(page.locator('main')).toContainText('Last checked January 2027');
-  await expect(page.locator('a[href="https://www.flsenate.gov/Laws/Statutes/2025/403.813"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://www.flsenate.gov/Laws/Statutes/2026/403.813"]').first()).toBeVisible();
   await expect(page.locator('a[href="https://www.flrules.org/gateway/ruleNo.asp?id=62-330.051"]').first()).toBeVisible();
   await expect(page.locator('a[href="/fl/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/cape-coral-seawall-permits/"]').first()).toBeVisible();
@@ -218,6 +218,17 @@ test('florida seawall permit rules page', async ({ page }) => {
   }
   expect(new Set(ids).size).toBe(ids.length);
   await noOverflow(page);
+
+  const question = page.locator('details.question').first();
+  await question.locator('summary').click();
+  await expect(question.locator('a').first()).toBeVisible();
+  const hrefs = await page.locator('a[href^="/"]').evaluateAll(links => [...new Set(links.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
+  for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
+  await page.locator('.sell a[href="/fl/"]').click();
+  await expect(page).toHaveURL(/\/fl\/$/);
+  await noOverflow(page);
+  await page.locator('a[href="/fl/seawall-permit-rules/"]').click();
+  await expect(page).toHaveURL(/seawall-permit-rules/);
 
   const sitemap = await page.request.get('/sitemap.xml');
   expect(await sitemap.text()).toContain('https://seawallrepairpros.com/fl/seawall-permit-rules/');
