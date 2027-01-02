@@ -88,7 +88,9 @@ bodyClass: city
       {%- else -%}{{ p | plural(noun, nouns) }} {{ 'lists' if p == 1 else 'list' }} {{ config.primaryService }}. Explore {{ (n - p) | plural('additional ' + config.copy.tradeLabelSingular, 'additional ' + config.copy.tradeLabel) }} below.
       {%- endif -%}
     </p>
-    {% if state == 'FL' and city == 'Cape Coral' %}<p><a href="{{ '/cape-coral-seawall-permits/' | url }}">Marine permit leaderboard for Cape Coral</a></p>{% endif %}
+    {% if state == 'FL' and city == 'Cape Coral' %}
+    <p class="permit-note"><a href="{{ '/fl/seawall-permit-rules/' | url }}">Florida seawall permit rules</a>: statewide F.S. 403.813 / FDEP 62-330.051 exemption paths. Also compare recent filings on the <a href="{{ '/cape-coral-seawall-permits/' | url }}">Cape Coral marine permit leaderboard</a>.</p>
+    {% endif %}
   </div>
 </section>
 

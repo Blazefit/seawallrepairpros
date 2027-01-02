@@ -774,6 +774,67 @@ dialog .field :is(input, textarea, select):focus-visible { border-color: var(--a
 .prose h2:first-child { margin-top: 0; }
 .prose p { margin-top: .875rem; }
 .prose .tags { margin-top: 1rem; }
+
+/* Statewide permit-rules / public-data tables */
+.permit-main { max-width: none; min-width: 0; }
+.permit-main .question { margin-top: 0; }
+.permit-main .pricing-next-steps { margin-top: 1rem; }
+.permit-main .source-list { margin-top: 1rem; }
+.table-scroll {
+  margin-top: 1.25rem;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shade);
+}
+.table-scroll:focus-visible { outline-offset: 2px; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.data-table th,
+.data-table td {
+  padding: .875rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--edge);
+  vertical-align: top;
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.data-table thead th {
+  font-size: .8125rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--tint);
+  white-space: nowrap;
+}
+.data-table tbody th {
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 10rem;
+}
+.data-table tr:last-child :is(th, td) { border-bottom: 0; }
+.permit-note {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  font-size: .9375rem;
+}
+.permit-note a { font-weight: 700; }
+.permit-list { list-style: disc; padding-left: 1.25rem; margin-top: .875rem; display: grid; gap: .5rem; }
+.permit-related p { margin-top: .25rem; }
+@media (max-width: 40rem) {
+  .data-table { min-width: 34rem; }
+  .data-table tbody th { min-width: 8rem; }
+}
 .not-found .intro { padding-block: 2.5rem 3rem; }
 body:not(:has(.dock)) footer { padding-bottom: 2.5rem; }
 .demo-badge { margin: 0; padding: .5rem var(--gutter); background: var(--highlight); color: var(--night); font-weight: 700; text-align: center; font-size: .875rem; }

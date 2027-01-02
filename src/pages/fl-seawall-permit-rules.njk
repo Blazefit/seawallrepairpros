@@ -1,0 +1,197 @@
+---
+layout: base.njk
+title: "Florida Seawall Repair & Replacement Permit Rules (F.S. 403.813)"
+description: "When Florida seawall repair or replacement is exempt under F.S. 403.813 and rule 62-330.051(12), plus general permit and ERP paths and FDEP fees."
+permalink: /fl/seawall-permit-rules/index.html
+bodyClass: page
+---
+{% from "icons.njk" import icon %}
+{% from "panels.njk" import pitch with context %}
+{% set data = seawallPermitRules %}
+{% set pageUrl = data.path | absoluteUrl %}
+{% set src = data.sources %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ '/' | absoluteUrl }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Florida",
+      "item": "{{ '/fl/' | absoluteUrl }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Florida Seawall Permit Rules",
+      "item": "{{ pageUrl }}"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ data.title | dump | safe }},
+  "description": {{ data.description | dump | safe }},
+  "url": "{{ pageUrl }}",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "{{ config.siteName }}",
+    "url": "{{ config.domain }}{{ config.basePath }}"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in data.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | dump | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.a | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+{% macro ext(key, text) -%}<a href="{{ src[key].url }}" target="_blank" rel="noopener">{{ text }}</a>{%- endmacro %}
+<section class="intro pattern">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span>
+      <a href="{{ '/fl/' | url }}">Florida</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Seawall Permit Rules</span>
+    </nav>
+    <h1>{{ data.h1 }}</h1>
+    <p class="lede">Some seawall and riprap work in Florida is exempt from a state Environmental Resource Permit (ERP) under {{ ext('statute', 'F.S. 403.813(1)') | safe }} and {{ ext('rule', 'Fla. Admin. Code R. 62-330.051(12)') | safe }}. This guide summarizes those exemptions and the permit paths for work that falls outside them. Last checked {{ data.lastChecked }}.</p>
+  </div>
+</section>
+
+<section class="trust" aria-label="Key limits">
+  <div class="wrap">
+    <div class="benefit"><span class="symbol">{{ icon('clipboard') | safe }}</span><div><strong>Up to 18 inches waterward</strong><p>Limit for exempt seawall restoration ({{ ext('statute', 'F.S. 403.813(1)(e)') | safe }})</p></div></div>
+    <div class="benefit"><span class="symbol">{{ icon('map') | safe }}</span><div><strong>Up to 150 feet between walls</strong><p>Limit for an exempt private seawall adjoining existing walls at both ends ({{ ext('statute', 'F.S. 403.813(1)(o)') | safe }})</p></div></div>
+    <div class="benefit"><span class="symbol">{{ icon('license') | safe }}</span><div><strong>Local rules still apply</strong><p>State exemptions do not waive county and municipal requirements ({{ ext('statute', 'F.S. 403.813(1)') | safe }})</p></div></div>
+  </div>
+</section>
+
+<div class="wrap block two-col">
+  <div class="prose permit-main">
+    <h2 id="which-path">Which path applies?</h2>
+    <p>Use this table as a starting point. Confirm the path for your site with FDEP or your water management district.</p>
+
+    <div class="table-scroll" role="region" aria-labelledby="which-path" tabindex="0">
+      <table class="data-table">
+        <caption class="sr-only">Florida seawall permit paths and fees</caption>
+        <thead>
+          <tr>
+            <th scope="col">Path</th>
+            <th scope="col">When it applies</th>
+            <th scope="col">Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data.paths %}
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            <td>{{ row.when | safe }}</td>
+            <td>{{ row.fee | safe }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">An {{ ext('erp', 'FDEP ERP presentation') | safe }} notes that online self-certification is not available in aquatic preserves.</p>
+
+    {% for s in data.sections %}
+    <h2 id="{{ s.id }}">{{ s.title }}</h2>
+    {% for p in s.body %}<p>{{ p | safe }}</p>{% endfor %}
+    {% if s.list.length %}<ul class="permit-list">{% for li in s.list %}<li>{{ li | safe }}</li>{% endfor %}</ul>{% endif %}
+    {% for p in s.after %}<p>{{ p | safe }}</p>{% endfor %}
+    {% endfor %}
+
+    <h2 id="check">How to check before you hire</h2>
+    <div class="pricing-next-steps">
+      <ol>
+        <li>
+          <strong>Find the right office</strong>
+          <span>ERPs are processed by FDEP district offices, water management districts, and delegated local governments. FDEP asks applicants to contact a local office about a specific project ({{ ext('submit', 'Submitting an ERP') | safe }}).</span>
+        </li>
+        <li>
+          <strong>Apply or request verification</strong>
+          <span>Self-certifications, exemption verifications, and permit applications can be filed through the {{ ext('portal', 'DEP Business Portal') | safe }} ({{ ext('submit', 'Submitting an ERP') | safe }}).</span>
+        </li>
+        <li>
+          <strong>Check with your city or county</strong>
+          <span>Local requirements still apply to exempt work ({{ ext('statute', 'F.S. 403.813(1)') | safe }}). Ask whether you need a building permit.</span>
+        </li>
+        <li>
+          <strong>Look up the contractor’s license</strong>
+          <span>Use the <a href="{{ config.licenseLookups.FL.url }}" target="_blank" rel="noopener">Florida license search</a>.</span>
+        </li>
+      </ol>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="source-list">
+      {% for s in data.sourceList %}
+      <li>{{ icon('check') | safe }}<span><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></span></li>
+      {% endfor %}
+    </ul>
+    <p class="small muted">Last checked {{ data.lastChecked }}. This page is not legal advice. Outcomes depend on your site and design, so confirm with FDEP or your water management district and your city or county before you build.</p>
+
+    <h2 id="faq">Questions homeowners ask</h2>
+    {% for item in data.faq %}
+    <details class="question"><summary>{{ item.q }}</summary><p>{{ item.html | safe }}</p></details>
+    {% endfor %}
+  </div>
+
+  <aside class="sidebar">
+    <div class="panel guide permit-related">
+      <h2>{{ icon('map') | safe }}Related pages</h2>
+      <p>Browse Florida contractors and our local seawall guides.</p>
+      <p><a href="{{ '/fl/' | url }}" class="textlink">Florida directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/cape-coral/' | url }}" class="textlink">Cape Coral directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/jacksonville/' | url }}" class="textlink">Jacksonville directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/fort-myers/' | url }}" class="textlink">Fort Myers directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/fl/miami/' | url }}" class="textlink">Miami directory{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/cape-coral-seawall-permits/' | url }}" class="textlink">Cape Coral permit leaderboard{{ icon('arrow') | safe }}</a></p>
+      <p><a href="{{ '/lee-county-seawall-age-guide/' | url }}" class="textlink">Lee County seawall age guide{{ icon('arrow') | safe }}</a></p>
+    </div>
+    {{ pitch('Marine contractor in Florida?', 'Claim or add your Seawall Repair Pros listing, or preview featured placement in the cities you serve.', '/get-featured/?state=fl', 'Preview featured placement') | safe }}
+  </aside>
+</div>
+
+<section class="sell pattern">
+  <div class="wrap flex">
+    <div>
+      <p class="kicker">Next step</p>
+      <h2>Find Florida seawall contractors</h2>
+      <p>Search the Florida directory, claim or correct a listing, or explore featured placement.</p>
+    </div>
+    <div class="actions">
+      <a href="{{ '/fl/' | url }}" class="btn highlight">Search Florida contractors</a>
+      <a href="{{ '/claim-listing/' | url }}" class="btn ghost">Claim a listing</a>
+      <a href="{{ '/get-featured/' | url }}" class="btn ghost">Get featured</a>
+    </div>
+  </div>
+</section>
+<nav class="dock" aria-label="Quick actions" data-watch=".sell .actions"><a href="{{ '/fl/' | url }}" class="btn action">Florida listings</a><a href="{{ '/get-featured/' | url }}" class="btn outline">Get featured</a></nav>

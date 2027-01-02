@@ -179,6 +179,73 @@ test('every sitemap listing is linked from its city hub', async ({ page }) => {
   await expect(page.locator('a[href="/fl/alachua/"]')).toBeVisible();
 });
 
+test('florida seawall permit rules page', async ({ page }) => {
+  await page.goto('/fl/seawall-permit-rules/');
+  await expect(page.locator('h1')).toHaveText('Florida seawall repair & replacement permit rules');
+  await expect(page.locator('main')).toContainText('403.813(1)(e)');
+  await expect(page.locator('main')).toContainText('62-330.051(12)');
+  await expect(page.locator('main')).toContainText('not legal advice');
+  await expect(page.locator('main')).toContainText('Last checked January 2027');
+  await expect(page.locator('a[href="https://www.flsenate.gov/Laws/Statutes/2026/403.813"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://www.flrules.org/gateway/ruleNo.asp?id=62-330.051"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/fl/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/cape-coral-seawall-permits/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/lee-county-seawall-age-guide/"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="/claim-listing/"]').first()).toBeVisible();
+  await expect(page.locator('.sell a[href="/get-featured/"], main a[href^="/get-featured/"]').first()).toBeVisible();
+
+  const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faq = schemas.find(script => script.includes('FAQPage'));
+  const crumbs = schemas.find(script => script.includes('BreadcrumbList'));
+  const webpage = schemas.find(script => script.includes('"@type": "WebPage"') || script.includes('"@type":"WebPage"'));
+  expect(faq).toBeTruthy();
+  expect(crumbs).toBeTruthy();
+  expect(webpage).toBeTruthy();
+  const faqParsed = JSON.parse(faq);
+  expect(faqParsed.mainEntity.length).toBeGreaterThanOrEqual(4);
+  expect(faqParsed.mainEntity.length).toBeLessThanOrEqual(6);
+  expect(JSON.parse(crumbs).itemListElement.map(item => item.name)).toEqual([
+    'Home',
+    'Florida',
+    'Florida Seawall Permit Rules'
+  ]);
+  const ids = [];
+  for (const block of schemas.map(text => JSON.parse(text))) {
+    const nodes = block['@graph'] || [block];
+    for (const node of nodes) {
+      if (node['@id']) ids.push(node['@id']);
+    }
+  }
+  expect(new Set(ids).size).toBe(ids.length);
+  await noOverflow(page);
+
+  const question = page.locator('details.question').first();
+  await question.locator('summary').click();
+  await expect(question.locator('a').first()).toBeVisible();
+  const hrefs = await page.locator('a[href^="/"]').evaluateAll(links => [...new Set(links.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
+  for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
+  await page.locator('.sell a[href="/fl/"]').click();
+  await expect(page).toHaveURL(/\/fl\/$/);
+  await noOverflow(page);
+  await page.locator('a[href="/fl/seawall-permit-rules/"]').click();
+  await expect(page).toHaveURL(/seawall-permit-rules/);
+
+  const sitemap = await page.request.get('/sitemap.xml');
+  expect(await sitemap.text()).toContain('https://seawallrepairpros.com/fl/seawall-permit-rules/');
+  const llms = await page.request.get('/llms.txt');
+  expect(await llms.text()).toContain('https://seawallrepairpros.com/fl/seawall-permit-rules/');
+
+  await page.goto('/fl/');
+  await expect(page.locator('a[href="/fl/seawall-permit-rules/"]').first()).toBeVisible();
+  await page.goto('/fl/cape-coral/');
+  await expect(page.locator('a[href="/fl/seawall-permit-rules/"]').first()).toBeVisible();
+  await page.goto('/cape-coral-seawall-permits/');
+  await expect(page.locator('a[href="/fl/seawall-permit-rules/"]').first()).toBeVisible();
+  await page.goto('/lee-county-seawall-age-guide/');
+  await expect(page.locator('a[href="/fl/seawall-permit-rules/"]').first()).toBeVisible();
+  await noOverflow(page);
+});
+
 test('lee county seawall age guide', async ({ page }) => {
   await page.goto('/lee-county-seawall-age-guide/');
   await expect(page.locator('h1')).toHaveText("How to check your seawall's age in Lee County, FL");

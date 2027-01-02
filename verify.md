@@ -14,8 +14,9 @@ Done means a homeowner can find and call a contractor, and an owner can reach th
 7. On that profile, open the badge embed and click "Copy HTML". Paste it into a scratch HTML file outside the repo. It must render and link back to the profile.
 8. Open https://seawallrepairpros.com/cape-coral-seawall-permits/. Expect 25 rows matching `src/_data/capeCoralPermits.json`. Compare the total with the city's live [Building Permits table](https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OpenData_Table/FeatureServer/11), using the filter in `scripts/fetch-cape-coral-permits.mjs`. City edits after the snapshot date can explain small differences.
 9. Open https://seawallrepairpros.com/lee-county-seawall-age-guide/. Follow the Folio 10112083 parcel and Cost Card links. The Cost Card should show the `SEAW C` row, year 1964.
+9b. Open https://seawallrepairpros.com/fl/seawall-permit-rules/. Expect the which-path table, FAQ JSON-LD, source links to F.S. 403.813 / 62-330.051 / FDEP fee materials, inbound links from `/fl/` and Cape Coral pages, and no page-level horizontal overflow at 390px.
 10. Open https://seawallrepairpros.com/claim-listing/, search `Honc`, and click "Claim this listing". The claim dialog opens. Close it without sending.
-11. Open `/llms.txt`, `/robots.txt` and `/sitemap.xml` on the live domain. Listing, city and state counts in `llms.txt` must match the build.
+11. Open `/llms.txt`, `/robots.txt` and `/sitemap.xml` on the live domain. Listing, city and state counts in `llms.txt` must match the build. Sitemap and `llms.txt` must include `/fl/seawall-permit-rules/`.
 
 ## Write actions (only with Jason's OK)
 12. Submit the claim, add-business (`/claim-listing/#add`) and question (`/get-featured/#request`) forms. Each posts to `https://api.web3forms.com/submit`. Pass needs the right `/thank-you/?type=` page and the email in the inbox.
